@@ -6,7 +6,27 @@
 > connector, tell Claude: *"Read HANDOFF.md and CLAUDE.md in choonang-lab/Vocal-Harmony,
 > then continue."* Read `CLAUDE.md` (architecture, conventions, landmines) alongside this.
 
-**Last updated:** 2026-11-24 · **Build: v55 / harmony-v55** — live on GitHub Pages (Timing & blend listen-back). Builds auto-commit and deploy once verified (CLAUDE.md rule 6). Earlier: v54 `6eedf9d` (Pick it out in your voice). Earlier: v53 `3e0ee64` (Chord changes). Earlier: v52 `cc2e554` (Monthly check-in). Earlier: v51 `fec77dc` (Harmony in Mandopop). Earlier: v50 `d9f3c8c` (Today = daily plan, weekly goal, ear ladder; title is Harmony Path). Earlier: v49 `d310823` (Scale degrees Start/Learn/guide). Earlier: v48 `8299b17` (Ear routine). Earlier: v47 `ba1b894` (Pick It Out). Earlier: v46 `77e6404` (Think-first gap). Earlier: v45 `3365a3c` (Scale-degree drill). Earlier: v44 `9710cb0` (Interval Ear Test). Earlier: v43 `3124b83` (Module 2 rebuild). Earlier: v42 `2e48eec` (leak check + drone volume). Earlier: v41 `cfb743e`. Earlier: v40 `18948de` (UI/UX redesign). Earlier: v39 `d775bb0` (items 4 + 8). Earlier: v38 `d81c694` (items 6 + 7). Earlier: v37 `2bf0334` (pedagogy items 1/2/3/5), v36 `723d206` (tuner-target audit), v34 `eee3853`, v33 `15cad1e`.
+**Last updated:** 2026-12-05 · **Build: v56 / harmony-v56** — live on GitHub Pages (drill timer; Personal App Kit violet + icon). Builds auto-commit and deploy once verified (CLAUDE.md rule 6). Earlier: v55 `503fee1` (Timing & blend). Earlier: v54 `6eedf9d` (Pick it out in your voice). Earlier: v53 `3e0ee64` (Chord changes). Earlier: v52 `cc2e554` (Monthly check-in). Earlier: v51 `fec77dc` (Harmony in Mandopop). Earlier: v50 `d9f3c8c` (Today = daily plan, weekly goal, ear ladder; title is Harmony Path). Earlier: v49 `d310823` (Scale degrees Start/Learn/guide). Earlier: v48 `8299b17` (Ear routine). Earlier: v47 `ba1b894` (Pick It Out). Earlier: v46 `77e6404` (Think-first gap). Earlier: v45 `3365a3c` (Scale-degree drill). Earlier: v44 `9710cb0` (Interval Ear Test). Earlier: v43 `3124b83` (Module 2 rebuild). Earlier: v42 `2e48eec` (leak check + drone volume). Earlier: v41 `cfb743e`. Earlier: v40 `18948de` (UI/UX redesign). Earlier: v39 `d775bb0` (items 4 + 8). Earlier: v38 `d81c694` (items 6 + 7). Earlier: v37 `2bf0334` (pedagogy items 1/2/3/5), v36 `723d206` (tuner-target audit), v34 `eee3853`, v33 `15cad1e`.
+
+## What changed this session (v55 → v56) — drill timer, kit violet, new icon
+User asked for (1) the guitar app's countdown when you open a drill, and (2) an icon that fits the
+Personal App Kit (~/app-kit/DESIGN.md).
+- Timer: a pill in the sticky lesson header (`#dTimer`, `startDTimer(min,key)`/`stopDTimer`), counting
+  down from the moment a drill opens; at zero it reads "Time" (accent fill) and one toast says "Time —
+  finish this round, then stop". Never blocks. Minutes: scale degrees / Pick it out / chords 3, ear
+  test 2, daily review 5, monthly check-in untimed; lessons 6 from Today's plan (`dtNext` set in
+  `startSession`), 5 from the Practice routine, else their own "~N min" (`lessonMin`, 2–20). Re-renders
+  of the same lesson (key 'lesson:'+id) keep the running clock; closeDetail stops it. Guides now say
+  "no time limit on answering" instead of "nothing is timed".
+- Kit migration (DESIGN.md table: Harmony → music violet): `--accent` #6B3FA0 / dark #B59BE0, with
+  accent-bg/line/hover/on-accent and the gauge `--zone` to match; the checkpoint `--purple` tokens now
+  equal the accent (one accent per app). manifest theme_color #6B3FA0.
+- Icon: solid violet square, one white line glyph (two beamed notes, 2px-grid line style like the
+  guitar app's pick), no text. apple-touch-icon.png (180, new, linked + cached), icon-192/512.png.
+  Generator: a small PIL script (not committed); glyph centred, 55% of the icon (maskable-safe).
+- iPhone keeps the old home-screen icon until the app is removed and re-added — which deletes its
+  data, and Backup does NOT include the check-in recordings or the Pick-it-out voice sample.
+- Harness 449 (+10).
 
 ## What changed this session (v54 → v55) — Timing & blend listen-back checklist
 Pedagogy gap #3: the tuner only hears pitch. Timing and blend need ears on a recording.

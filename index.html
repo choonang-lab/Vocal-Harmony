@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ECEEEA">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Harmony Path</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -15,11 +15,11 @@
   color-scheme:light;
   --bg:#ECEEEA;--surface:#FFFFFF;--surface2:#F5F6F3;--border:#DCE0DB;--border2:#C9CFC9;
   --text:#15191B;--text2:#3A4246;--muted:#61696E;--muted2:#8A9196;
-  --accent:#2C6A5A;--accent-bg:#DCEAE4;--accent-line:#B9D5C9;--accent-hover:#22564A;--on-accent:#FFFFFF;
+  --accent:#6B3FA0;--accent-bg:#F0E8F7;--accent-line:#D5C3EA;--accent-hover:#573285;--on-accent:#FFFFFF;
   --amber:#8A5510;--amber-bg:#F5E6CF;--amber-line:#E2C48F;
   --purple:#6B3FA0;--purple-bg:#F0E8F7;--purple-line:#D5C3EA;
   --red:#9B2C2C;--red-bg:#F8E4E2;--on-red:#FFFFFF;--blue:#1D4E89;--pink:#9B2C6B;--pink-bg:#FBEAF2;
-  --track:#E3E7E2;--zone:#CFE3DA;--scrim:rgba(17,21,20,0.45);
+  --track:#E3E7E2;--zone:#DCCDEF;--scrim:rgba(17,21,20,0.45);
   --radius:14px;--radius-sm:10px;--radius-lg:20px;
   --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
   --shadow:0 4px 16px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.05);
@@ -31,11 +31,11 @@
   color-scheme:dark;
   --bg:#111514;--surface:#1A1F1D;--surface2:#232A27;--border:#2F3633;--border2:#434C48;
   --text:#E7ECE9;--text2:#C4CCC8;--muted:#9AA4A0;--muted2:#7F8984;
-  --accent:#6DBFA6;--accent-bg:#1E3832;--accent-line:#2F5A4E;--accent-hover:#86CDB7;--on-accent:#0B1A15;
+  --accent:#B59BE0;--accent-bg:#2A2138;--accent-line:#44345E;--accent-hover:#C8B4EA;--on-accent:#16101F;
   --amber:#E2AA55;--amber-bg:#33281A;--amber-line:#5A4524;
-  --purple:#C7B0EA;--purple-bg:#2A2236;--purple-line:#4A3D60;
+  --purple:#B59BE0;--purple-bg:#2A2138;--purple-line:#44345E;
   --red:#EC7B74;--red-bg:#3A1F1E;--on-red:#2A0F0E;--blue:#8FB2E6;--pink:#E58ABB;--pink-bg:#3A1F2D;
-  --track:#2A322F;--zone:#24493F;--scrim:rgba(0,0,0,0.6);
+  --track:#2A322F;--zone:#3A2E52;--scrim:rgba(0,0,0,0.6);
   --shadow-sm:0 1px 3px rgba(0,0,0,0.5);--shadow:0 4px 16px rgba(0,0,0,0.5);--shadow-lg:0 12px 40px rgba(0,0,0,0.6);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
@@ -566,6 +566,9 @@ div.ls{cursor:default;}
 .tb-b{min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--border2);background:transparent;color:var(--text2);font:inherit;font-size:0.78rem;font-weight:600;cursor:pointer;}
 .tb-b[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .tb-b.no[aria-pressed="true"]{background:var(--surface2);border-color:var(--text2);color:var(--text);}
+.d-timer{margin-left:auto;min-width:64px;text-align:center;font-family:var(--f-mono);font-size:1rem;font-weight:700;letter-spacing:0;color:var(--text);padding:5px 12px;border:1px solid var(--border2);border-radius:999px;background:var(--surface);font-variant-numeric:tabular-nums;}
+.d-timer.up{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.d-timer[hidden]{display:none;}
 .et-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:120px;margin-top:12px;}
 .et-bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;}
 .et-bar i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--accent-line);}
@@ -586,7 +589,7 @@ window.__getTheme=function(){return p;};})();
 <body>
 <div class="topbar">
 <header class="site-header"><div class="header-inner">
-  <div class="logo"><span class="logo-en">Harmony <span>Path</span></span><span class="logo-v" title="build">v55</span></div>
+  <div class="logo"><span class="logo-en">Harmony <span>Path</span></span><span class="logo-v" title="build">v56</span></div>
   <button class="icon-btn" id="menuBtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false" onclick="toggleMenu()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"></circle></svg></button>
   <input type="file" id="imp" accept="application/json" style="display:none" onchange="doImport(event)">
 </div></header>
@@ -607,7 +610,7 @@ window.__getTheme=function(){return p;};})();
 <main class="wrap" id="main"></main>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
-<div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span></div><div class="d-body" id="dBody"></div></div>
+<div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 /* ===================== PROGRAM DATA ===================== */
@@ -1708,6 +1711,7 @@ function resetBM(){bmClear();if(bmActive&&bmRec){try{bmRec.onstop=null;if(bmRec.
 function bmStopAudio(){if(bmAudio){try{bmAudio.pause();}catch(e){}bmAudio=null;}}
 function benchKeyNow(){const B=bench();return B.key!=null?B.key:benchKey(profile());}
 function openBench(){
+ stopDTimer();
  curId=null;stopDrone();stopPitch();clearTarget();resetBM();bmStopAudio();
  const B=bench(),due=benchDue(B.takes,todayStr());
  document.getElementById('dCrumb').textContent='Progress · Monthly check-in';
@@ -1804,6 +1808,7 @@ function etRecord(store,key,n,day){const prev=store.best[key]||0;store.runs.push
 function etPlay(){if(etTog){tone(etRoot,1.3,0,0.17);tone(etRoot+etIv,1.3,0,0.17);}else{tone(etRoot,0.65,0,0.22);tone(etRoot+etIv,0.85,0.75,0.22);}}
 function resetET(){if(etTimer)clearTimeout(etTimer);etTimer=null;etActive=false;etState='idle';}
 function openEarTest(){
+ startDTimer(2,'et');
  curId=null;stopDrone();stopPitch();resetET();
  document.getElementById('dCrumb').textContent='Practice · Ear test';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Interval Ear Test</h1><div class="d-focus">How many intervals can you name in a row? The root jumps every round, and one miss ends the run. Nothing to sing — just listen.</div><div id="etBody"></div>';
@@ -1908,12 +1913,13 @@ function dgGuideHTML(open){
   '<li><b>Sing up from do</b> — do… mi… sol — and notice which one it matches.</li>'+
   '<li>Tap your answer. Then listen: the note <b>walks home</b> to do. That walk is the lesson — sol climbs la, ti, do; mi steps down re, do.</li></ol>'+
   '<p class="dg-h">Buttons and modes</p><ul class="dg-ol">'+
-  '<li><b>Key + note</b> plays the whole round again; <b>Note</b> plays just the note. Nothing is timed — replay as often as you like.</li>'+
+  '<li><b>Key + note</b> plays the whole round again; <b>Note</b> plays just the note. There’s no time limit on answering — replay as often as you like.</li>'+
   '<li><b>Learn</b>: 10 rounds, and a miss shows you the answer and carries on. After two sessions at 8 or more, move up a level.</li>'+
   '<li><b>Streak</b>: one miss ends the run. Use it once a level feels easy.</li></ul>';
  return '<details class="acc dg-guide"'+(open?' open':'')+'><summary>What you’ll hear · what to do'+ico('chevd')+'</summary><div class="acc-body">'+body+'</div></details>';
 }
 function openDegTest(){
+ startDTimer(3,'deg');
  curId=null;stopDrone();stopPitch();resetDG();dgLoadPref();
  const E=degStore(),fresh=!E.runs.length&&!E.learn.runs.length;
  document.getElementById('dCrumb').textContent='Practice · Scale degrees';
@@ -2014,12 +2020,13 @@ function cdGuideHTML(open){
   '<li>Ask: does it feel <b>at rest</b>, <b>lifted</b>, <b>tense</b> or <b>sad</b>? Tap your answer.</li>'+
   '<li>Listen to it <b>go home</b> afterwards — that pull is what you’re learning.</li></ol>'+
   '<p class="dg-h">Buttons and modes</p><ul class="dg-ol">'+
-  '<li><b>Replay</b> plays both chords again — as often as you like; nothing is timed. Earphones help: phone speakers barely play the bass.</li>'+
+  '<li><b>Replay</b> plays both chords again — as often as you like; there’s no time limit on answering. Earphones help: phone speakers barely play the bass.</li>'+
   '<li><b>Learn</b>: 10 rounds, a miss shows the answer and carries on. Two sessions at 8+ → move up.</li>'+
   '<li><b>Streak</b>: one miss ends the run. <b>Melody note on top</b> is how chords sound under a real tune.</li></ul>';
  return '<details class="acc dg-guide"'+(open?' open':'')+'><summary>What you’ll hear · what to do'+ico('chevd')+'</summary><div class="acc-body">'+body+'</div></details>';
 }
 function openChordTest(){
+ startDTimer(3,'chd');
  curId=null;stopDrone();stopPitch();resetCD();cdLoadPref();
  const E=chdStore(),fresh=!E.runs.length&&!E.learn.runs.length;
  document.getElementById('dCrumb').textContent='Practice · Chord changes';
@@ -2175,6 +2182,7 @@ function vxVoiceHTML(){
 function vxClear(){if(vxT1)clearTimeout(vxT1);if(vxT2)clearTimeout(vxT2);vxT1=vxT2=null;}
 function resetVX(){vxClear();vxActive=false;vxState='idle';vxCap=[];}
 function openVoiceX(){
+ startDTimer(3,'vx');
  curId=null;stopDrone();stopPitch();clearTarget();resetVX();
  document.getElementById('dCrumb').textContent='Practice · Pick it out';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Pick It Out</h1><div class="d-focus">Two notes sound together. Sing the low one, then the high one. This is hearing your own line inside a harmony. One miss ends the run.</div><div class="d-section">'+tunerHTML('tuner_vx')+'</div><div id="vxBody"></div>';
@@ -2751,6 +2759,7 @@ function finishReview(){
  setJumpScore(passes,jdResults.length);syncReviewBtn();paintReviewMix();
 }
 function openQuick(){
+ startDTimer(5,'review');
  curId=null;stopDrone();stopPitch();clearTarget();
  document.getElementById('dCrumb').textContent='Daily Review';
  let h='<div class="d-title">5-Minute Daily Review</div><div class="d-focus">A quick mixed review of the pitch skills you’ve learned — weighted toward the ones that are shaky or haven’t come up lately. Ten trials, scored for you, and it logs your streak when you finish.</div>';
@@ -2891,7 +2900,8 @@ function renderLesson(l){
 let curId=null,curChallenge=false;
 function openLesson(id){
  const challenge=statusOf(id)==='locked';
- if(challenge&&!canChallenge(id))return;
+ if(challenge&&!canChallenge(id)){dtNext=null;return;}
+ {const mins=dtNext!=null?dtNext:lessonMin(lessonById(id));dtNext=null;setTimeout(()=>startDTimer(mins,'lesson:'+id),0);}
  stopPitch();if(recOwner&&recOwner!==id){if(recURL)URL.revokeObjectURL(recURL);recURL=null;recOwner=null;}
  curId=id;const l=lessonById(id);setSong(l.song||'row');const s=st(id);const mod=MODULES.find(m=>m.lessons.some(x=>x.id===id));
  /* Aim the tuner at the note THIS lesson wants: a 3rd above the drone for an
@@ -2943,7 +2953,7 @@ function paintFooter(){
 }
 function toggleTask(i,el){const s=st(curId);s.tasks[i]=!s.tasks[i];persist();if(el)el.classList.toggle('on',!!s.tasks[i]);else openLesson(curId);}
 function toggleStd(i,el){const s=st(curId);s.stds[i]=!s.stds[i];persist();if(el)paintFooter();else openLesson(curId);}
-function closeDetail(){stopDrone();stopPitch();stopHold();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();document.getElementById('scrim').classList.remove('open');document.getElementById('detail').classList.remove('open');document.body.style.overflow='';render();}
+function closeDetail(){stopDTimer();stopDrone();stopPitch();stopHold();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();document.getElementById('scrim').classList.remove('open');document.getElementById('detail').classList.remove('open');document.body.style.overflow='';render();}
 function toggleRec(){const s=st(curId);s.recorded=!s.recorded;persist();openLesson(curId);}
 function saveNotes(v){const s=st(curId);const l=lessonById(curId);if(l.cp)s.review=v;else s.notes=v;persist();}
 /* Checkpoints the app fully auto-scores (every standard is ticked by an auto check:
@@ -2973,7 +2983,7 @@ function unmark(){const s=st(curId);s.mastered=false;persist();openLesson(curId)
    stood between opening the app and singing the first note. ---- */
 function droneLesson(l){const h=holdCheck(l);return !!(l&&l.tool==='tone'&&((h&&(h.onDrone||h.offDrone))||stepCheck(l)));}
 async function startSession(id){
- openLesson(id);
+ dtNext=6;openLesson(id);
  const l=lessonById(id);if(!l||!l.tool||curId!==id)return;
  const host='tuner_'+l.tool;
  /* tuner FIRST: it switches iOS into capture mode, so the drone is then built on that
@@ -2982,6 +2992,23 @@ async function startSession(id){
  if(droneLesson(l)&&!droneNodes.length)toggleDrone();
 }
 function reviewChipsHTML(){const RS=reviewStats(),today=todayStr();return reviewPool().map(id=>{const k=reviewSkill(id),s=RS[id],hh=(s&&s.hist)||[],d=reviewDays(s,today),due=d==null||d>=3;const acc=hh.length?(hh.filter(Boolean).length+'/'+hh.length):'new';return '<span class="chip2 '+(due?'due':'soft')+'">'+k.short+' · '+(due&&hh.length?'due':acc)+'</span>';}).join('');}
+/* ===================== DRILL TIMER (v56) =====================
+   Opening a drill starts a countdown in the lesson header, like the guitar app: commit to the time,
+   then stop. It never blocks anything; at zero it turns into "Time" and a toast says so once.
+   Minutes: the routine's own (scale degrees / pick it out / chords 3, ear test 2, review 5); a lesson
+   gets 6 from Today's plan, 5 from the Practice routine, else its own "~N min". */
+let dtTick=null,dtEnd=0,dtKey='',dtNext=null,dtDone=false;
+function dtFmt(ms){if(ms<=0)return 'Time';const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function lessonMin(l){const m=l&&l.time&&String(l.time).match(/(\d+)/);const n=m?parseInt(m[1],10):5;return Math.max(2,Math.min(20,n));}
+function dtPaint(){const el=document.getElementById('dTimer');if(!el)return;const left=dtEnd-Date.now();el.textContent=dtFmt(left);el.classList.toggle('up',left<=0);el.setAttribute('aria-label',left>0?dtFmt(left)+' left':'Time is up');
+ if(left<=0&&!dtDone){dtDone=true;showToast('Time — finish this round, then stop');}}
+function startDTimer(min,key){
+ if(key&&key===dtKey&&dtTick)return;   // same drill re-rendered: keep counting
+ stopDTimer();dtKey=key||'';dtEnd=Date.now()+min*60000;dtDone=false;
+ const el=document.getElementById('dTimer');if(el)el.hidden=false;
+ dtPaint();dtTick=setInterval(dtPaint,500);
+}
+function stopDTimer(){if(dtTick)clearInterval(dtTick);dtTick=null;dtKey='';const el=document.getElementById('dTimer');if(el){el.hidden=true;el.classList.remove('up');}}
 /* ===================== DAILY PLAN (Today, v50) =====================
    A short plan that ticks itself off. 10 minutes = ears (one scale-degree Learn session) + voice
    (your next lesson). After two full weeks at the weekly goal it offers 15 minutes (+ one Pick it out
@@ -3111,7 +3138,7 @@ function reviewAccHTML(){
 const RT_SING=['2.2','2.half','2.echo'];
 function rtSingId(){return RT_SING.find(id=>statusOf(id)!=='locked')||null;}
 function rtThinkDefault(M){if(M.think===undefined)M.think=2;return M.think;}   // first time only; a chosen Off stays Off
-function openRoutineSing(){const id=rtSingId();if(!id)return;rtThinkDefault(meta());persist();openLesson(id);}
+function openRoutineSing(){const id=rtSingId();if(!id)return;rtThinkDefault(meta());persist();dtNext=5;openLesson(id);}
 function routineHTML(){
  const sid=rtSingId(),sl=sid&&lessonById(sid);
  const row=(n,t,sub,on,dis)=>'<button class="rt-row" onclick="'+on+'"'+(dis?' disabled':'')+'><span class="rt-n">'+n+'</span><span class="rt-txt"><span class="rt-t">'+t+'</span><span class="rt-s">'+sub+'</span></span>'+(dis?'':ico('chevd'))+'</button>';

@@ -46,6 +46,9 @@ only as an offline validation harness (see Testing), never at runtime.
   ('ears' | 'voice' | 'harm'). A new practice path that should count must call `planTick` too —
   `markDayActive()` only ticks 'voice' when a lesson is open (`curId`). Navigation is the bottom `#tabbar` (`renderNav`); Backup/Restore/Reset, Range
   check and Reference live in the ⋯ menu.
+- **Drill timer (v56):** every drill/lesson open starts the header countdown (`startDTimer`); a new
+  drill screen should call it with its minutes. Colours follow the Personal App Kit (music violet;
+  `~/app-kit/DESIGN.md`): one accent — don't reintroduce a separate checkpoint purple.
 - **Theming (v40):** all colours are CSS tokens with a `:root[data-theme="dark"]` override; never
   hard-code a colour in CSS or in generated markup — add a token. Icons come from `ico(name)`
   (`ICONS`), never emoji. **Any extra `<script>` tag MUST carry an attribute** (like

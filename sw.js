@@ -5,13 +5,13 @@
      · same-origin assets → cache-first  (icons, manifest)
      · Google Fonts       → stale-while-revalidate
 */
-const CACHE = 'harmony-v55';
+const CACHE = 'harmony-v56';
 
 /* Local app-shell files. index.html is essential; the rest are best-effort
    so a missing optional asset (e.g. an icon you haven't added yet) never
    blocks installation. */
 const ESSENTIAL = ['./', './index.html'];
-const OPTIONAL  = ['./manifest.json', './icon-192.png', './icon-512.png'];
+const OPTIONAL  = ['./manifest.json', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
