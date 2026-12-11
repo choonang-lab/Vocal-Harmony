@@ -569,6 +569,9 @@ div.ls{cursor:default;}
 .d-timer{margin-left:auto;min-width:64px;text-align:center;font-family:var(--f-mono);font-size:1rem;font-weight:700;letter-spacing:0;color:var(--text);padding:5px 12px;border:1px solid var(--border2);border-radius:999px;background:var(--surface);font-variant-numeric:tabular-nums;}
 .d-timer.up{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .d-timer[hidden]{display:none;}
+.ls-audio{width:100%;margin-top:14px;}
+.ls-wake{display:flex;align-items:center;gap:10px;min-height:44px;font-size:0.88rem;color:var(--text2);margin-top:6px;}
+.ls-wake input{width:20px;height:20px;accent-color:var(--accent);}
 .et-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:120px;margin-top:12px;}
 .et-bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;}
 .et-bar i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--accent-line);}
@@ -589,7 +592,7 @@ window.__getTheme=function(){return p;};})();
 <body>
 <div class="topbar">
 <header class="site-header"><div class="header-inner">
-  <div class="logo"><span class="logo-en">Harmony <span>Path</span></span><span class="logo-v" title="build">v56</span></div>
+  <div class="logo"><span class="logo-en">Harmony <span>Path</span></span><span class="logo-v" title="build">v57</span></div>
   <button class="icon-btn" id="menuBtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false" onclick="toggleMenu()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"></circle></svg></button>
   <input type="file" id="imp" accept="application/json" style="display:none" onchange="doImport(event)">
 </div></header>
@@ -2953,7 +2956,7 @@ function paintFooter(){
 }
 function toggleTask(i,el){const s=st(curId);s.tasks[i]=!s.tasks[i];persist();if(el)el.classList.toggle('on',!!s.tasks[i]);else openLesson(curId);}
 function toggleStd(i,el){const s=st(curId);s.stds[i]=!s.stds[i];persist();if(el)paintFooter();else openLesson(curId);}
-function closeDetail(){stopDTimer();stopDrone();stopPitch();stopHold();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();document.getElementById('scrim').classList.remove('open');document.getElementById('detail').classList.remove('open');document.body.style.overflow='';render();}
+function closeDetail(){stopDTimer();lsStop();stopDrone();stopPitch();stopHold();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();document.getElementById('scrim').classList.remove('open');document.getElementById('detail').classList.remove('open');document.body.style.overflow='';render();}
 function toggleRec(){const s=st(curId);s.recorded=!s.recorded;persist();openLesson(curId);}
 function saveNotes(v){const s=st(curId);const l=lessonById(curId);if(l.cp)s.review=v;else s.notes=v;persist();}
 /* Checkpoints the app fully auto-scores (every standard is ticked by an auto check:
@@ -2992,6 +2995,117 @@ async function startSession(id){
  if(droneLesson(l)&&!droneNodes.length)toggleDrone();
 }
 function reviewChipsHTML(){const RS=reviewStats(),today=todayStr();return reviewPool().map(id=>{const k=reviewSkill(id),s=RS[id],hh=(s&&s.hist)||[],d=reviewDays(s,today),due=d==null||d>=3;const acc=hh.length?(hh.filter(Boolean).length+'/'+hh.length):'new';return '<span class="chip2 '+(due?'due':'soft')+'">'+k.short+' · '+(due&&hh.length?'due':acc)+'</span>';}).join('');}
+/* ===================== LISTEN ON THE GO (v57) =====================
+   A track for the commute. Three blocks: scale degrees at your ear-ladder level (chords, a note,
+   3 s to name it, then a voice says it and the note walks home), Echo the third (do, 2.5 s to hum
+   the third, then do + the third together), and Pick it out (two notes, "low" + 2.5 s to hum it,
+   the low note, "high" + 2.5 s, the high note). Spoken clips in listen/*.m4a (Mac "Samantha"
+   voice, made for this personal app). The plan is pure (listenPlan); rendering goes round by round
+   through OfflineAudioContext at 16 kHz into one 16-bit WAV, so memory stays small. Played through
+   an <audio> element: unlike Web Audio it ignores the silent switch and can keep playing locked. */
+const LS_SR=16000,LS_CLIPS=['do','re','mi','fa','sol','la','ti','low','high','start','deg','echo','pick','outro'];
+const LS_SLOT={start:6.2,deg:4.8,echo:4.6,pick:4.7,outro:3.0};
+/* pure: the whole track as segments of timed events — no audio, so the harness can check it */
+function listenPlan(min,o,rnd){
+ rnd=rnd||Math.random;o=o||{};const ch=o.choices||[0,7],lo=o.lo!=null?o.lo:-9,hi=o.hi!=null?o.hi:5;
+ const total=min*60,segs=[],add=(kind,dur,ev)=>segs.push({kind:kind,dur:dur,ev:ev});
+ const clip=(id,t)=>({type:'clip',id:id,t:t});
+ add('intro',LS_SLOT.start,[clip('start',0)]);
+ const left=total-LS_SLOT.start-LS_SLOT.outro-LS_SLOT.deg-LS_SLOT.echo-LS_SLOT.pick;
+ const budget={deg:left*0.4,echo:left*0.3,pick:left*0.3};
+ /* scale degrees: one key for 6 rounds, then a new one */
+ add('intro',LS_SLOT.deg,[clip('deg',0)]);
+ let used=0,k=99,n=0,prevDeg=-1;
+ while(used<budget.deg){
+  if(n%6===0)k=dgPickKey(k,rnd);n++;
+  let d=ch[Math.floor(rnd()*ch.length)];if(d===prevDeg&&ch.length>1&&rnd()<0.5)d=ch[Math.floor(rnd()*ch.length)];prevDeg=d;
+  const ev=[],C=[[0,4,7],[0,5,9],[-1,2,7],[0,4,7]],B=[0,5,7,0];
+  C.forEach((c,i)=>{ev.push({type:'chord',t:i*0.55,d:0.5,notes:c.map(v=>k+v),bass:k-12+B[i]});});
+  ev.push({type:'tone',t:2.65,d:1.0,semi:k+d,v:0.24,role:'q'});
+  ev.push(clip(DEGN[d],6.65));   // 3 s of silence first: name it in your head
+  const p=dgResolve(d);p.forEach((v,i)=>ev.push({type:'tone',t:7.6+i*0.32,d:i===p.length-1?0.7:0.3,semi:k+v,v:0.22,role:'a'}));
+  const dur=7.6+p.length*0.32+1.0;add('deg',dur,ev);used+=dur;
+ }
+ /* echo the third: do, hum, then check */
+ add('intro',LS_SLOT.echo,[clip('echo',0)]);used=0;let pr=99;
+ while(used<budget.echo){
+  let r=pr;for(let i=0;i<8&&(r===pr||r<lo||r>hi-4);i++)r=lo+Math.floor(rnd()*(hi-4-lo+1));pr=r;
+  add('echo',5.6,[{type:'tone',t:0,d:1.0,semi:r,v:0.24,role:'q'},{type:'tone',t:3.5,d:1.5,semi:r,v:0.18,role:'a'},{type:'tone',t:3.5,d:1.5,semi:r+4,v:0.22,role:'a'}]);used+=5.6;
+ }
+ /* pick it out: two notes, hum the low, then the high */
+ add('intro',LS_SLOT.pick,[clip('pick',0)]);used=0;let pl=99;
+ while(used<budget.pick){
+  const q=vxPick([8,9],pl,lo,hi,rnd);pl=q.low;
+  add('pick',10.6,[{type:'tone',t:0,d:1.6,semi:q.low,v:0.2,role:'q'},{type:'tone',t:0,d:1.6,semi:q.low+q.iv,v:0.2,role:'q'},clip('low',1.9),
+   {type:'tone',t:4.9,d:1.0,semi:q.low,v:0.24,role:'a'},clip('high',6.2),{type:'tone',t:9.2,d:1.0,semi:q.low+q.iv,v:0.24,role:'a'}]);used+=10.6;
+ }
+ add('outro',LS_SLOT.outro,[clip('outro',0)]);
+ return segs;
+}
+function lsTotal(segs){return segs.reduce((a,x)=>a+x.dur,0);}
+let lsClips=null,lsURL=null,lsAudio=null,lsWake=null,lsBusy=false,lsMin=10,lsTicked=false;
+function lsLoadClips(){if(lsClips)return Promise.resolve(lsClips);const a=ac();return Promise.all(LS_CLIPS.map(id=>fetch('listen/'+id+'.m4a').then(r=>{if(!r.ok)throw new Error(id);return r.arrayBuffer();}).then(b=>a.decodeAudioData(b)))).then(bufs=>{lsClips={};LS_CLIPS.forEach((id,i)=>lsClips[id]=bufs[i]);return lsClips;});}
+function lsTone(c,semi,t,d,v){const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=freq(semi);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.03);g.gain.setValueAtTime(v,t+Math.max(0.05,d-0.08));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05);}
+async function lsRender(segs,clips,onProg){
+ const parts=[];let len=0;
+ for(let i=0;i<segs.length;i++){
+  const sg=segs[i],c=new OfflineAudioContext(1,Math.ceil(sg.dur*LS_SR),LS_SR);
+  sg.ev.forEach(e=>{
+   if(e.type==='tone')lsTone(c,e.semi,e.t,e.d,e.v);
+   else if(e.type==='chord'){e.notes.forEach(n=>lsTone(c,n,e.t,e.d,0.09));lsTone(c,e.bass,e.t,e.d,0.11);}
+   else if(e.type==='clip'&&clips[e.id]){const src=c.createBufferSource(),g=c.createGain();src.buffer=clips[e.id];g.gain.value=0.9;src.connect(g);g.connect(c.destination);src.start(e.t);}
+  });
+  const buf=await c.startRendering(),f=buf.getChannelData(0),q=new Int16Array(f.length);
+  for(let j=0;j<f.length;j++){const v=Math.max(-1,Math.min(1,f[j]));q[j]=v<0?v*32768:v*32767;}
+  parts.push(q);len+=q.length;if(onProg)onProg((i+1)/segs.length);
+ }
+ const hd=new DataView(new ArrayBuffer(44)),w=(o,t)=>{for(let i=0;i<t.length;i++)hd.setUint8(o+i,t.charCodeAt(i));};
+ w(0,'RIFF');hd.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');hd.setUint32(16,16,true);hd.setUint16(20,1,true);hd.setUint16(22,1,true);hd.setUint32(24,LS_SR,true);hd.setUint32(28,LS_SR*2,true);hd.setUint16(32,2,true);hd.setUint16(34,16,true);w(36,'data');hd.setUint32(40,len*2,true);
+ return new Blob([hd.buffer].concat(parts),{type:'audio/wav'});
+}
+function lsOpts(){const lad=earLadder(S.__deg&&S.__deg.learn),lv=Math.min(3,lad.level),r=vxRange();return {choices:DG_LEVELS[lv].choices,level:lv,lo:r[0],hi:r[1]};}
+function lsMixHTML(min){const o=lsOpts(),seg=listenPlan(min,o,()=>0.5),by=k=>Math.round(seg.filter(x=>x.kind===k).reduce((a,x)=>a+x.dur,0)/60*10)/10;
+ return '<ul class="dg-ol"><li><b>Scale degrees</b> · '+DG_LEVELS[o.level].name+' ('+DG_LEVELS[o.level].sub.split(' — ')[0]+') · about '+Math.round(by('deg'))+' min</li><li><b>Echo the third</b> · hum it, then check · about '+Math.round(by('echo'))+' min</li><li><b>Pick it out</b> · hum the low, then the high · about '+Math.round(by('pick'))+' min</li></ul>';}
+function lsRelease(){try{if(lsWake){lsWake.release();lsWake=null;}}catch(e){}}
+function lsStop(){if(lsAudio){try{lsAudio.pause();}catch(e){}}lsRelease();}
+function openListen(){
+ curId=null;stopDrone();stopPitch();stopDTimer();lsStop();
+ document.getElementById('dCrumb').textContent='Today · Listen on the go';
+ document.getElementById('dBody').innerHTML='<h1 class="d-title">Listen on the Go</h1><div class="d-focus">A track to follow with the phone in your pocket — walking, on the train. No tapping, no looking: each round asks, leaves a gap to answer in your head or hum quietly, then a voice tells you and you hear it.</div><div id="lsBody"></div>';
+ paintListen();
+ document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
+}
+function setListenMin(m){if(lsBusy)return;lsMin=m;const old=lsURL;lsURL=null;lsStop();lsAudio=null;paintListen();if(old)URL.revokeObjectURL(old);}   // swap the player out first, then free the old track
+async function makeListen(){
+ if(lsBusy)return;lsBusy=true;lsTicked=false;paintListen('Making your track…');
+ try{
+  const clips=await lsLoadClips(),segs=listenPlan(lsMin,lsOpts());
+  const blob=await lsRender(segs,clips,p=>{const e=document.getElementById('lsProg');if(e)e.style.width=Math.round(p*100)+'%';});
+  const old=lsURL;lsURL=URL.createObjectURL(blob);lsBusy=false;if(old)URL.revokeObjectURL(old);paintListen('Ready — '+Math.round(lsTotal(segs)/60)+' minutes. Press play, then lock the phone.');
+ }catch(e){lsBusy=false;paintListen('Couldn’t make the track ('+(e&&e.message||'error')+'). Check you’re online the first time, then try again.');}
+}
+function lsWire(){
+ const a=document.getElementById('lsAudio');if(!a)return;lsAudio=a;
+ if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Listening practice · '+lsMin+' min',artist:'Harmony Path',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});}catch(e){}}
+ a.addEventListener('play',()=>{const k=document.getElementById('lsWake');if(k&&k.checked&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{lsWake=w;}).catch(()=>{});});
+ a.addEventListener('pause',lsRelease);a.addEventListener('ended',lsRelease);
+ a.addEventListener('timeupdate',()=>{if(!lsTicked&&a.duration&&a.currentTime>=a.duration*0.8){lsTicked=true;markDayActive();planTick('ears');persist();showToast('Ears done for today');}});
+}
+function lsSave(){if(!lsURL)return;const a=document.createElement('a');a.href=lsURL;a.download='harmony-listening-'+todayStr()+'-'+lsMin+'min.wav';a.click();}
+function paintListen(msg){
+ const el=document.getElementById('lsBody');if(!el)return;
+ let h='<div class="tool-panel"><div class="seg" role="group" aria-label="Length">'+[5,10,15].map(m=>'<button class="seg-b" aria-pressed="'+(lsMin===m)+'"'+(lsBusy?' disabled':'')+' onclick="setListenMin('+m+')">'+m+' min</button>').join('')+'</div>';
+ h+='<div class="t-label">What’s in it today</div>'+lsMixHTML(lsMin);
+ if(lsURL&&!lsBusy){
+  h+='<audio id="lsAudio" class="ls-audio" controls preload="auto" src="'+lsURL+'"></audio>';
+  h+='<label class="ls-wake"><input type="checkbox" id="lsWake"> Keep the screen on while it plays</label>';
+  h+='<div class="t-row"><button class="tbtn tog" onclick="lsSave()">Save audio file</button><button class="tbtn tog" onclick="makeListen()">Make a new track</button></div>';
+ }else h+='<button class="cta" onclick="makeListen()"'+(lsBusy?' disabled':'')+'>'+ico('play')+(lsBusy?'Making your track…':'Make today’s track')+'</button>'+(lsBusy?'<div class="bm-bar"><i id="lsProg"></i></div>':'');
+ h+='<div class="et-msg" role="status">'+(msg||'')+'</div>';
+ h+='<div class="t-hint">Earphones in. After about 80% of the track, today’s Ears step ticks itself. If the sound stops when the phone locks, tick “Keep the screen on”, or use Save audio file and play it from Files.</div></div>';
+ el.innerHTML=h;lsWire();
+}
+function listenTodayHTML(){return '<section class="card"><div class="card-row"><div><div class="card-title">Walking or on the train?</div><div class="card-sub">Listen on the go: a 10-minute track, no tapping or looking. Counts as today’s Ears step.</div></div><button class="btn-outline" onclick="openListen()">Open</button></div></section>';}
 /* ===================== DRILL TIMER (v56) =====================
    Opening a drill starts a countdown in the lesson header, like the guitar app: commit to the time,
    then stop. It never blocks anything; at zero it turns into "Time" and a toast says so once.
@@ -3101,7 +3215,7 @@ function renderToday(){
  if(stp.includes('harm'))h+=planRowHTML(3,'harm','Inside harmony · Pick it out','One run · 3 min','openVoiceX()',has('harm'));
  h+='</section>';
  if(l){const m=moduleOf(id),cp=moduleCp(m);if(cp&&cp.id!==id&&canChallenge(cp.id)&&!isMastered(cp.id))h+='<button class="cta-sec purple" onclick="openLesson(\''+cp.id+'\')">Already solid on Module '+m.n+'? Test out</button>';}
- h+=benchTodayHTML()+offerHTML(P,t)+weekHTML(P,t)+ladderHTML();
+ h+=listenTodayHTML()+benchTodayHTML()+offerHTML(P,t)+weekHTML(P,t)+ladderHTML();
  return h;
 }
 /* Practice calendar: the last 12 weeks, Monday-first columns, one hue (practised) on a neutral
@@ -3155,6 +3269,7 @@ function renderRoom(){
  return '<div class="page-head"><h1 class="display">Practice</h1></div><p class="page-sub">The sound tools from the lessons, in one place — for warm-ups and free practice. Warm up first: gentle humming, lip trills, sirens low to high.</p>'+
  routineHTML()+
  '<button class="cta" onclick="openQuick()">'+ico('mic')+'Start the 5-minute daily review</button>'+
+ '<button class="cta-sec" onclick="openListen()">Listen on the go — no tapping, no looking</button>'+
  '<button class="cta-sec" onclick="go(\'ref\')">Reference — intervals, song ladder &amp; craft</button>'+
  toolHTML('tone')+toolHTML('interval')+toolHTML('row')+metroHTML()+
  '<div class="tool-panel"><div class="t-title">♪ Quick Recorder</div>'+recorderHTML()+'</div>'+

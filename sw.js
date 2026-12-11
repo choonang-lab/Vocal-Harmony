@@ -5,13 +5,15 @@
      · same-origin assets → cache-first  (icons, manifest)
      · Google Fonts       → stale-while-revalidate
 */
-const CACHE = 'harmony-v56';
+const CACHE = 'harmony-v57';
 
 /* Local app-shell files. index.html is essential; the rest are best-effort
    so a missing optional asset (e.g. an icon you haven't added yet) never
    blocks installation. */
 const ESSENTIAL = ['./', './index.html'];
-const OPTIONAL  = ['./manifest.json', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
+const OPTIONAL  = ['./manifest.json', './apple-touch-icon.png', './icon-192.png', './icon-512.png',
+  /* spoken clips for Listen on the go: cached so a track can be made offline on the train */
+  ...['do','re','mi','fa','sol','la','ti','low','high','start','deg','echo','pick','outro'].map((c) => './listen/' + c + '.m4a')];
 
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

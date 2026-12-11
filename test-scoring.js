@@ -100,7 +100,7 @@ const EXPOSE = [
   'belowOf', 'belowLine', 'harmOf', 'rowRunOk', 'setPart',
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
-  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'dtFmt', 'lessonMin', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
 ];
@@ -1188,6 +1188,34 @@ console.log('\n▸ Drill timer: countdown text and lesson minutes');
   eq(A.lessonMin({ time: '~45 min' }), 20, 'capped at 20');
   eq(A.lessonMin({}), 5, 'no time given: 5');
   ok(A.MODULES.every((m) => m.lessons.every((l) => { const n = A.lessonMin(l); return n >= 2 && n <= 20; })), 'every lesson gets a sensible timer');
+}
+
+/* ================================================================ */
+/*  v57 — LISTEN ON THE GO                                           */
+/* ================================================================ */
+console.log('\n▸ Listen on the go: a track you can follow without looking');
+{
+  let seed = 21; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const fsx = require('fs');
+  ok(A.LS_CLIPS.every((c) => fsx.existsSync(__dirname + '/listen/' + c + '.m4a')), 'every spoken clip exists in listen/');
+  for (const m of [5, 10, 15]) {
+    const segs = A.listenPlan(m, { choices: [0, 4, 7], lo: -9, hi: 5 }, rnd), tot = A.lsTotal(segs);
+    ok(tot >= m * 60 && tot <= m * 60 + 30, m + ' min: the track lasts ' + Math.round(tot) + ' s (between ' + m * 60 + ' and +30)');
+    ok(['deg', 'echo', 'pick'].every((k) => segs.some((x) => x.kind === k)), m + ' min: all three blocks are in it');
+    ok(segs.every((x) => x.ev.every((e) => e.t >= 0 && e.t + (e.d || 0) <= x.dur + 1e-9)), m + ' min: nothing spills past the end of its round');
+  }
+  const segs = A.listenPlan(10, { choices: [0, 4, 7], lo: -9, hi: 5 }, rnd), deg = segs.filter((x) => x.kind === 'deg');
+  ok(deg.every((x) => { const q = x.ev.find((e) => e.role === 'q'), c = x.ev.find((e) => e.type === 'clip'), key = x.ev[0].notes[0]; return c.id === A.DEGN[((q.semi - key) % 12 + 12) % 12]; }), 'scale degrees: the voice names the note that was played');
+  ok(deg.every((x) => { const q = x.ev.find((e) => e.role === 'q'), next = x.ev.filter((e) => e.t > q.t).map((e) => e.t); return Math.min(...next) - (q.t + q.d) >= 2.9; }), '…after about 3 s of silence to answer in your head');
+  ok(deg.every((x) => { const a = x.ev.filter((e) => e.role === 'a'), key = x.ev[0].notes[0], last = a[a.length - 1].semi - key; return last === 0 || last === 12; }), '…and the note then walks home to do');
+  ok(deg.every((x) => [0, 4, 7].includes(((x.ev.find((e) => e.role === 'q').semi - x.ev[0].notes[0]) % 12 + 12) % 12)), '…using only the notes of your ladder level');
+  const echo = segs.filter((x) => x.kind === 'echo');
+  ok(echo.every((x) => { const q = x.ev[0], a = x.ev.filter((e) => e.role === 'a'); return a.some((e) => e.semi === q.semi + 4) && a[0].t - (q.t + q.d) >= 2.4; }), 'echo: 2.5 s to hum, then do and the third above it');
+  const pick = segs.filter((x) => x.kind === 'pick');
+  ok(pick.every((x) => { const qs = x.ev.filter((e) => e.role === 'q').map((e) => e.semi).sort((a, b) => a - b), a = x.ev.filter((e) => e.role === 'a').map((e) => e.semi), cl = x.ev.filter((e) => e.type === 'clip').map((e) => e.id); return a[0] === qs[0] && a[1] === qs[1] && cl.join() === 'low,high'; }), 'pick it out: "low" then the low note, "high" then the high note');
+  ok(pick.every((x) => x.ev.filter((e) => e.type === 'tone').every((e) => e.semi >= -9 && e.semi <= 5)) && echo.every((x) => x.ev.every((e) => e.semi >= -9 && e.semi <= 5)), 'every sung note stays inside the voice range');
+  ok(A.LS_SLOT.start >= 5.7 && A.LS_SLOT.deg >= 4.3 && A.LS_SLOT.echo >= 4.1 && A.LS_SLOT.pick >= 4.2 && A.LS_SLOT.outro >= 2.5, 'each spoken intro fits its slot (clip lengths measured)');
+  ok(A.listenTodayHTML().includes('openListen()'), 'Today offers it');
 }
 
 /* ================================================================ */

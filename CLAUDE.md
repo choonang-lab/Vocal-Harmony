@@ -46,6 +46,9 @@ only as an offline validation harness (see Testing), never at runtime.
   ('ears' | 'voice' | 'harm'). A new practice path that should count must call `planTick` too —
   `markDayActive()` only ticks 'voice' when a lesson is open (`curId`). Navigation is the bottom `#tabbar` (`renderNav`); Backup/Restore/Reset, Range
   check and Reference live in the ⋯ menu.
+- **Listen on the go (v57,** `openListen`, `listenPlan`, `lsRender`): a rendered WAV for walking; answers
+  are spoken clips in `listen/` (regenerate with macOS `say -v Samantha -r 170`, phonetic solfège) and
+  must stay listed in sw.js OPTIONAL and `LS_CLIPS`. Keep every question followed by a silent gap.
 - **Drill timer (v56):** every drill/lesson open starts the header countdown (`startDTimer`); a new
   drill screen should call it with its minutes. Colours follow the Personal App Kit (music violet;
   `~/app-kit/DESIGN.md`): one accent — don't reintroduce a separate checkpoint purple.

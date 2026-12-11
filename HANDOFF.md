@@ -6,7 +6,24 @@
 > connector, tell Claude: *"Read HANDOFF.md and CLAUDE.md in choonang-lab/Vocal-Harmony,
 > then continue."* Read `CLAUDE.md` (architecture, conventions, landmines) alongside this.
 
-**Last updated:** 2026-12-05 · **Build: v56 / harmony-v56** — live on GitHub Pages (drill timer; Personal App Kit violet + icon). Builds auto-commit and deploy once verified (CLAUDE.md rule 6). Earlier: v55 `503fee1` (Timing & blend). Earlier: v54 `6eedf9d` (Pick it out in your voice). Earlier: v53 `3e0ee64` (Chord changes). Earlier: v52 `cc2e554` (Monthly check-in). Earlier: v51 `fec77dc` (Harmony in Mandopop). Earlier: v50 `d9f3c8c` (Today = daily plan, weekly goal, ear ladder; title is Harmony Path). Earlier: v49 `d310823` (Scale degrees Start/Learn/guide). Earlier: v48 `8299b17` (Ear routine). Earlier: v47 `ba1b894` (Pick It Out). Earlier: v46 `77e6404` (Think-first gap). Earlier: v45 `3365a3c` (Scale-degree drill). Earlier: v44 `9710cb0` (Interval Ear Test). Earlier: v43 `3124b83` (Module 2 rebuild). Earlier: v42 `2e48eec` (leak check + drone volume). Earlier: v41 `cfb743e`. Earlier: v40 `18948de` (UI/UX redesign). Earlier: v39 `d775bb0` (items 4 + 8). Earlier: v38 `d81c694` (items 6 + 7). Earlier: v37 `2bf0334` (pedagogy items 1/2/3/5), v36 `723d206` (tuner-target audit), v34 `eee3853`, v33 `15cad1e`.
+**Last updated:** 2026-12-11 · **Build: v57 / harmony-v57** — live on GitHub Pages (Listen on the go). Builds auto-commit and deploy once verified (CLAUDE.md rule 6). Earlier: v56 `60560d9` (drill timer, kit violet, icon). Earlier: v55 `503fee1` (Timing & blend). Earlier: v54 `6eedf9d` (Pick it out in your voice). Earlier: v53 `3e0ee64` (Chord changes). Earlier: v52 `cc2e554` (Monthly check-in). Earlier: v51 `fec77dc` (Harmony in Mandopop). Earlier: v50 `d9f3c8c` (Today = daily plan, weekly goal, ear ladder; title is Harmony Path). Earlier: v49 `d310823` (Scale degrees Start/Learn/guide). Earlier: v48 `8299b17` (Ear routine). Earlier: v47 `ba1b894` (Pick It Out). Earlier: v46 `77e6404` (Think-first gap). Earlier: v45 `3365a3c` (Scale-degree drill). Earlier: v44 `9710cb0` (Interval Ear Test). Earlier: v43 `3124b83` (Module 2 rebuild). Earlier: v42 `2e48eec` (leak check + drone volume). Earlier: v41 `cfb743e`. Earlier: v40 `18948de` (UI/UX redesign). Earlier: v39 `d775bb0` (items 4 + 8). Earlier: v38 `d81c694` (items 6 + 7). Earlier: v37 `2bf0334` (pedagogy items 1/2/3/5), v36 `723d206` (tuner-target audit), v34 `eee3853`, v33 `15cad1e`.
+
+## What changed this session (v56 → v57) — Listen on the go (commute, no screen)
+Year-end review plan: learn on the walking commute. Every drill needed taps, so the user had to look.
+- Today card "Walking or on the train?" + Practice entry → `openListen`. Pick 5 / 10 / 15 min, "Make
+  today's track": `listenPlan` (pure) builds segments — intro, Scale degrees at the ear-ladder level
+  (~40%: cadence, note, 3 s silent gap, voice names it, note walks home), Echo the third (~30%: do, 2.5 s
+  to hum, do + the third), Pick it out at Level 1 (~30%: two notes, "low" + 2.5 s, low note, "high" +
+  2.5 s, high note), outro. Track runs min×60 to +30 s.
+- Spoken clips: listen/*.m4a (14 files, 216 KB, macOS `say -v Samantha -r 170`, phonetic spellings:
+  Doe/Ray/Me/Fah/So/Lah/Tee), cached by sw.js so a track can be made offline.
+- `lsRender`: one OfflineAudioContext per round at 16 kHz → 16-bit mono WAV (~19 MB for 10 min);
+  played in an <audio> element (ignores the silent switch; Media Session title for the lock screen).
+  "Keep the screen on" (Wake Lock) and "Save audio file" (download WAV) are fallbacks if iOS pauses
+  a locked home-screen app. At 80% played: markDayActive + planTick('ears') + toast.
+- Harness 468 (+19), mutation-tested. Browser: rendered the real 10-min track, decoded it (616.7 s),
+  checked note / silent gap / voice / walk-home energy per round, and the 80% tick.
+- On-device to check: does playback continue with the iPhone locked in the home-screen app?
 
 ## What changed this session (v55 → v56) — drill timer, kit violet, new icon
 User asked for (1) the guitar app's countdown when you open a drill, and (2) an icon that fits the
