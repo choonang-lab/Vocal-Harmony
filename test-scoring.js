@@ -101,6 +101,7 @@ const EXPOSE = [
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
   'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
 ];
@@ -1219,8 +1220,97 @@ console.log('\n▸ Listen on the go: a track you can follow without looking');
 }
 
 /* ================================================================ */
+/*  v59 — GITHUB BACKUP + todo.json                                  */
+/* ================================================================ */
+async function ghTests() {
+  console.log('\n▸ GitHub backup + todo.json (pure builders, then a mocked network run)');
+  const saved = A.getS(), TOKEN = 'test-token-not-real-0123';
+  // the public app repo is refused, any case; the -data repo is fine
+  ok(['vocal-harmony', 'Vocal-Harmony', 'HARMONY', ' harmony '].every(A.ghPublicRepo), 'public app repo refused, case-insensitively');
+  ok(!['vocal-harmony-data', 'harmony-data', 'my-harmony'].some(A.ghPublicRepo), 'the private -data repo is allowed');
+  // guard: a wiped phone can't overwrite a fuller GitHub copy
+  ok(A.ghGuard(40, 0), 'guard blocks a wiped phone (0 days vs 40 on GitHub)');
+  ok(A.ghGuard(10, 7), 'guard blocks a phone with under 80% of the days');
+  ok(!A.ghGuard(10, 8) && !A.ghGuard(2, 0) && !A.ghGuard(0, 0), 'guard allows 80%+, and a GitHub copy under 3 days');
+  // fixture: Thu 10 Dec 2026, 15-minute plan, ears done; practice days Tue 1, Mon 7, Tue 8, Thu 10
+  A.setS({ __plan: { mins: 15, goal: 4, since: '2026-11-01', snooze: '', done: { '2026-12-10': { s: ['ears'], n: 3 } } },
+    __meta: { streak: 1, best: 3, last: '2026-12-10', quick: 0, days: ['2026-12-01', '2026-12-07', '2026-12-08', '2026-12-10'] } });
+  const td = A.todoData(new Date(2026, 11, 10, 9, 30)), T = td.todo;
+  eq(Object.keys(td).join(), 'todo', 'todo.json has one top-level key, todo');
+  eq(Object.keys(T).join(), 'at,day,items,week', 'todo keys: at, day, items, week');
+  eq(T.day, '2026-12-10', 'day is the local date');
+  ok(!isNaN(Date.parse(T.at)) && /Z$/.test(T.at), 'at is an ISO timestamp');
+  eq(T.items.length, 3, '15-minute plan: three items');
+  ok(T.items.every((x) => Object.keys(x).join() === 't,sub,min,done' && typeof x.t === 'string' && typeof x.sub === 'string' && x.sub.length <= 80 && typeof x.min === 'number' && typeof x.done === 'boolean'), 'every item is {t, sub (<=80), min, done}');
+  eq(T.items.map((x) => x.done).join(), 'true,false,false', 'done follows the plan ticks (ears done)');
+  eq(T.items[0].t + '|' + T.items[2].t, 'Ears · Scale degrees|Inside harmony · Pick it out', 'titles as on Today');
+  ok(/^Voice · /.test(T.items[1].t), 'second item is the Voice step');
+  eq(JSON.stringify(T.week), JSON.stringify({ n: 3, aim: 4, days: ['2026-12-07', '2026-12-08', '2026-12-10'] }), 'week: practice days Mon–Sun only, aim = weekly goal');
+  eq(A.todoData(new Date(2026, 11, 14, 8)).todo.week.n, 0, 'a new Monday starts the week at 0');
+  A.getS().__plan.mins = 10;
+  eq(A.todoData(new Date(2026, 11, 10, 9)).todo.items.length, 2, '10-minute plan: two items');
+  const now = A.todoData(), html = A.renderToday();
+  ok(now.todo.items.every((x) => html.includes(x.t)), 'every todo title appears on the real Today screen');
+  // hash: ignores the backup timestamp, changes with the date
+  const b1 = A.backupData(), b2 = Object.assign({}, b1, { exported: '2001-01-01T00:00:00.000Z' });
+  eq(A.ghHash(A.ghHashInput(b1, '2026-12-10')), A.ghHash(A.ghHashInput(b2, '2026-12-10')), 'hash ignores the backup timestamp');
+  ok(A.ghHash(A.ghHashInput(b1, '2026-12-10')) !== A.ghHash(A.ghHashInput(b1, '2026-12-11')), 'hash changes with the date (first open each day pushes)');
+  ok(!('exported' in JSON.parse(A.ghHashInput(b1, 'x').split('|')[0])), 'hash input drops the timestamp');
+  eq(A.ghDaysOf(b1), 4, 'ghDaysOf counts meta().days');
+  // applyBackup is the shared restore path
+  ok(!A.applyBackup({}) && !A.applyBackup(null) && !A.applyBackup({ lessons: 'x' }), 'restore rejects a non-backup');
+  // ---- mocked network ----
+  _ls[A.GHK] = JSON.stringify({ owner: 'someone', repo: 'vocal-harmony-data', token: TOKEN });
+  ok(A.ghOn(), 'config in its own key turns it on');
+  ok(!JSON.stringify(A.backupData()).includes(TOKEN) && !JSON.stringify(A.todoData()).includes(TOKEN), 'the token is not in the backup or todo');
+  const remote = { files: {}, n: 0, queue: [] }, log = [];
+  sandbox.fetch = async (url, opt) => {
+    opt = opt || {}; const method = opt.method || 'GET', file = url.split('/contents/')[1].split('?')[0];
+    log.push({ method, file, url, auth: (opt.headers || {}).Authorization, body: opt.body });
+    if (method === 'GET') { const f = remote.files[file]; if (!f) return { ok: false, status: 404 };
+      return { ok: true, status: 200, json: async () => ({ sha: f.sha, encoding: 'base64', content: Buffer.from(f.text).toString('base64') }) }; }
+    const q = remote.queue.length ? remote.queue.shift() : 201; if (q >= 300) return { ok: false, status: q };
+    const b = JSON.parse(opt.body); if (remote.files[file] && b.sha !== remote.files[file].sha) return { ok: false, status: 409 };
+    remote.files[file] = { sha: 's' + (++remote.n), text: Buffer.from(b.content, 'base64').toString('utf8') }; return { ok: true, status: q };
+  };
+  delete _ls[A.GHH];
+  await A.ghPush(false);
+  eq(log.map((x) => x.method + ' ' + x.file).join(', '), 'GET harmony.json, PUT harmony.json, GET todo.json, PUT todo.json', 'first push: backup, then todo.json');
+  ok(log.every((x) => x.url.startsWith('https://api.github.com/repos/someone/vocal-harmony-data/contents/') && x.auth === 'Bearer ' + TOKEN), 'every call goes to the -data repo with the token in the header');
+  ok(log.filter((x) => x.body).every((x) => !x.body.includes(TOKEN) && !Buffer.from(JSON.parse(x.body).content, 'base64').toString().includes(TOKEN)), 'the token is never in an uploaded file');
+  const up = JSON.parse(remote.files['harmony.json'].text), upT = JSON.parse(remote.files['todo.json'].text);
+  ok(up.lessons && up.exported && JSON.stringify(up.lessons) === JSON.stringify(A.getS()), 'harmony.json = the Back up progress file');
+  eq(Object.keys(upT.todo).join(), 'at,day,items,week', 'uploaded todo.json has the contract shape');
+  ok(!!_ls[A.GHH], 'pushed hash remembered');
+  log.length = 0; await A.ghPush(false);
+  eq(log.length, 0, 'nothing changed: no second push');
+  A.getS().__plan.done[A.todayStr ? A.todayStr() : ''] = { s: ['ears'], n: 2 };
+  log.length = 0; remote.queue = [409]; remote.files['harmony.json'].sha = 'moved';
+  await A.ghPush(false);
+  eq(log.filter((x) => x.file === 'harmony.json').map((x) => x.method).join(), 'GET,PUT,GET,PUT', 'a 409 retries with a fresh sha');
+  // guard: GitHub holds 40 days, this phone was wiped
+  const full = JSON.parse(remote.files['harmony.json'].text); full.lessons.__meta.days = Array.from({ length: 40 }, (_, i) => A.addDays('2026-10-01', i));
+  remote.files['harmony.json'] = { sha: 'g40', text: JSON.stringify(full) };
+  A.setS({}); delete _ls[A.GHH]; log.length = 0;
+  await A.ghPush(false);
+  ok(!log.some((x) => x.method === 'PUT'), 'guard: a wiped phone does not overwrite 40 days on GitHub');
+  eq(JSON.parse(remote.files['harmony.json'].text).lessons.__meta.days.length, 40, '…and the GitHub copy is untouched');
+  log.length = 0; await A.ghPush(true);
+  ok(log.some((x) => x.method === 'PUT' && x.file === 'harmony.json'), 'Back up anyway overrides the guard');
+  // a public repo in the config never pushes
+  _ls[A.GHK] = JSON.stringify({ owner: 'someone', repo: 'Vocal-Harmony', token: TOKEN }); delete _ls[A.GHH]; log.length = 0;
+  ok(!A.ghOn(), 'public repo config: off'); await A.ghPush(true);
+  eq(log.length, 0, 'public repo: no request at all');
+  // clean up
+  delete _ls[A.GHK]; delete _ls[A.GHH]; delete _ls[A.GHH + '_at']; delete sandbox.fetch;
+  ok(!Object.keys(_ls).some((k) => k.startsWith('harmony_gh')), 'no GitHub settings left behind');
+  A.setS(saved);
+}
+
+/* ================================================================ */
 /*  SUMMARY                                                          */
 /* ================================================================ */
+ghTests().catch((e) => { fail++; fails.push('GitHub tests threw: ' + (e && e.stack || e)); }).then(() => {
 console.log('\n' + '─'.repeat(48));
 if (fail === 0) {
   console.log('✓ ALL GREEN — ' + pass + ' assertions passed');
@@ -1231,3 +1321,4 @@ if (fail === 0) {
   fails.forEach((f) => console.log('  · ' + f));
   process.exit(1);
 }
+});

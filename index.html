@@ -677,6 +677,13 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.45;}
 /* toast: the only shadow; pill; 200ms fade and slide */
 .toast{border-radius:var(--radius-pill);font-size:14px;font-weight:600;padding:9px 16px;background:var(--ink);color:var(--bg);box-shadow:var(--toast-shadow);transition:transform .2s ease,opacity .2s,visibility .2s;}
 .storage-banner{background:var(--warn-soft);color:var(--warn);}
+/* GitHub backup (v59): labelled fields, kit inputs (radius-md, 44px, 1px line border) */
+.gh-f{display:flex;flex-direction:column;gap:6px;margin-top:var(--space-3);font-size:14px;font-weight:600;color:var(--ink-2);}
+.gh-f input{font:inherit;font-weight:400;font-size:16px;min-height:var(--tap-min);padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface);color:var(--ink);}
+.gh-f input:focus-visible{outline:3px solid var(--accent);outline-offset:1px;}
+.gh-st{font-size:14px;line-height:1.45;color:var(--ink-2);padding:10px 12px;border-radius:var(--radius-md);background:var(--surface-2);}
+.gh-st.bad{background:var(--bad-soft);color:var(--bad);}
+.gh-card .t-row{margin-top:var(--space-3);}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto;}
   .toast{transition:opacity .2s,visibility .2s;transform:translateX(-50%);}
@@ -714,11 +721,12 @@ window.__getTheme=function(){return p;};})();
   <div class="menu-sep"></div>
   <button class="menu-item" role="menuitem" onclick="toggleMenu(false);doExport()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Back up progress</button>
   <button class="menu-item" role="menuitem" onclick="toggleMenu(false);document.getElementById('imp').click()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9"></path><path d="M7 14l5-5 5 5"></path><path d="M5 4h14"></path></svg>Restore from backup</button>
+  <button class="menu-item" role="menuitem" onclick="toggleMenu(false);openGitHub()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"></path><path d="M12 16v-5"></path><path d="M9.5 13.5L12 11l2.5 2.5"></path></svg>GitHub backup</button>
   <button class="menu-item danger" role="menuitem" onclick="toggleMenu(false);doReset()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path></svg>Reset all progress</button>
 </div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v58</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v59</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -2931,7 +2939,7 @@ function init(){
  if(S.__meta&&S.__meta.part==='below')TS.part='below';   // remember a low voice's harmony part across visits
  if(S.__meta&&typeof S.__meta.droneVol==='number')TS.droneVol=Math.max(0.2,Math.min(1,S.__meta.droneVol));   // and the drone volume
 }
-function persist(){if(OK)try{localStorage.setItem('harmony_lessons_v1',JSON.stringify(S));}catch(e){}}
+function persist(){if(OK)try{localStorage.setItem('harmony_lessons_v1',JSON.stringify(S));}catch(e){}ghSoon();}   // ghSoon: GitHub backup 8 s later, if it is on
 function st(id){if(!S[id])S[id]={mastered:false,tasks:{},stds:{},notes:'',recorded:false,review:''};return S[id];}
 function isMastered(id){return !!(S[id]&&S[id].mastered);}
 function statusOf(id){if(isMastered(id))return 'mastered';const i=FLAT.indexOf(id);if(i===0)return 'available';return isMastered(FLAT[i-1])?'available':'locked';}
@@ -3448,9 +3456,130 @@ function renderProg(){
  return h;
 }
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
-function doExport(){const blob=new Blob([JSON.stringify({lessons:S,exported:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='harmony-path-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();showToast('Backup downloaded');}
-function doImport(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.lessons){S=d.lessons;persist();render();showToast('Progress restored');}}catch(e){showToast('Could not read that file');}};r.readAsText(f);ev.target.value='';}
+/* the backup file: the whole of S (scores, plan, logs; never audio, which lives in IndexedDB). Also what GitHub backup writes. */
+function backupData(){return {lessons:S,exported:new Date().toISOString()};}
+function applyBackup(d){if(!d||!d.lessons||typeof d.lessons!=='object')return false;S=d.lessons;persist();render();return true;}   // the one restore path (file and GitHub)
+function doExport(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='harmony-path-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();showToast('Backup downloaded');}
+function doImport(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(applyBackup(d))showToast('Progress restored');}catch(e){showToast('Could not read that file');}};r.readAsText(f);ev.target.value='';}
 function doReset(){if(!confirm('Erase all progress and start the path fresh? Export a backup first if unsure.'))return;S={};persist();render();showToast('Progress reset');}
+/* ===================== GITHUB BACKUP + TODAY LIST (v59) =====================
+   The same file as "Back up progress" (backupData), written as harmony.json to a PRIVATE repo through
+   the GitHub contents API, and beside it todo.json: today's plan, read-only, for the owner's Today hub.
+   Settings live in their own key harmony_gh = {owner, repo, token}; the token is never in S, a backup
+   or todo.json. Pushes 8 s after persist(), when the app goes to the background, and on startup —
+   only when ghHashInput (backup minus its timestamp + '|' + today) changed, so the first open of each
+   day always pushes (todo.json is dated). One push at a time; 409/422 retry with a fresh sha (3 tries).
+   Guard (ghGuard): never overwrite a GitHub copy with clearly more practice days than this phone (a
+   wiped or reinstalled phone) unless "Back up anyway"; the screen says to Restore from GitHub first.
+   The public app repo is refused (ghPublicRepo): another app once published a backup on Pages that way. */
+const GHK='harmony_gh',GHH='harmony_gh_hash',GH_FILE='harmony.json',GH_TODO='todo.json',GH_PUBLIC='That is the public app repo. Use the private one ending in -data.';
+let _ghBusy=false,_ghAgain=false,_ghT=null,_ghMsg='';
+/* pure */
+function ghPublicRepo(repo){return /^(vocal-harmony|harmony)$/i.test(String(repo||'').trim());}
+function ghHash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return str.length+':'+h;}
+function ghHashInput(b,day){const c=Object.assign({},b);delete c.exported;return JSON.stringify(c)+'|'+day;}
+function ghDaysOf(b){const M=b&&b.lessons&&b.lessons.__meta;return M&&Array.isArray(M.days)?M.days.length:0;}
+function ghGuard(remoteDays,phoneDays){return remoteDays>=3&&phoneDays<remoteDays*0.8;}   // true = don't overwrite
+/* pure (reads S): today's plan rows as the Today screen titles them; minutes as Today's timer uses them */
+function todoItems(P,day){
+ const id=nextLessonId(),l=id&&lessonById(id),lad=earLadder(S.__deg&&S.__deg.learn),r=P.done[day],has=x=>!!(r&&r.s.includes(x));
+ const it=[{t:'Ears · Scale degrees',sub:'One Learn session · '+DG_LEVELS[Math.min(3,lad.level)].name,min:3,done:has('ears')}];
+ it.push(l?{t:'Voice · '+l.t,sub:(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':''),min:6,done:has('voice')}
+          :{t:'Voice · Daily review',sub:'10 scored trials',min:5,done:has('voice')});
+ if(planSteps(P.mins).includes('harm'))it.push({t:'Inside harmony · Pick it out',sub:'One run',min:3,done:has('harm')});
+ it.forEach(x=>{x.sub=x.sub.slice(0,80);});return it;
+}
+/* pure: practice days (meta().days) this Monday–Sunday; aim = the plan's weekly goal in days */
+function todoWeek(days,goal,day){const ws=weekStartOf(day),we=addDays(ws,6),d=(days||[]).filter(k=>k>=ws&&k<=we).sort();return {n:d.length,aim:goal,days:d};}
+function todoData(now){now=now||new Date();const day=dstr(now),P=plan();return {todo:{at:now.toISOString(),day:day,items:todoItems(P,day),week:todoWeek(meta().days,P.goal,day)}};}
+/* network */
+function ghCfg(){try{return JSON.parse(localStorage.getItem(GHK))||{};}catch(e){return {};}}
+function ghOn(){const g=ghCfg();return !!(g.owner&&g.repo&&g.token)&&!ghPublicRepo(g.repo);}
+function ghUrl(g,file){return 'https://api.github.com/repos/'+encodeURIComponent(g.owner)+'/'+encodeURIComponent(g.repo)+'/contents/'+file;}
+function ghHdr(g,raw){return {'Authorization':'Bearer '+g.token,'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};}
+function ghErr(st){return ({401:'token rejected (expired or mistyped)',403:'token has no write access to this repo',404:'repo not found, or the token does not cover it',409:'conflict, will retry',422:'GitHub rejected the file'})[st]||('GitHub error '+st);}
+function ghB64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);}
+function ghB64d(s){const bin=atob(s.replace(/\s/g,'')),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
+async function ghGet(g,file){
+ const r=await fetch(ghUrl(g,file)+'?t='+Date.now(),{headers:ghHdr(g),cache:'no-store'});
+ if(r.status===404)return null;if(!r.ok)throw new Error(ghErr(r.status));
+ const j=await r.json();let txt;
+ if(j.content&&j.encoding==='base64')txt=ghB64d(j.content);
+ else{const r2=await fetch(ghUrl(g,file)+'?raw='+Date.now(),{headers:ghHdr(g,true),cache:'no-store'});if(!r2.ok)throw new Error(ghErr(r2.status));txt=await r2.text();}   // over 1 MB: no inline content
+ let data=null;try{data=JSON.parse(txt);}catch(e){}
+ return {sha:j.sha,data:data};
+}
+function ghPut(g,file,text,sha,msg){const body={message:msg,content:ghB64e(text)};if(sha)body.sha=sha;
+ return fetch(ghUrl(g,file),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},ghHdr(g)),body:JSON.stringify(body)});}
+async function ghPutTodo(g,td){
+ try{for(let a=0;a<2;a++){const r0=await fetch(ghUrl(g,GH_TODO)+'?t='+Date.now(),{headers:ghHdr(g),cache:'no-store'}),sha=r0.ok?(await r0.json()).sha:null;
+  const r=await ghPut(g,GH_TODO,JSON.stringify(td),sha,'Today list '+td.todo.at);if(r.ok||(r.status!==409&&r.status!==422))return;}}catch(e){}
+}
+function ghAgo(iso){const d=new Date(iso),n=new Date(),p=x=>String(x).padStart(2,'0');return d.toDateString()===n.toDateString()?'today '+p(d.getHours())+':'+p(d.getMinutes()):d.toLocaleDateString(undefined,{day:'numeric',month:'short'});}
+function ghSay(m){_ghMsg=m;const el=document.getElementById('ghStat');if(el){el.textContent=m;el.className='gh-st'+(/fail|more practice|public app|rejected|not found|not a /i.test(m)?' bad':'');}}
+function ghSoon(){if(!ghOn())return;clearTimeout(_ghT);_ghT=setTimeout(()=>ghPush(false),8000);}
+async function ghPush(force){
+ if(!ghOn()||navigator.onLine===false)return;
+ if(_ghBusy){_ghAgain=true;return;}
+ const td=todoData(),b=backupData(),h=ghHash(ghHashInput(b,td.todo.day));
+ if(!force&&localStorage.getItem(GHH)===h)return;
+ _ghBusy=true;ghSay('Backing up…');const g=ghCfg();
+ try{
+  for(let a=0;a<3;a++){
+   const cur=await ghGet(g,GH_FILE);
+   if(cur&&cur.data&&!force){const R=ghDaysOf(cur.data),P=ghDaysOf(b);
+    if(ghGuard(R,P)){ghSay('Not backed up: GitHub holds more practice days than this phone ('+R+' vs '+P+'). Restore from GitHub first.');return;}}
+   const r=await ghPut(g,GH_FILE,JSON.stringify(b),cur&&cur.sha,'Backup '+b.exported);
+   if(r.ok){localStorage.setItem(GHH,h);localStorage.setItem(GHH+'_at',b.exported);ghSay('Backed up to GitHub '+ghAgo(b.exported)+'.');await ghPutTodo(g,td);return;}
+   if(r.status!==409&&r.status!==422)throw new Error(ghErr(r.status));
+  }
+  throw new Error('kept conflicting, try again');
+ }catch(e){ghSay('Backup failed: '+(e&&e.message||'error'));}
+ finally{_ghBusy=false;if(_ghAgain){_ghAgain=false;setTimeout(()=>ghPush(false),1000);}}
+}
+/* screen (⋯ menu → GitHub backup), in the detail panel */
+function ghEsc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function openGitHub(){
+ curId=null;stopDrone();stopPitch();stopDTimer();lsStop();
+ document.getElementById('dCrumb').textContent='Backup · GitHub';
+ document.getElementById('dBody').innerHTML='<h1 class="d-title">GitHub Backup</h1><div class="d-focus">Your progress saved to a private GitHub repo by itself: a few seconds after you practise, when you leave the app, and on the first open each day. Same file as Back up progress — scores and logs, no recordings. Today’s plan goes beside it as todo.json for the Today app.</div><div id="ghBody"></div>';
+ paintGitHub();
+ document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
+}
+function paintGitHub(){
+ const el=document.getElementById('ghBody');if(!el)return;const g=ghCfg(),at=localStorage.getItem(GHH+'_at');
+ const msg=_ghMsg||(ghOn()?'On.'+(at?' Last backup '+ghAgo(at)+'.':''):'Off. Fill in the three boxes, then Save and back up.');
+ el.innerHTML='<section class="card gh-card"><div class="gh-st'+(/fail|more practice|public app|rejected|not found|not a /i.test(msg)?' bad':'')+'" id="ghStat" role="status">'+ghEsc(msg)+'</div>'+
+  '<label class="gh-f">GitHub account<input id="gh-owner" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+ghEsc(g.owner)+'"></label>'+
+  '<label class="gh-f">Private repo (ends in -data)<input id="gh-repo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="vocal-harmony-data" value="'+ghEsc(g.repo)+'"></label>'+
+  '<label class="gh-f">Token'+(g.token?' (saved, leave blank to keep)':'')+'<input id="gh-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(g.token?'••••••••':'github_pat_…')+'"></label>'+
+  '<div class="t-row"><button class="tbtn" type="button" onclick="ghSave()">Save and back up</button><button class="tbtn tog" type="button" onclick="ghRestore()">Restore from GitHub</button></div>'+
+  '<div class="t-row"><button class="tbtn tog" type="button" onclick="ghAnyway()">Back up anyway</button>'+(g.token?'<button class="tbtn tog" type="button" onclick="ghForget()">Forget token</button>':'')+'</div>'+
+  '<p class="t-hint">Use a private repo only. The token stays on this phone and is never in a backup.</p></section>';
+}
+/* read the boxes; refuse the public app repo BEFORE anything is saved (so nothing can push there later) */
+function ghVals(){
+ const v=id=>{const e=document.getElementById(id);return e&&e.value?String(e.value).trim():'';};
+ const g=ghCfg(),o=v('gh-owner'),r=v('gh-repo'),t=v('gh-token');
+ if(ghPublicRepo(r)){ghSay(GH_PUBLIC);return null;}
+ g.owner=o;g.repo=r;if(t)g.token=t;localStorage.setItem(GHK,JSON.stringify(g));return g;
+}
+async function ghSave(){if(!ghVals())return;if(!ghOn()){ghSay('Fill in account, repo and token.');return;}_ghMsg='';localStorage.removeItem(GHH);await ghPush(false);paintGitHub();}
+async function ghAnyway(){if(!ghVals())return;if(!ghOn()){ghSay('Fill in account, repo and token.');return;}await ghPush(true);}
+async function ghRestore(){
+ if(!ghVals())return;if(!ghOn()){ghSay('Fill in account, repo and token.');return;}
+ ghSay('Reading GitHub…');const g=ghCfg();
+ try{const cur=await ghGet(g,GH_FILE);if(!cur||!cur.data){ghSay('No backup in that repo yet.');return;}
+  if(!cur.data.lessons||typeof cur.data.lessons!=='object'){ghSay('The file on GitHub is not a Harmony Path backup.');return;}
+  const n=ghDaysOf(cur.data),when=cur.data.exported?' from '+ghAgo(cur.data.exported):'';
+  if(!confirm('Replace the progress on this phone with the GitHub copy'+when+' ('+n+' practice day'+(n===1?'':'s')+')?')){ghSay('Restore cancelled. Nothing changed.');return;}
+  applyBackup(cur.data);ghSay('Restored from GitHub.');closeDetail();showToast('Progress restored');}
+ catch(e){ghSay('Restore failed: '+(e&&e.message||'error'));}
+}
+function ghForget(){const g=ghCfg();delete g.token;localStorage.setItem(GHK,JSON.stringify(g));_ghMsg='';paintGitHub();showToast('Token forgotten');}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ghOn()){clearTimeout(_ghT);ghPush(false);}});
+window.addEventListener('online',()=>ghSoon());
+if(ghOn())setTimeout(()=>ghPush(false),4000);
 init();
 view='today';   /* always land on Today — it shows the range-check card itself when there is no profile yet */
 render();

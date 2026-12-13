@@ -49,6 +49,18 @@ only as an offline validation harness (see Testing), never at runtime.
 - **Listen on the go (v57,** `openListen`, `listenPlan`, `lsRender`): a rendered WAV for walking; answers
   are spoken clips in `listen/` (regenerate with macOS `say -v Samantha -r 170`, phonetic solfège) and
   must stay listed in sw.js OPTIONAL and `LS_CLIPS`. Keep every question followed by a silent gap.
+- **GitHub backup + todo.json (v59,** `ghPush`, `openGitHub`, ⋯ menu): `backupData()` (the Back up progress
+  file, `{lessons:S, exported}`, no audio) goes to a PRIVATE repo as `harmony.json`; restores go through
+  `applyBackup()` (file and GitHub alike). Settings in their own key `harmony_gh` {owner, repo, token}: the
+  token must never enter S, a backup or todo.json. The public app repo is refused (`ghPublicRepo`, checked
+  BEFORE saving; `ghOn` is false for it too). Pushes 8 s after `persist()`, on hide, on startup — only if
+  `ghHashInput` (backup minus timestamp + '|' + today) changed (`harmony_gh_hash`). `ghGuard`: never overwrite a
+  GitHub copy with >=3 practice days when this phone has <80% of them, unless "Back up anyway".
+  **todo.json contract** (the owner's Today hub parses it; change only together with that app):
+  `{"todo":{"at":ISO,"day":"YYYY-MM-DD","items":[{"t","sub"(<=80),"min","done"}],"week":{"n","aim","days":[]}}}`
+  from `todoData()`: items = today's plan rows titled as on Today (`todoItems` mirrors `renderToday` — if you
+  rename a plan row, change both; the harness checks the titles match); week = `meta().days` Mon–Sun, aim =
+  `plan().goal`.
 - **Drill timer (v56):** every drill/lesson open starts the header countdown (`startDTimer`); a new
   drill screen should call it with its minutes. Colours follow the Personal App Kit (music violet;
   `~/app-kit/DESIGN.md`): one accent — don't reintroduce a separate checkpoint purple.
@@ -74,7 +86,7 @@ only as an offline validation harness (see Testing), never at runtime.
   note the interlude module is `n:3.5` (a float) between 3 and 4. `FLAT` is the flattened lesson
   list; lessons unlock sequentially along it (`statusOf`).
 - **State:** `st(id)` → per-lesson `{mastered, stds{}, ...}`. Persisted to localStorage key
-  `harmony_lessons_v1`. Backup/Restore/Reset live in the UI.
+  `harmony_lessons_v1`. Backup/Restore/Reset and GitHub backup live in the ⋯ menu.
 - **Auto-scoring:** a lesson may carry `auto:{checks:[...]}`. Each check has a `kind` and ticks
   specific `stds` when met (`checkMet`/`evaluateAuto`). `paintLessonLog` renders live progress.
   All standards ticked → mastery. Scored paths are ALWAYS optional, added *beside* the manual
