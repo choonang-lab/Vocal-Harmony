@@ -100,7 +100,7 @@ const EXPOSE = [
   'belowOf', 'belowLine', 'harmOf', 'rowRunOk', 'setPart',
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
-  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
@@ -1013,8 +1013,19 @@ console.log('\n▸ Today: 10-minute plan, weekly goal, forgiving messages, ear l
   // week counting
   let P = mk({ done: { [MON]: full, [A.addDays(MON, 1)]: { s: ['ears'], n: 2 } } });
   let w = A.weekInfo(P, MON, A.addDays(MON, 2));
-  eq(w.complete, 1, 'one complete day counts, a part day does not');
-  eq(w.days.map((d) => d.st).join(), 'done,part,none,fut,fut,fut,fut', 'day states: done, part, today (none yet), future');
+  eq(JSON.stringify([w.complete, w.full]), '[2,1]', 'v60: an ears-only day counts toward the goal; full-plan days tracked separately');
+  eq(w.days.map((d) => d.st).join(), 'done,done,none,fut,fut,fut,fut', 'day states: ears-only shows as done, today (none yet), future');
+  P = mk({ done: { [MON]: { s: ['voice'], n: 2 } } }); w = A.weekInfo(P, MON, A.addDays(MON, 2));
+  eq(JSON.stringify([w.complete, w.days[0].st]), '[0,"part"]', 'voice without ears is a part day');
+  // ears-only nudge, silent until 3 practice days in a row were ears only
+  const eo = { s: ['ears'], n: 2 }, D5 = A.addDays(MON, 4);
+  eq(A.earsOnlyRun(mk({ done: { [MON]: eo, [A.addDays(MON, 2)]: eo, [A.addDays(MON, 3)]: eo } }), D5), 3, 'three ears-only practice days, gaps skipped');
+  eq(A.earsOnlyRun(mk({ done: { [MON]: eo, [A.addDays(MON, 1)]: full, [A.addDays(MON, 3)]: eo } }), D5), 1, 'a full day ends the run');
+  eq(A.earsOnlyRun(mk({ done: { [A.addDays(MON, 3)]: { s: ['ears', 'voice'], n: 3 } } }), D5), 0, 'ears + voice on a 15-minute day is not ears only');
+  const nudgeP = mk({ done: { [MON]: eo, [A.addDays(MON, 1)]: eo, [A.addDays(MON, 2)]: eo } });
+  ok(/ears are ahead/.test(A.planStatus(nudgeP, [MON, A.addDays(MON, 1), A.addDays(MON, 2)], A.addDays(MON, 3)).msg), 'after 3 ears-only days the plan asks for the Voice lesson');
+  ok(!/ears are ahead/.test(A.planStatus(mk({ done: { [MON]: eo, [A.addDays(MON, 1)]: eo } }), [MON, A.addDays(MON, 1)], A.addDays(MON, 2)).msg), 'two ears-only days stay silent');
+  eq(A.planOffer(mk({ done: (() => { const o = {}; ['2026-11-09', '2026-11-16'].forEach((ws) => [0, 1, 2, 3].forEach((i) => { o[A.addDays(ws, i)] = eo; })); return o; })() }), MON), null, 'ears-only weeks do not offer 15 minutes');
   eq(w.left, 5, 'days left include today');
   // forgiving messages
   const T = A.addDays(MON, 3); // Thursday
@@ -1245,7 +1256,7 @@ async function ghTests() {
   eq(T.items.map((x) => x.done).join(), 'true,false,false', 'done follows the plan ticks (ears done)');
   eq(T.items[0].t + '|' + T.items[2].t, 'Ears · Scale degrees|Inside harmony · Pick it out', 'titles as on Today');
   ok(/^Voice · /.test(T.items[1].t), 'second item is the Voice step');
-  eq(JSON.stringify(T.week), JSON.stringify({ n: 2, aim: 4, days: ['2026-12-07', '2026-12-08'] }), 'week: full-plan days Mon–Sun only (as Harmony’s This week card), aim = weekly goal');
+  eq(JSON.stringify(T.week), JSON.stringify({ n: 4, aim: 4, days: ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'], full: 2, earsOnly: 2 }), 'week: counted days Mon–Sun (ears-only included, as Harmony’s This week card), full-plan days and the ears-only run ride along');
   eq(A.todoData(new Date(2026, 11, 14, 8)).todo.week.n, 0, 'a new Monday starts the week at 0');
   A.getS().__plan.mins = 10;
   eq(A.todoData(new Date(2026, 11, 10, 9)).todo.items.length, 2, '10-minute plan: two items');

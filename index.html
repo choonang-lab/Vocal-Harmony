@@ -726,7 +726,7 @@ window.__getTheme=function(){return p;};})();
 </div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v59</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v60</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -3253,19 +3253,26 @@ function addDays(k,n){const d=pdate(k);d.setDate(d.getDate()+n);return dstr(d);}
 function weekStartOf(k){const d=pdate(k);d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d);}   // Monday
 /* pure: is a day's record complete for the plan size it was made under? */
 function dayComplete(rec){if(!rec||!rec.s)return false;return planSteps(rec.n===3?15:10).every(x=>rec.s.includes(x));}
+/* v60 (owner, 13 Dec 2026): an ears-only day COUNTS toward the weekly goal (ears are the spine of ear training).
+   Full-plan days are still tracked, silently: they gate the offer to grow to 15 minutes and the ears-only nudge. */
+function dayCounts(rec){return dayComplete(rec)||!!(rec&&rec.s&&rec.s.includes('ears'));}
+/* pure: how many of the most recent practice days in a row were ears only (days with no practice are skipped;
+   looks back 21 days, from yesterday if today has nothing yet) */
+function earsOnlyRun(P,today){let n=0;for(let i=0;i<21;i++){const k=addDays(today,-i),r=P.done[k];if(!dayCounts(r))continue;if(dayComplete(r))break;if(r.s.includes('voice'))break;n++;}return n;}
+const EARS_NUDGE=3;
 /* pure: one week (Mon–Sun) — per-day state, complete count, days left including today */
 function weekInfo(P,ws,today){
- const days=[];let complete=0;
- for(let i=0;i<7;i++){const k=addDays(ws,i),r=P.done[k],c=dayComplete(r);if(c)complete++;days.push({k:k,st:c?'done':(r&&r.s.length?'part':(k>today?'fut':'none')),today:k===today});}
+ const days=[];let complete=0,full=0;
+ for(let i=0;i<7;i++){const k=addDays(ws,i),r=P.done[k],c=dayCounts(r);if(c)complete++;if(dayComplete(r))full++;days.push({k:k,st:c?'done':(r&&r.s.length?'part':(k>today?'fut':'none')),today:k===today});}
  const left=days.filter(d=>d.k>=today&&d.st!=='done').length;
- return {ws:ws,days:days,complete:complete,left:left,met:complete>=P.goal};
+ return {ws:ws,days:days,complete:complete,full:full,left:left,met:complete>=P.goal,fullMet:full>=P.goal};
 }
 /* pure: offer to grow to 15 (two full weeks at goal) or step back to 10 (two full weeks missed) */
 function planOffer(P,today){
  const ws=weekStartOf(today),w1=addDays(ws,-7),w2=addDays(ws,-14);
  if(P.snooze===ws||!P.since||P.since>w2)return null;   // needs two full weeks of history
  const a=weekInfo(P,w1,today),b=weekInfo(P,w2,today);
- if(P.mins===10&&a.met&&b.met)return 'up';
+ if(P.mins===10&&a.fullMet&&b.fullMet)return 'up';   // growing needs full-plan weeks, not ears-only ones
  if(P.mins===15&&!a.met&&!b.met)return 'down';
  return null;
 }
@@ -3278,6 +3285,7 @@ function planStatus(P,days,today){
  if(done)return {title:'Done for today',msg:w.met?'That makes '+w.complete+' this week — goal met. Anything more is a bonus.':'That’s '+w.complete+' of '+g+' this week. See you tomorrow, or whenever you can.'};
  const title='Your '+P.mins+' minutes';
  if(last===undefined)return {title:title,msg:'Start small. Today’s '+P.mins+' minutes is the whole job.'};
+ if(earsOnlyRun(P,today)>=EARS_NUDGE&&!(P.done[today]&&P.done[today].s.includes('voice')))return {title:title,msg:'Your ears are ahead: the last '+earsOnlyRun(P,today)+' practice days were ears only. Today, add the Voice lesson (about 6 minutes).'};
  if(gap>=3)return {title:title,msg:'Welcome back. No catching up needed — today’s '+P.mins+' minutes is all that counts.'};
  if(w.met)return {title:title,msg:'This week’s goal is already met — today is a bonus.'};
  if(w.complete+w.left<g)return {title:title,msg:'This week’s goal is out of reach, but every day still counts — and Monday is a fresh start.'};
@@ -3491,7 +3499,7 @@ function todoItems(P,day){
 }
 /* pure: practice days (meta().days) this Monday–Sunday; aim = the plan's weekly goal in days */
 function todoWeek(days,goal,day){const ws=weekStartOf(day),we=addDays(ws,6),d=(days||[]).filter(k=>k>=ws&&k<=we).sort();return {n:d.length,aim:goal,days:d};}
-function todoData(now){now=now||new Date();const day=dstr(now),P=plan();return {todo:{at:now.toISOString(),day:day,items:todoItems(P,day),week:todoWeek(Object.keys(P.done||{}).filter(k=>dayComplete(P.done[k])),P.goal,day)}};}   // full-plan days, as Harmony's own This week card counts them
+function todoData(now){now=now||new Date();const day=dstr(now),P=plan();return {todo:{at:now.toISOString(),day:day,items:todoItems(P,day),week:Object.assign(todoWeek(Object.keys(P.done||{}).filter(k=>dayCounts(P.done[k])),P.goal,day),{full:weekInfo(P,weekStartOf(day),day).full,earsOnly:earsOnlyRun(P,day)})}};}   // counted days (ears-only included), as Harmony's This week card counts them; full + earsOnly ride along for the Today hub
 /* network */
 function ghCfg(){try{return JSON.parse(localStorage.getItem(GHK))||{};}catch(e){return {};}}
 function ghOn(){const g=ghCfg();return !!(g.owner&&g.repo&&g.token)&&!ghPublicRepo(g.repo);}
