@@ -1233,7 +1233,7 @@ async function ghTests() {
   ok(A.ghGuard(10, 7), 'guard blocks a phone with under 80% of the days');
   ok(!A.ghGuard(10, 8) && !A.ghGuard(2, 0) && !A.ghGuard(0, 0), 'guard allows 80%+, and a GitHub copy under 3 days');
   // fixture: Thu 10 Dec 2026, 15-minute plan, ears done; practice days Tue 1, Mon 7, Tue 8, Thu 10
-  A.setS({ __plan: { mins: 15, goal: 4, since: '2026-11-01', snooze: '', done: { '2026-12-10': { s: ['ears'], n: 3 } } },
+  A.setS({ __plan: { mins: 15, goal: 4, since: '2026-11-01', snooze: '', done: { '2026-12-01': { s: A.planSteps(15), n: 3 }, '2026-12-07': { s: A.planSteps(15), n: 3 }, '2026-12-08': { s: A.planSteps(10), n: 2 }, '2026-12-09': { s: ['ears'], n: 3 }, '2026-12-10': { s: ['ears'], n: 3 } } },
     __meta: { streak: 1, best: 3, last: '2026-12-10', quick: 0, days: ['2026-12-01', '2026-12-07', '2026-12-08', '2026-12-10'] } });
   const td = A.todoData(new Date(2026, 11, 10, 9, 30)), T = td.todo;
   eq(Object.keys(td).join(), 'todo', 'todo.json has one top-level key, todo');
@@ -1245,7 +1245,7 @@ async function ghTests() {
   eq(T.items.map((x) => x.done).join(), 'true,false,false', 'done follows the plan ticks (ears done)');
   eq(T.items[0].t + '|' + T.items[2].t, 'Ears · Scale degrees|Inside harmony · Pick it out', 'titles as on Today');
   ok(/^Voice · /.test(T.items[1].t), 'second item is the Voice step');
-  eq(JSON.stringify(T.week), JSON.stringify({ n: 3, aim: 4, days: ['2026-12-07', '2026-12-08', '2026-12-10'] }), 'week: practice days Mon–Sun only, aim = weekly goal');
+  eq(JSON.stringify(T.week), JSON.stringify({ n: 2, aim: 4, days: ['2026-12-07', '2026-12-08'] }), 'week: full-plan days Mon–Sun only (as Harmony’s This week card), aim = weekly goal');
   eq(A.todoData(new Date(2026, 11, 14, 8)).todo.week.n, 0, 'a new Monday starts the week at 0');
   A.getS().__plan.mins = 10;
   eq(A.todoData(new Date(2026, 11, 10, 9)).todo.items.length, 2, '10-minute plan: two items');

@@ -3491,7 +3491,7 @@ function todoItems(P,day){
 }
 /* pure: practice days (meta().days) this Monday–Sunday; aim = the plan's weekly goal in days */
 function todoWeek(days,goal,day){const ws=weekStartOf(day),we=addDays(ws,6),d=(days||[]).filter(k=>k>=ws&&k<=we).sort();return {n:d.length,aim:goal,days:d};}
-function todoData(now){now=now||new Date();const day=dstr(now),P=plan();return {todo:{at:now.toISOString(),day:day,items:todoItems(P,day),week:todoWeek(meta().days,P.goal,day)}};}
+function todoData(now){now=now||new Date();const day=dstr(now),P=plan();return {todo:{at:now.toISOString(),day:day,items:todoItems(P,day),week:todoWeek(Object.keys(P.done||{}).filter(k=>dayComplete(P.done[k])),P.goal,day)}};}   // full-plan days, as Harmony's own This week card counts them
 /* network */
 function ghCfg(){try{return JSON.parse(localStorage.getItem(GHK))||{};}catch(e){return {};}}
 function ghOn(){const g=ghCfg();return !!(g.owner&&g.repo&&g.token)&&!ghPublicRepo(g.repo);}
