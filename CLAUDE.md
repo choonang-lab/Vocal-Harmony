@@ -1,5 +1,7 @@
 # CLAUDE.md — Harmony Path
 
+> **Read `~/app-kit/APPS.md` first** (on the owner's Mac): how the apps connect, one session per app, the `todo.json` contract for the Today hub, privacy and token rules. Update it if this change alters how apps connect.
+
 > **Resuming / switching machines?** Read **`HANDOFF.md`** first — current build (v32), what
 > changed last session, the test harness, and open tasks. This file is the stable reference;
 > HANDOFF.md is the live session state.
