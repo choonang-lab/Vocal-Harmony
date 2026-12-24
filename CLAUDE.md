@@ -26,7 +26,7 @@ only as an offline validation harness (see Testing), never at runtime.
    node -e "const fs=require('fs');new Function('function c(){'+fs.readFileSync('index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1]+'}');console.log('parse OK')"
    ```
 3. **Bump BOTH version markers together on any shippable change** — or the PWA serves stale cache:
-   - `index.html`: build marker `title="build">vN`  (currently **v32** — confirm first).
+   - `index.html`: build marker `title="build">vN`  (confirm the current one first).
    - `sw.js`: cache constant `harmony-vN` (must match — currently **harmony-v32**).
 4. **Validate scoring LOGIC with a node harness before shipping.** Parse-OK is not enough; the
    check-kinds carry real logic. (No harness is committed yet — committing one is a priority task.)
@@ -44,14 +44,16 @@ only as an offline validation harness (see Testing), never at runtime.
 - **Rendering:** view-based. Global `view` selects what `render()` paints into `#main` via
   innerHTML. Views: `today` (landing — next lesson + one-tap `startSession`), `path` (the module
   roadmap; a numeric view maps here with that module expanded), `setup`, `room` (Practice tab),
-  `ref`, `prog`. **Today (v50) is a daily plan** (`renderToday`, `S.__plan`): steps tick via `planTick`
+  `ref`, `prog`, `more`. **Today (v50) is a daily plan** (`renderToday`, `S.__plan`): steps tick via `planTick`
   ('ears' | 'voice' | 'harm'). A new practice path that should count must call `planTick` too —
-  `markDayActive()` only ticks 'voice' when a lesson is open (`curId`). Navigation is the bottom `#tabbar` (`renderNav`); Backup/Restore/Reset, Range
-  check and Reference live in the ⋯ menu.
+  `markDayActive()` only ticks 'voice' when a lesson is open (`curId`). Navigation is the bottom `#tabbar` (`renderNav`): Today,
+  Path, Practice, Progress, More. **More (v61, `renderMore`)** holds the range check, Reference, GitHub backup, backup
+  file, theme and (last) Reset: the same order and words as the owner's other apps (`~/app-kit/DESIGN.md`, Layout
+  shell). There is no top bar: every tab starts with `headHTML(context, title)`.
 - **Listen on the go (v57,** `openListen`, `listenPlan`, `lsRender`): a rendered WAV for walking; answers
   are spoken clips in `listen/` (regenerate with macOS `say -v Samantha -r 170`, phonetic solfège) and
   must stay listed in sw.js OPTIONAL and `LS_CLIPS`. Keep every question followed by a silent gap.
-- **GitHub backup + todo.json (v59,** `ghPush`, `openGitHub`, ⋯ menu): `backupData()` (the Back up progress
+- **GitHub backup + todo.json (v59,** `ghPush`, `paintGitHub`, More tab): `backupData()` (the Back up progress
   file, `{lessons:S, exported}`, no audio) goes to a PRIVATE repo as `harmony.json`; restores go through
   `applyBackup()` (file and GitHub alike). Settings in their own key `harmony_gh` {owner, repo, token}: the
   token must never enter S, a backup or todo.json. The public app repo is refused (`ghPublicRepo`, checked
@@ -88,7 +90,10 @@ only as an offline validation harness (see Testing), never at runtime.
   note the interlude module is `n:3.5` (a float) between 3 and 4. `FLAT` is the flattened lesson
   list; lessons unlock sequentially along it (`statusOf`).
 - **State:** `st(id)` → per-lesson `{mastered, stds{}, ...}`. Persisted to localStorage key
-  `harmony_lessons_v1`. Backup/Restore/Reset and GitHub backup live in the ⋯ menu.
+  `harmony_lessons_v1`. Backup/Restore/Reset and GitHub backup live on More.
+- **Restore merges (v61, `mergeLessons`, pure):** it never replaces S. The phone's practice stays, what only the backup
+  has is added, nothing earned is taken away, and the same copy twice adds nothing. **A new store in S needs a line in
+  `mergeLessons`** (and a case in the harness's `mergeTests`, which also runs 400 random pairs).
 - **Auto-scoring:** a lesson may carry `auto:{checks:[...]}`. Each check has a `kind` and ticks
   specific `stds` when met (`checkMet`/`evaluateAuto`). `paintLessonLog` renders live progress.
   All standards ticked → mastery. Scored paths are ALWAYS optional, added *beside* the manual

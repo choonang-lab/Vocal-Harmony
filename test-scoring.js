@@ -101,7 +101,7 @@ const EXPOSE = [
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
   'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
-  'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'ghPush', 'ghOn', 'GHK', 'GHH',
+  'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
 ];
@@ -1233,6 +1233,73 @@ console.log('\n▸ Listen on the go: a track you can follow without looking');
 /* ================================================================ */
 /*  v59 — GITHUB BACKUP + todo.json                                  */
 /* ================================================================ */
+function mergeTests() {
+  console.log('\n▸ Restore merges: nothing on the phone is lost, nothing earned is taken away');
+  const saved = A.getS(), J = (x) => JSON.parse(JSON.stringify(x)), les = (o) => Object.assign({ mastered: false, tasks: {}, stds: {}, notes: '', recorded: false, review: '' }, o);
+  const phone = () => ({ '1.1': les({ mastered: true, stds: { 0: true, 1: true }, notes: 'soft onset', attempts: [{ t: 300, pass: true }] }), '1.2': les({ stds: { 0: true, 1: false }, jump: { 4: { bestPasses: 7, lastPasses: 7, lastTotal: 10, sessions: 3 } } }),
+    __meta: { streak: 2, best: 5, last: '2026-12-24', quick: 4, think: 4, days: ['2026-12-20', '2026-12-23', '2026-12-24'], review: { M3: { hist: [true, false], n: 9, ok: 6, last: '2026-12-24' } } },
+    __plan: { mins: 15, goal: 5, since: '2026-11-20', snooze: '', done: { '2026-12-24': { s: ['ears'], n: 3 } } },
+    __deg: { best: { '0-l': 4 }, runs: [], learn: { best: { 0: 9 }, runs: [{ d: '2026-12-23', k: '0', n: 8 }, { d: '2026-12-24', k: '0', n: 9 }] }, pref: { l: 1, m: false, learn: true } },
+    __bench: { key: 2, takes: [{ id: 'n', d: '2026-12-22', pct: 60 }] }, __profile: { low: 48, high: 67, root: 0, ts: 50 } });
+  const old = () => ({ '1.1': les({ stds: { 0: true, 2: true }, notes: 'hum first', attempts: [{ t: 100, pass: false }, { t: 300, pass: true }] }), '1.2': les({ mastered: true, stds: { 1: true }, jump: { 4: { bestPasses: 8, lastPasses: 5, lastTotal: 10, sessions: 2 }, 7: { bestPasses: 3, sessions: 1 } } }),
+    __meta: { streak: 1, best: 9, last: '2026-12-22', quick: 2, think: 0, days: ['2026-12-20', '2026-12-22'], review: { M3: { hist: [false], n: 3, ok: 1, last: '2026-12-22' }, P5: { hist: [true], n: 1, ok: 1, last: '2026-12-22' } } },
+    __plan: { mins: 10, goal: 4, since: '2026-11-01', snooze: '', done: { '2026-12-22': { s: ['ears', 'voice'], n: 2 }, '2026-12-24': { s: ['voice'], n: 3 } } },
+    __deg: { best: { '0-l': 6 }, runs: [{ d: '2026-12-22', k: '0-l', n: 6 }], learn: { best: { 0: 8 }, runs: [{ d: '2026-12-23', k: '0', n: 3 }] }, pref: { l: 0, m: true, learn: false } },
+    __bench: { key: 0, takes: [{ id: 'o', d: '2026-11-22', pct: 40 }] }, __tb: { log: [{ id: 'z', d: '2026-12-01', a: { t1: 1 } }] }, __profile: { low: 40, high: 60, root: 3, ts: 10 } });
+  const m = A.mergeLessons(phone(), old());
+  ok(m['1.1'].mastered && m['1.2'].mastered, 'a lesson mastered on either copy is mastered');
+  eq(JSON.stringify(m['1.1'].stds), '{"0":true,"1":true,"2":true}', 'ticks from both copies');
+  eq(m['1.1'].notes, 'soft onset\n\nhum first', 'two different notes: both kept');
+  eq(m['1.1'].attempts.map((x) => x.t).join(), '100,300', 'attempts joined, no doubles, in time order');
+  ok(m['1.2'].jump[4].bestPasses === 8 && m['1.2'].jump[4].lastPasses === 7 && m['1.2'].jump[4].sessions === 3 && m['1.2'].jump[7].bestPasses === 3, 'best score from either, last score from the fuller record');
+  eq(m.__meta.days.join(), '2026-12-20,2026-12-22,2026-12-23,2026-12-24', 'practice days joined (newer phone days survive)');
+  ok(m.__meta.streak === 3 && m.__meta.best === 9 && m.__meta.last === '2026-12-24', 'streak recounted over the joined days; best streak kept');
+  ok(m.__meta.think === 4 && m.__plan.mins === 15 && m.__plan.goal === 5 && m.__plan.since === '2026-11-01', 'this phone keeps its settings; the earlier plan start is kept');
+  ok(m.__meta.review.M3.n === 9 && m.__meta.review.P5.n === 1, 'review skills: fuller record, plus the ones only the backup has');
+  ok(A.dayComplete(m.__plan.done['2026-12-22']) && m.__plan.done['2026-12-24'].s.slice().sort().join() === 'ears,voice', 'plan ticks joined by day');
+  ok(m.__deg.best['0-l'] === 6 && m.__deg.runs.length === 1 && m.__deg.pref.l === 1, 'streak tests: best and runs joined, phone setting kept');
+  ok(A.levelPassed(m.__deg.learn.runs), 'an ear level already passed stays passed');
+  ok(m.__bench.takes.map((x) => x.id).join() === 'o,n' && m.__bench.key === 2 && m.__tb.log.length === 1 && m.__profile.low === 48, 'check-ins by date, own check-in key, listen-back log added, newer voice range');
+  eq(JSON.stringify(A.mergeLessons(m, old())), JSON.stringify(m), 'restoring the same copy again adds nothing');
+  eq(JSON.stringify(A.mergeLessons(phone(), phone())), JSON.stringify(phone()), 'restoring an identical copy changes nothing');
+  // a wiped phone that has opened the app once
+  A.setS({}); A.meta(); A.plan(); const w = A.mergeLessons(J(A.getS()), old());
+  ok(w.__plan.goal === 4 && w.__meta.think === 0 && w.__meta.best === 9 && w['1.2'].mastered && w.__meta.days.length === 2 && w.__profile.root === 3 && w.__bench.key === 0, 'a wiped phone gets everything back, settings included');
+  // applyBackup reports what it added
+  A.setS(phone()); let r = A.applyBackup({ lessons: old() });
+  eq(A.restoredMsg(r), 'Restored: 1 practice day and 1 lesson added.', 'the message says what was added');
+  r = A.applyBackup({ lessons: old() }); ok(!r.changed && /Nothing to add/.test(A.restoredMsg(r)), 'second time: nothing to add');
+  // damaged or hostile files must not break or empty the phone
+  const base = JSON.stringify(A.mergeLessons(phone(), {}));
+  eq(base, JSON.stringify(phone()), 'an empty backup changes nothing');
+  ok(A.applyBackup({ lessons: [] }) === false, 'a list is not a backup');
+  [JSON.parse('{"__proto__":{"x":1},"constructor":{"mastered":true},"1.1":null,"1.2":7,"__meta":[],"__plan":"x"}'), { '1.1': { attempts: 'x', stds: 3, jump: [1], rows: { runs: null }, notes: 5 }, __meta: { days: 'x', review: { M3: null } }, __plan: { done: { '2026-12-24': null } }, __deg: { runs: 'x', learn: null, best: [] }, __bench: { takes: [null] }, __tb: { log: {} } }].forEach((bad, i) => {
+    let o = null; try { o = A.mergeLessons(phone(), bad); } catch (e) { o = { err: e.stack }; }
+    ok(!o.err && o['1.1'].mastered && o['1.1'].attempts.length === 1 && o.__meta.days.length === 3 && o.__plan.mins === 15 && o.__deg.learn.runs.length === 2 && ({}).x === undefined, 'damaged file ' + (i + 1) + ': phone data intact' + (o.err ? ' ' + o.err : ''));
+  });
+  // random pairs: never lose, never double, always settle
+  let sd = 7; const R = (n) => { sd = (sd * 1103515245 + 12345) % 2147483648; return Math.floor(sd / 2147483648 * n); }, D = () => A.addDays('2026-10-01', R(80));
+  const rnd = () => { const o = {}; A.FLAT.slice(0, 8).forEach((id) => { if (R(3)) { o[id] = les({ mastered: !R(3), stds: { [R(3)]: true }, tasks: { [R(4)]: !!R(2) }, attempts: Array.from({ length: R(24) }, () => ({ t: R(1e6), pass: !!R(2) })).sort((x, y) => x.t - y.t), rows: { runs: Array.from({ length: R(11) }, () => ({ clean: !!R(2), pct: R(4) })) }, drReps: R(4) }); } });
+    const days = [...new Set(Array.from({ length: 1 + R(20) }, D))].sort(); o.__meta = { streak: 1, best: 1 + R(9), last: days[days.length - 1], quick: R(5), days };
+    o.__plan = { mins: R(2) ? 10 : 15, goal: 3 + R(3), since: D(), snooze: '', done: {} }; days.forEach((d) => { o.__plan.done[d] = { s: ['ears', 'voice', 'harm'].slice(0, 1 + R(3)), n: 2 + R(2) }; });
+    o.__deg = { best: {}, runs: [], learn: { best: {}, runs: Array.from({ length: R(12) }, () => ({ d: D(), k: String(R(3)), n: R(11) })).sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0)) } }; return o; };
+  let bad = 0, why = '';
+  for (let i = 0; i < 400; i++) { const a = rnd(), b = rnd(), ja = JSON.stringify(a), jb = JSON.stringify(b), o = A.mergeLessons(a, b), chk = (c, s) => { if (!c) { bad++; why = why || s + ' #' + i; } };
+    chk(ja === JSON.stringify(a) && jb === JSON.stringify(b), 'inputs changed');
+    [a, b].forEach((x) => { A.FLAT.slice(0, 8).forEach((id) => { if (!x[id]) return; chk(!x[id].mastered || o[id].mastered, 'mastered lost'); Object.keys(x[id].stds).forEach((k) => chk(o[id].stds[k], 'tick lost')); chk((o[id].drReps || 0) >= x[id].drReps, 'reps lost'); });
+      x.__meta.days.forEach((d) => chk(o.__meta.days.includes(d), 'day lost')); chk(o.__meta.best >= x.__meta.best, 'best lost');
+      Object.keys(x.__plan.done).forEach((d) => { chk(!A.dayComplete(x.__plan.done[d]) || A.dayComplete(o.__plan.done[d]), 'full day lost'); x.__plan.done[d].s.forEach((s) => chk(o.__plan.done[d].s.includes(s), 'plan tick lost')); });
+      ['0', '1', '2'].forEach((k) => chk(!A.levelPassed(x.__deg.learn.runs.filter((q) => q.k === k)) || A.levelPassed(o.__deg.learn.runs.filter((q) => q.k === k)), 'ear level lost')); });
+    A.FLAT.slice(0, 8).forEach((id) => { if (o[id]) chk(o[id].attempts.length <= 24 && o[id].rows.runs.length <= 10, 'log too long'); if (a[id]) chk(JSON.stringify(o[id].rows.runs.slice(-a[id].rows.runs.length || 99)) === JSON.stringify(a[id].rows.runs) || !a[id].rows.runs.length, 'phone runs lost'); });
+    const again = A.mergeLessons(o, b); chk(JSON.stringify(again) === JSON.stringify(o), 'not settled'); chk(JSON.stringify(A.mergeLessons(o, a)) === JSON.stringify(o), 'own old copy changes it'); }
+  ok(!bad, '400 random pairs: nothing lost, nothing doubled, a second restore adds nothing' + (bad ? ' — ' + bad + ' problems, first: ' + why : ''));
+  // More tab
+  A.setS(phone()); const h = A.renderMore(), at = (s) => h.indexOf(s);
+  ok(['Settings and backup', 'Your range', 'Reference', 'GitHub backup', 'Backup file', 'Theme', 'Start over', 'title="build"'].every((s, i, L) => at(s) >= 0 || s === 'title="build"') && at('GitHub backup') < at('Backup file') && at('Backup file') < at('Theme') && at('Theme') < at('Reset all progress'), 'More: settings, GitHub backup, backup file, theme, then reset last');
+  ok(/C3 to G4/.test(h), 'More shows the saved voice range');
+  ok(A.renderToday().includes('ak-title">Harmony Path') && /ak-eyebrow">\w{3} \d+ \w{3} · \d of 5 this week/.test(A.renderToday()), 'Today: date and week in the small line, the app name as title');
+  A.setS(saved);
+}
 async function ghTests() {
   console.log('\n▸ GitHub backup + todo.json (pure builders, then a mocked network run)');
   const saved = A.getS(), TOKEN = 'test-token-not-real-0123';
@@ -1321,6 +1388,7 @@ async function ghTests() {
 /* ================================================================ */
 /*  SUMMARY                                                          */
 /* ================================================================ */
+mergeTests();
 ghTests().catch((e) => { fail++; fails.push('GitHub tests threw: ' + (e && e.stack || e)); }).then(() => {
 console.log('\n' + '─'.repeat(48));
 if (fail === 0) {

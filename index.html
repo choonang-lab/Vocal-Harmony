@@ -56,12 +56,6 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html{scroll-behavior:smooth;overflow-x:clip;}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-.topbar{position:sticky;top:0;z-index:200;}
-.site-header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 20px 12px;padding-top:calc(env(safe-area-inset-top) + 16px);box-shadow:var(--shadow-sm);}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:0 auto;}
-.logo h1{font-size:1.1rem;font-weight:800;letter-spacing:-0.02em;}
-.logo h1 span{color:var(--accent);}
-.logo p{font-size:0.65rem;color:var(--muted);margin-top:1px;letter-spacing:0.02em;}
 .header-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
 .hbtn{font-family:inherit;font-size:0.72rem;font-weight:600;padding:7px 12px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text2);border-radius:var(--radius-md);cursor:pointer;transition:all .15s;white-space:nowrap;}
 .hbtn:hover{background:var(--surface2);border-color:var(--accent);color:var(--accent);}
@@ -276,8 +270,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-si
 .streak-box .sk-l{font-size:0.6rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
 .road-tag.mando{background:var(--pink-bg);color:var(--pink);}
 @media(max-width:768px){
-  .site-header{padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;}
-  .logo p{display:none;}
   .ntab{font-size:0.84rem;padding:12px 13px;}
   .d-title{font-size:1.25rem;}
   .item-text{font-size:0.95rem;}
@@ -289,32 +281,15 @@ body{font-size:15px;}
 .display{font-family:var(--f-display);font-weight:800;letter-spacing:-0.02em;line-height:1.04;color:var(--text);}
 .eyebrow{font-family:var(--f-mono);font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);}
 .ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;}
-.site-header{padding:calc(env(safe-area-inset-top) + 12px) 18px 10px;box-shadow:none;}
-.header-inner{max-width:760px;}
-.logo{display:flex;align-items:baseline;gap:8px;}
-.logo-zh{font-family:var(--f-display);font-weight:800;font-size:1.25rem;color:var(--text);}
-.logo-en{font-family:var(--f-display);font-weight:800;font-size:1.2rem;letter-spacing:-0.01em;color:var(--text);}
-.logo-en span{color:var(--accent);}
-.logo-v{font-family:var(--f-mono);font-size:0.68rem;color:var(--muted);}
 .icon-btn{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
 .icon-btn:hover{border-color:var(--accent);color:var(--accent);}
-.menu-scrim{display:none;position:fixed;inset:0;z-index:950;}
-.menu-scrim.open{display:block;}
-.menu{display:none;position:fixed;top:calc(env(safe-area-inset-top) + 62px);right:12px;z-index:960;width:min(300px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:8px;}
-.menu.open{display:block;}
-.menu-h{font-family:var(--f-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px 6px;}
-.menu-item{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:0 10px;border:0;background:none;border-radius:10px;font:inherit;font-size:0.92rem;font-weight:600;color:var(--text);cursor:pointer;text-align:left;}
-.menu-item:hover{background:var(--surface2);}
-.menu-item .ico{color:var(--muted);}
-.menu-item.danger,.menu-item.danger .ico{color:var(--red);}
-.menu-sep{height:1px;background:var(--border);margin:6px 4px;}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--surface2);}
 .seg-b{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--text2);font:inherit;font-size:0.88rem;font-weight:600;cursor:pointer;}
 .seg-b[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700;}
 .menu .seg{margin:0 4px 4px;}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:800;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));padding:6px 6px env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--border);}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:800;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));padding:6px 6px env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--border);}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--muted);font:inherit;font-size:0.72rem;font-weight:600;cursor:pointer;}
-.tab .ico{width:24px;height:24px;stroke-width:1.8;}
+.tab .ico{width:22px;height:22px;stroke-width:2;}
 .tab[aria-current="page"]{color:var(--accent);font-weight:700;}
 .wrap{max-width:760px;padding:18px 18px calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px);}
 /* hidden = invisible, not just shifted: sitting above the tab bar, an 80px slide no longer
@@ -323,9 +298,6 @@ body{font-size:15px;}
 .toast.show{opacity:1;visibility:visible;}
 .mod-head .mtag{font-family:var(--f-mono);font-size:0.7rem;font-weight:600;}
 .mod-head h2{font-family:var(--f-display);font-size:2rem;font-weight:800;line-height:1.05;margin-top:6px;}
-.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;}
-.page-head h1{font-size:2.2rem;}
-.page-count{font-family:var(--f-mono);font-size:0.82rem;font-weight:600;color:var(--muted);}
 .page-sub{font-size:0.86rem;color:var(--text2);margin-top:8px;line-height:1.45;}
 .bar{background:var(--track);border:0;height:6px;}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-top:14px;}
@@ -334,7 +306,6 @@ body{font-size:15px;}
 .card-sub{font-size:0.82rem;color:var(--text2);margin-top:3px;line-height:1.4;}
 .card-eyebrow > span:last-child{white-space:nowrap;}
 .card-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--f-mono);font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
-.pills{display:flex;flex-wrap:wrap;gap:8px;}
 .pill{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:0.82rem;font-weight:600;color:var(--text2);}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);}
 .pill.amber{background:var(--amber-bg);border-color:transparent;color:var(--amber);}
@@ -349,9 +320,6 @@ body{font-size:15px;}
 .cta-sec.purple{border-color:var(--purple-line);background:var(--purple-bg);color:var(--purple);}
 .btn-outline{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--accent);background:none;color:var(--accent);font:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;}
 .qd-cta{border-radius:16px;font-weight:700;min-height:52px;}
-.hero{display:flex;flex-direction:column;gap:9px;margin-top:20px;}
-.hero h1{font-size:2.5rem;}
-.hero-focus{font-size:0.95rem;line-height:1.5;color:var(--text2);}
 .warm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;}
 .warm div{background:var(--surface2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;}
 .warm b{font-family:var(--f-mono);font-size:0.7rem;color:var(--accent);}
@@ -599,41 +567,45 @@ div.ls{cursor:default;}
 body{font-family:var(--font-body);font-size:16px;line-height:1.45;}
 /* numbers line up: everything that used the old mono face now uses tabular figures */
 .mod-prog span,.l-badge,.chip,.road-body b,.pmod-n,.pmod-c,.bcard-sub,.tsel,.pd-read,.rec-time,.slider-val,.hold-num,
-.ll-auto,.ll-prog b,.ll-note,.ll-b,.ll-lk,.metro-dot,.qd-big,.score-val,.streak-box .sk-n,.logo-v,.page-count,
+.ll-auto,.ll-prog b,.ll-note,.ll-b,.ll-lk,.metro-dot,.qd-big,.score-val,.streak-box .sk-n,
 .card-eyebrow,.warm b,.rm-eyebrow,.acc > summary .acc-meta,.pd-lock,.pd-gauge text,.kpi-v,.kpi-l,.cal-days,.pm-c,
 .skl-v,.et-n,.wk-n,.wk-d small,.lad-c,.bm-delta,.bm-d,.tb-head,.d-timer,.et-bar span,.rt-n,.build-mark{font-variant-numeric:tabular-nums;}
 /* labels: the kit eyebrow (system face, muted, uppercase) instead of accent/mono */
 .eyebrow{font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted);}
-.mod-head .mtag,.d-h,.d-h.cp,.d-h.std,.card-eyebrow,.menu-h,.tool-panel .t-title,.t-label,.rm-eyebrow,.kpi-l,.ls-part,
+.mod-head .mtag,.d-h,.d-h.cp,.d-h.std,.card-eyebrow,.tool-panel .t-title,.t-label,.rm-eyebrow,.kpi-l,.ls-part,
 .think-l,.dg-h,.tb-head,.tb-g,.d-close,.wk-goal,.streak-box .sk-l,.l-status{font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
 .bcard-title{color:var(--ink);}
 .bcard li::before{color:var(--muted);}
 .warm b{font-family:var(--font-body);font-size:12px;color:var(--muted);}
 .slider-val{color:var(--ink);}
 .qd-big,.streak-box .sk-n{color:var(--ink);}
-/* header: quiet chrome; the app name is plain text, the screen title below is the one Archivo line */
-.site-header{border-bottom:1px solid var(--line);}
-.header-inner,.wrap{max-width:var(--content-max);}
-.logo-en{font-family:var(--font-body);font-size:15px;font-weight:700;letter-spacing:0;color:var(--ink-2);}
-.logo-en span{color:inherit;}
+.wrap{max-width:var(--content-max);}
 .icon-btn{border-radius:var(--radius-md);border-color:var(--line-strong);background:var(--surface);}
 /* screen titles: Archivo 800, once per screen, one size everywhere */
-.display,.hero h1,.page-head h1,.mod-head h2,.d-title{font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-0.01em;}
-.pd-note,.t-target b,.rm-node .n,.logo-zh{font-family:var(--font-body);}
-.hero{gap:var(--space-1);}
-.hero-focus{margin-top:var(--space-1);}
+.mod-head h2,.d-title{font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-0.01em;}
+.pd-note,.t-target b,.rm-node .n{font-family:var(--font-body);}
 /* build marker: bottom of Today, kit caption */
 .build-mark{margin:var(--space-6) 0 0;text-align:center;font-size:12px;color:var(--muted);}
+/* shared header (Personal App Kit, v61): scrolls with the page; eyebrow 24px under the safe area in every app */
+.ak-header{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-2) 2px var(--space-2);}
+.ak-eyebrow{font-size:13px;color:var(--muted);letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+.ak-title{font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-0.01em;margin:0;}
+.ak-header + .card{margin-top:var(--space-1);}
+.ak-header + .page-sub{margin-top:0;}
+.plan-h{font-size:18px;font-weight:700;line-height:1.25;margin:0;}
+.card-eyebrow + .plan-h{margin-top:6px;}
+.t-row.two{margin-top:var(--space-3);}
+.t-row.two .tbtn{flex:1 1 0;min-width:0;}
+.tbtn.danger{color:var(--bad);}
 /* layout: kit gutters and card gap */
-.wrap{padding:var(--space-4) var(--space-4) calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px);}
+.wrap{padding:calc(env(safe-area-inset-top) + var(--space-4)) var(--space-4) calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px);}
 .d-body{padding:var(--space-4) var(--space-4) 0;max-width:var(--content-max);}
 .d-foot{margin:20px calc(-1 * var(--space-4)) 0;padding:12px var(--space-4) calc(env(safe-area-inset-bottom) + 14px);}
 .card,.bcard,.tool-panel{margin-top:var(--space-3);}
 /* cards: radius-lg, 1px line, no shadow, no coloured edges, no tinted fills, no nesting */
-.card,.bcard,.acc,.kpi,.streak-box,.lesson,.lesson-log,.tool-panel,.tb,.rm-card,.menu{border-radius:var(--radius-lg);box-shadow:none;}
+.card,.bcard,.acc,.kpi,.streak-box,.lesson,.lesson-log,.tool-panel,.tb,.rm-card{border-radius:var(--radius-lg);box-shadow:none;}
 .bcard,.tool-panel,.acc.cp,.offer,.lesson,.lesson.cp,.lesson.mastered,.lesson.available,.lesson.cp.mastered{border:1px solid var(--line);background:var(--surface);}
 .lesson:hover{box-shadow:none;}
-.menu{border-color:var(--line-strong);}
 /* inset areas inside a card: surface-2, no border (not a card inside a card) */
 .pd,.rec,.cp-note,.challenge-note,.vx-voice,.warm div{border:0;border-radius:var(--radius-md);background:var(--surface-2);}
 .pd.locked{background:var(--accent-soft);}
@@ -670,7 +642,7 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.45;}
 .metro-dot.accent{background:var(--ink);border-color:var(--ink);color:var(--bg);}
 /* tab bar: accent text on accent-soft for the current tab; safe-area padding kept */
 .tabbar{gap:4px;padding:6px 8px env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line);}
-.tab{min-height:var(--tap-min);margin-bottom:6px;border-radius:10px;font-size:13px;font-weight:700;color:var(--muted);}
+.tab{min-height:var(--tap-min);margin-bottom:6px;border-radius:10px;gap:2px;font-size:12px;font-weight:700;color:var(--muted);}
 .tab[aria-current="page"]{color:var(--accent);background:var(--accent-soft);}
 .tab:focus-visible,.cta:focus-visible,.cta-sec:focus-visible,.tbtn:focus-visible,.seg-b:focus-visible,.icon-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 @media(min-width:769px){.tabbar{max-width:var(--content-max);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}}
@@ -681,7 +653,7 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.45;}
 .gh-f{display:flex;flex-direction:column;gap:6px;margin-top:var(--space-3);font-size:14px;font-weight:600;color:var(--ink-2);}
 .gh-f input{font:inherit;font-weight:400;font-size:16px;min-height:var(--tap-min);padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface);color:var(--ink);}
 .gh-f input:focus-visible{outline:3px solid var(--accent);outline-offset:1px;}
-.gh-st{font-size:14px;line-height:1.45;color:var(--ink-2);padding:10px 12px;border-radius:var(--radius-md);background:var(--surface-2);}
+.gh-st{margin-top:var(--space-3);font-size:14px;line-height:1.45;color:var(--ink-2);padding:10px 12px;border-radius:var(--radius-md);background:var(--surface-2);}
 .gh-st.bad{background:var(--bad-soft);color:var(--bad);}
 .gh-card .t-row{margin-top:var(--space-3);}
 @media (prefers-reduced-motion: reduce){
@@ -703,30 +675,11 @@ window.__getTheme=function(){return p;};})();
 </script>
 </head>
 <body>
-<div class="topbar">
-<header class="site-header"><div class="header-inner">
-  <div class="logo"><span class="logo-en">Harmony <span>Path</span></span></div>
-  <button class="icon-btn" id="menuBtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false" onclick="toggleMenu()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"></circle></svg></button>
-  <input type="file" id="imp" accept="application/json" style="display:none" onchange="doImport(event)">
-</div></header>
+<input type="file" id="imp" accept="application/json,.json" style="display:none" onchange="doImport(event)">
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
-</div>
-<div class="menu-scrim" id="menuScrim" onclick="toggleMenu(false)"></div>
-<div class="menu" id="menu" role="menu" aria-label="More options">
-  <div class="menu-h">Appearance</div>
-  <div class="seg" role="group" aria-label="Theme"><button class="seg-b theme-opt" data-theme-opt="auto" onclick="setThemePref('auto')">Auto</button><button class="seg-b theme-opt" data-theme-opt="light" onclick="setThemePref('light')">Light</button><button class="seg-b theme-opt" data-theme-opt="dark" onclick="setThemePref('dark')">Dark</button></div>
-  <div class="menu-sep"></div>
-  <button class="menu-item" role="menuitem" onclick="toggleMenu(false);go('setup')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>Find your range (Module 0)</button>
-  <button class="menu-item" role="menuitem" onclick="toggleMenu(false);go('ref')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg>Reference — intervals &amp; songs</button>
-  <div class="menu-sep"></div>
-  <button class="menu-item" role="menuitem" onclick="toggleMenu(false);doExport()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Back up progress</button>
-  <button class="menu-item" role="menuitem" onclick="toggleMenu(false);document.getElementById('imp').click()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9"></path><path d="M7 14l5-5 5 5"></path><path d="M5 4h14"></path></svg>Restore from backup</button>
-  <button class="menu-item" role="menuitem" onclick="toggleMenu(false);openGitHub()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"></path><path d="M12 16v-5"></path><path d="M9.5 13.5L12 11l2.5 2.5"></path></svg>GitHub backup</button>
-  <button class="menu-item danger" role="menuitem" onclick="toggleMenu(false);doReset()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path></svg>Reset all progress</button>
-</div>
 <main class="wrap" id="main"></main>
-<!-- build marker (bump with sw.js CACHE); shown at the bottom of Today -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v60</span></p></template>
+<!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v61</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -954,10 +907,11 @@ document.addEventListener('touchend',unlockAudio,{passive:true});
 document.addEventListener('click',unlockAudio);
 /* ---- line icons (replace emoji); stroke = currentColor so they follow the theme ---- */
 const ICONS={
- today:'<path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path>',
+ today:'<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>',
  path:'<circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="5" r="2"></circle><path d="M8 19h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8"></path>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path>',
- chart:'<path d="M3 20h18"></path><path d="M6 20v-6"></path><path d="M12 20V7"></path><path d="M18 20v-10"></path>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>',
+ more:'<circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"></path>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path>',
  chevd:'<path d="M6 9l6 6 6-6"></path>',
@@ -968,8 +922,10 @@ const ICONS={
  stop:'<rect x="6" y="6" width="12" height="12" rx="2"></rect>'
 };
 function ico(n){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';}
-/* ---- ⋯ menu + theme ---- */
-function toggleMenu(force){const m=document.getElementById('menu'),sc=document.getElementById('menuScrim'),b=document.getElementById('menuBtn');if(!m)return;const open=(force===undefined)?!m.classList.contains('open'):!!force;m.classList.toggle('open',open);if(sc)sc.classList.toggle('open',open);if(b)b.setAttribute('aria-expanded',String(open));if(open)syncThemeBtns();}
+/* ---- shared header + theme ---- */
+/* every tab: a small line of context, then the title (first tab = the app's name, others = the tab's name) */
+function headHTML(eye,title){return '<header class="ak-header"><div class="ak-eyebrow">'+eye+'</div><h1 class="ak-title">'+title+'</h1></header>';}
+function dayLabel(d){return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];}
 function setThemePref(v){if(window.__setTheme)window.__setTheme(v);syncThemeBtns();}
 function syncThemeBtns(){const p=window.__getTheme?window.__getTheme():'auto';document.querySelectorAll('.theme-opt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeOpt===p)));}
 const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -1603,7 +1559,7 @@ function renderSetup(){
  const haveBoth=profileDraft.low!=null&&profileDraft.high!=null;
  const curVoice=haveBoth?(voiceOverride||voiceType((profileDraft.low+profileDraft.high)/2)):'';
  const card=(id,label,val,which)=>'<div style="flex:1;background:var(--surface-2);border-radius:var(--radius-md);padding:14px;text-align:center"><div style="font-size:12px;opacity:.7;margin-bottom:6px">'+label+'</div><div id="'+id+'" style="font:700 24px/1 var(--font-body);font-variant-numeric:tabular-nums;margin-bottom:12px">'+val+'</div><button class="tbtn sec" onclick="armRange(\''+which+'\')">Capture</button></div>';
- let h='<div class="mod-head"><div class="mtag">Module 0</div><h2>Find Your Range</h2><p>A one-minute voice check so the drone and the exercises sit where you can actually sing them. Optional, and you can redo it any time from this tab.</p></div>';
+ let h=headHTML('Module 0','Find your range')+'<p class="page-sub">A one-minute voice check so the drone and the exercises sit where you can actually sing them. Optional, and you can redo it any time from More.</p>';
  h+='<div class="tool-panel"><div class="t-title">Voice range check</div>'+tunerHTML('tuner_setup');
  h+='<div style="display:flex;gap:10px;margin:12px 0">'+card('rngLow','Lowest comfortable note',haveBoth||profileDraft.low!=null?(profileDraft.low!=null?rangeMidiName(profileDraft.low):'—'):'—','low')+card('rngHigh','Highest comfortable note',profileDraft.high!=null?rangeMidiName(profileDraft.high):'—','high')+'</div>';
  h+='<div id="rangeMsg" style="min-height:18px;font-size:13px;text-align:center;margin:4px 0;font-weight:600"></div>';
@@ -2797,10 +2753,11 @@ function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0
 /* Practice-day history (meta().days, 'YYYY-MM-DD', last 400). Older installs had only a streak
    counter, so on first read rebuild what we can: the current streak's run of days, every dated
    hold attempt, and each review skill's last date. */
-function backfillDays(M){
+function backfillDays(M,all){
+ all=all||S;
  const set=new Set();
  if(M.last&&M.streak){const p=M.last.split('-').map(Number);for(let i=0;i<Math.min(M.streak,400);i++)set.add(dstr(new Date(p[0],p[1]-1,p[2]-i)));}
- Object.keys(S).forEach(k=>{const v=S[k];if(v&&Array.isArray(v.attempts))v.attempts.forEach(a=>{if(a&&a.t)set.add(dstr(new Date(a.t)));});});
+ Object.keys(all).forEach(k=>{const v=all[k];if(v&&Array.isArray(v.attempts))v.attempts.forEach(a=>{if(a&&a.t)set.add(dstr(new Date(a.t)));});});
  const R=M.review||{};Object.keys(R).forEach(k=>{if(R[k]&&R[k].last)set.add(R[k].last);});
  return [...set].sort().slice(-400);
 }
@@ -2935,6 +2892,9 @@ let OK=false,S={};
 function init(){
  try{localStorage.setItem('_t','1');localStorage.removeItem('_t');OK=true;}catch(e){OK=false;document.getElementById('sb').style.display='block';}
  if(OK){try{S=JSON.parse(localStorage.getItem('harmony_lessons_v1')||'{}');}catch(e){S={};}}
+ syncPrefs();
+}
+function syncPrefs(){   // the saved settings the sound tools read; also after a restore
  if(S.__profile&&typeof S.__profile.root==='number')TS.root=S.__profile.root;
  if(S.__meta&&S.__meta.part==='below')TS.part='below';   // remember a low voice's harmony part across visits
  if(S.__meta&&typeof S.__meta.droneVol==='number')TS.droneVol=Math.max(0.2,Math.min(1,S.__meta.droneVol));   // and the drone volume
@@ -2946,11 +2906,12 @@ function statusOf(id){if(isMastered(id))return 'mastered';const i=FLAT.indexOf(i
 function lessonById(id){for(const m of MODULES)for(const l of m.lessons)if(l.id===id)return l;}
 function moduleProgress(m){const tot=m.lessons.length;const done=m.lessons.filter(l=>isMastered(l.id)).length;return {done,tot};}
 let view='today';
-function navTab(){if(view==='today')return 'today';if(view==='room'||view==='ref')return 'practice';if(view==='prog')return 'progress';return 'path';}
+let subFrom='path';   // the tab that opened a sub-screen (range check, reference), so tapping it goes back
+function navTab(){if(view==='today')return 'today';if(view==='room')return 'practice';if(view==='prog')return 'progress';if(view==='more')return 'more';if(view==='setup'||view==='ref')return subFrom;return 'path';}
 function renderNav(){
  const el=document.getElementById('tabbar');if(!el)return;const cur=navTab();
- const T=[['today','Today','today','today'],['path','Path','path','path'],['practice','Practice','mic','room'],['progress','Progress','chart','prog']];
- el.innerHTML=T.map(t=>'<button class="tab"'+(cur===t[0]?' aria-current="page"':'')+' onclick="go(\''+t[3]+'\')">'+ico(t[2])+t[1]+'</button>').join('');
+ const T=[['today','Today','today','today'],['path','Path','path','path'],['practice','Practice','mic','room'],['progress','Progress','chart','prog'],['more','More','more','more']];
+ el.innerHTML=T.map(t=>'<button class="tab" data-tab="'+t[0]+'"'+(cur===t[0]?' aria-current="page"':'')+' onclick="go(\''+t[3]+'\')">'+ico(t[2])+t[1]+'</button>').join('');
 }
 /* ---- Path: one vertical roadmap replaces the per-module tabs ---- */
 let pathOpen=null;
@@ -2976,8 +2937,8 @@ function renderPath(){
  const next=nextLessonId(),nm=next?moduleOf(next):null;
  if(pathOpen===null)pathOpen=nm?nm.n:MODULES[0].n;
  const tot=FLAT.length,doneN=FLAT.filter(isMastered).length,pset=!!profile();
- let h='<div class="page-head"><h1 class="display">Your path</h1><span class="page-count">'+doneN+' / '+tot+'</span></div>';
- h+='<div class="bar" style="margin-top:12px"><i style="width:'+Math.round(doneN/tot*100)+'%"></i></div>';
+ let h=headHTML(doneN+' of '+tot+' lessons mastered','Path');
+ h+='<div class="bar" style="margin-top:4px"><i style="width:'+Math.round(doneN/tot*100)+'%"></i></div>';
  h+='<p class="page-sub">Modules unlock in order — or pass a checkpoint early to test out.</p><div class="road-list">';
  h+='<div class="rm"><div class="rm-row"><button class="rm-main" onclick="go(\'setup\')">'+rmNode(pset?'done':'ring','0',0,1)+'<span class="rm-text"><span class="rm-eyebrow">Module 0 · '+(pset?'done':'1 min · optional')+'</span><span class="rm-title">Find Your Range</span></span></button></div></div>';
  MODULES.forEach(m=>{
@@ -2991,7 +2952,7 @@ function renderPath(){
  return h+'</div>';
 }
 function buildMarkHTML(){const t=document.getElementById('buildMark');return (t&&t.innerHTML)||'';}
-function go(v){stopDrone();stopPitch();stopMetro();stopHold();view=v;render();window.scrollTo({top:0});}
+function go(v){if((v==='setup'||v==='ref')&&view!=='setup'&&view!=='ref')subFrom=navTab();stopDrone();stopPitch();stopMetro();stopHold();view=v;render();window.scrollTo({top:0});}
 function render(){
  renderNav();const main=document.getElementById('main');
  if(view==='today'){main.innerHTML=renderToday()+buildMarkHTML();return;}
@@ -2999,6 +2960,7 @@ function render(){
  if(view==='room'){main.innerHTML=renderRoom();return;}
  if(view==='ref'){main.innerHTML=renderRef();return;}
  if(view==='prog'){main.innerHTML=renderProg();return;}
+ if(view==='more'){main.innerHTML=renderMore();paintGitHub();syncThemeBtns();return;}
  if(view==='path'||typeof view==='number'){if(typeof view==='number'){pathOpen=view;view='path';}main.innerHTML=renderPath();return;}
  const m=MODULES.find(x=>x.n===view);const p=moduleProgress(m);const pct=Math.round(p.done/p.tot*100);
  let h='<div class="mod-head"><div class="mtag">Module '+m.n+'</div><h2>'+m.t+'</h2><p>'+m.g+'</p><div class="mod-prog"><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+p.done+'/'+p.tot+'</span></div></div>';
@@ -3328,12 +3290,11 @@ function ladderHTML(){
 function renderToday(){
  const id=nextLessonId(),P=plan(),M=meta(),t=todayStr(),r=P.done[t],has=x=>!!(r&&r.s.includes(x)),stp=planSteps(P.mins);
  const st=planStatus(P,M.days,t),lad=earLadder(S.__deg&&S.__deg.learn);
- let h='';
- if(id){const m0=moduleOf(id);h+='<div class="pills"><span class="pill"><span class="dot"></span>Module '+m0.n+' · '+m0.t+'</span></div>';}
- h+='<div class="hero"><div class="eyebrow">Today · '+P.mins+' minutes</div><h1 class="display">'+st.title+'</h1><p class="hero-focus">'+st.msg+'</p></div>';
+ const wk=weekInfo(P,weekStartOf(t),t),m0=id&&moduleOf(id);
+ let h=headHTML(dayLabel(new Date())+' · '+wk.complete+' of '+P.goal+' this week','Harmony Path');
  if(!profile())h+='<section class="card"><div class="card-row"><div><div class="card-title">Find your range first</div><div class="card-sub">A one-minute range check centres the drone in your voice.</div></div><button class="btn-outline" onclick="go(\'setup\')">Start</button></div></section>';
  const l=id&&lessonById(id);
- h+='<section class="card plan"><div class="note-line" style="margin-top:0">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
+ h+='<section class="card plan">'+(m0?'<div class="card-eyebrow"><span>Module '+m0.n+' · '+m0.t+'</span></div>':'')+'<h2 class="plan-h">'+st.title+'</h2><p class="card-sub">'+st.msg+'</p><div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
  h+=planRowHTML(1,'ears','Ears · Scale degrees','One Learn session · '+DG_LEVELS[Math.min(3,lad.level)].name+' · 3 min','openDegFromPlan()',has('ears'));
  h+=l?planRowHTML(2,'voice','Voice · '+l.t,(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+' · 5–6 min'+(jumpChecks(l).length?' · Think first helps':''),'startSession(\''+id+'\')',has('voice'))
      :planRowHTML(2,'voice','Voice · Daily review','10 scored trials · 5 min','openQuick()',has('voice'));
@@ -3391,7 +3352,7 @@ function routineHTML(){
   '</section>';
 }
 function renderRoom(){
- return '<div class="page-head"><h1 class="display">Practice</h1></div><p class="page-sub">The sound tools from the lessons, in one place — for warm-ups and free practice. Warm up first: gentle humming, lip trills, sirens low to high.</p>'+
+ return headHTML('Warm-ups and free practice','Practice')+'<p class="page-sub">The sound tools from the lessons, in one place — for warm-ups and free practice. Warm up first: gentle humming, lip trills, sirens low to high.</p>'+
  routineHTML()+
  '<button class="cta" onclick="openQuick()">'+ico('mic')+'Start the 5-minute daily review</button>'+
  '<button class="cta-sec" onclick="openListen()">Listen on the go — no tapping, no looking</button>'+
@@ -3422,7 +3383,7 @@ function renderRef(){
   {t:'Mando',c:'mando',b:'<b>知足</b> — Mayday. Anthemic chorus with stacked harmony and octave doubling — sing the upper line over the lead.'},
   {t:'Mando',c:'mando',b:'<b>小幸运</b> — Hebe Tien. Sustained chorus lines with close-harmony backing in the production to copy.'},
  ];
- return '<div class="mod-head"><div class="mtag">Reference</div><h2>Intervals, Songs & Craft</h2><p>The orientation material: what the intervals sound like, the song ladder for Module 4, and how to isolate a harmony part from a record.</p></div>'+
+ return headHTML('Reference','Intervals, songs and craft')+'<p class="page-sub">The orientation material: what the intervals sound like, the song ladder for Module 4, and how to isolate a harmony part from a record.</p>'+
  '<div class="bcard"><div class="bcard-title">Interval cheat-sheet</div><div class="bcard-sub">root fixed at C4 · tap to hear root → interval → both</div><div class="road">'+iv.map(p=>'<div class="road-row"><span class="road-tag">'+p[1]+'</span><span class="road-body" style="flex:1">'+p[2]+'</span><button class="tbtn sec" style="padding:6px 10px;font-size:0.68rem" onclick="TS.root=0;tone(0,0.8,0);tone('+p[0]+',0.8,0.9);tone(0,1.4,1.9,0.16);tone('+p[0]+',1.4,1.9,0.16)">▶</button></div>').join('')+'</div></div>'+
  '<div class="bcard"><div class="bcard-title">The song ladder</div><div class="bcard-sub">module 4 repertoire · in rough order of difficulty</div><div class="road">'+songs.map(r=>'<div class="road-row"><span class="road-tag '+r.c+'">'+r.t+'</span><span class="road-body">'+r.b+'</span></div>').join('')+'</div></div>'+
  '<div class="bcard"><div class="bcard-title">Isolating a harmony part</div><div class="bcard-sub">the module 4 toolbox</div><ul>'+
@@ -3449,7 +3410,7 @@ function renderRef(){
 function renderProg(){
  const M=meta(),totL=FLAT.length,doneL=FLAT.filter(isMastered).length,cps=[];
  MODULES.forEach(m=>m.lessons.forEach(l=>{if(l.cp)cps.push(l);}));
- let h='<div class="page-head"><h1 class="display">Progress</h1></div>';
+ let h=headHTML(M.days.length+' practice day'+(M.days.length===1?'':'s')+' so far','Progress');
  h+='<div class="kpis"><div class="kpi"><div class="kpi-v">'+curStreak()+'</div><div class="kpi-l">Day streak</div></div><div class="kpi"><div class="kpi-v">'+(M.best||0)+'</div><div class="kpi-l">Best streak</div></div><div class="kpi"><div class="kpi-v">'+doneL+'<span>/'+totL+'</span></div><div class="kpi-l">Lessons</div></div></div>';
  h+=calendarHTML(M);
  h+='<section class="card"><div class="card-eyebrow"><span>Modules</span><span>'+doneL+' of '+totL+' lessons</span></div>';
@@ -3466,10 +3427,103 @@ function renderProg(){
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 /* the backup file: the whole of S (scores, plan, logs; never audio, which lives in IndexedDB). Also what GitHub backup writes. */
 function backupData(){return {lessons:S,exported:new Date().toISOString()};}
-function applyBackup(d){if(!d||!d.lessons||typeof d.lessons!=='object')return false;S=d.lessons;persist();render();return true;}   // the one restore path (file and GitHub)
-function doExport(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='harmony-path-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();showToast('Backup downloaded');}
-function doImport(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(applyBackup(d))showToast('Progress restored');}catch(e){showToast('Could not read that file');}};r.readAsText(f);ev.target.value='';}
-function doReset(){if(!confirm('Erase all progress and start the path fresh? Export a backup first if unsure.'))return;S={};persist();render();showToast('Progress reset');}
+/* Restore MERGES (v61): what is on this phone stays, what only the backup has is added, and nothing already
+   earned is taken away. Same copy twice adds nothing. `mergeLessons` is pure (a = phone, b = backup).
+   - lessons: mastered, ticks and recorded are true if either copy says so; bests and session counts take the higher;
+     attempt and run logs are joined, then cut to the length the app keeps; two different notes are both kept
+   - practice days, plan ticks, streak-test runs, check-ins and listen-backs are joined by date or id
+   - settings (plan size, weekly goal, drone, think-first, part): this phone's, unless the backup has more practice
+     days, i.e. this is a new or wiped phone; voice range: the newer check
+   A new store in S needs a line here, or a restore keeps only the phone's copy of it. */
+const mgO=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},mgA=x=>Array.isArray(x)?x:[],mgN=x=>typeof x==='number'&&isFinite(x)?x:0;
+function mgFill(a,b){const o=Object.assign({},mgO(a));Object.keys(mgO(b)).forEach(k=>{if(!Object.prototype.hasOwnProperty.call(o,k)&&!(k in Object.prototype))o[k]=b[k];});return o;}
+function mgTrue(a,b){const o=mgFill(a,b);Object.keys(mgO(b)).forEach(k=>{if(b[k]&&!(k in Object.prototype))o[k]=true;});return o;}
+/* entries only the backup has go first (they are the older ones), then this phone's, in order; `by` sorts dated logs */
+function mgList(a,b,cap,by){
+ a=mgA(a);const seen={};a.forEach(x=>{const k=JSON.stringify(x);seen[k]=(seen[k]||0)+1;});
+ let o=mgA(b).filter(x=>{if(x==null)return false;const k=JSON.stringify(x);if(seen[k]){seen[k]--;return false;}return true;}).concat(a);
+ if(by)o=o.map((x,i)=>[x,i]).sort((x,y)=>{const p=by(x[0]),q=by(y[0]);return p<q?-1:p>q?1:x[1]-y[1];}).map(x=>x[0]);
+ return cap?o.slice(-cap):o;
+}
+function mgScore(a,b){if(!a||!b)return a||b;const m=(b.sessions||0)>(a.sessions||0)?mgFill(b,a):mgFill(a,b);['bestPasses','bestCorrect','sessions'].forEach(k=>{if(k in m)m[k]=Math.max(mgN(a[k]),mgN(b[k]));});return m;}
+function mgText(a,b){a=String(a||'');b=String(b||'');return !b||a.includes(b)?a:(!a||b.includes(a)?b:a+'\n\n'+b);}
+function mgById(a,b,cap){a=mgA(a);const ids=new Set(a.map(x=>x&&x.id));return mgList(a,mgA(b).filter(x=>x&&!ids.has(x.id)),cap,x=>x.d||'');}
+function mergeLesson(a,b){
+ const o=mgFill(a,b);
+ ['mastered','recorded'].forEach(k=>{if(b[k])o[k]=true;});
+ ['tasks','stds'].forEach(k=>{if(a[k]||b[k])o[k]=mgTrue(a[k],b[k]);});
+ ['notes','review'].forEach(k=>{if(b[k])o[k]=mgText(a[k],b[k]);});
+ if(b.attempts)o.attempts=mgList(a.attempts,b.attempts,24,x=>x.t||0);
+ ['iq','ear'].forEach(k=>{if(b[k])o[k]=mgScore(a[k],mgO(b[k]));});
+ if(b.jump){o.jump=mgFill(a.jump,b.jump);Object.keys(o.jump).forEach(k=>{o.jump[k]=mgScore(mgO(a.jump)[k],mgO(b.jump)[k]);});}
+ if(b.improv)o.improv=Object.assign(mgFill(a.improv,b.improv),{runs:mgList(mgO(a.improv).runs,b.improv.runs,10)});
+ if(b.rows)o.rows=Object.assign(mgFill(a.rows,b.rows),{runs:mgList(mgO(a.rows).runs,b.rows.runs,10)});
+ if(b.steps)o.steps=Object.assign(mgFill(a.steps,b.steps),{reps:mgList(mgO(a.steps).reps,b.steps.reps,12)});
+ if(b.drReps)o.drReps=Math.max(mgN(a.drReps),mgN(b.drReps));
+ if(b.duet){const x=mgO(a.duet),y=b.duet;o.duet=mgFill(x,y);
+  if(y.melOk&&!x.melOk){o.duet.melOk=true;o.duet.melPct=y.melPct;}
+  if(y.harmOk&&!x.harmOk){o.duet.harmOk=true;o.duet.harmPct=y.harmPct;o.duet.collapse=y.collapse;}}
+ return o;
+}
+/* a streak-test store {best, runs, learn?, pref?, voice?}; a Learn level passed on either copy stays passed */
+function mergeRuns(a,b,own,learn){
+ a=mgO(a);b=mgO(b);const o=mgFill(a,b),ra=mgA(a.runs),rb=mgA(b.runs);
+ o.best=mgFill(a.best,b.best);Object.keys(o.best).forEach(k=>{o.best[k]=Math.max(mgN(mgO(a.best)[k]),mgN(mgO(b.best)[k]));});
+ let m=mgList(ra,rb,200,x=>x.d||'');const of=(L,k)=>L.filter(x=>x.k===k);
+ if(learn)[...new Set(m.map(x=>x.k))].forEach(k=>{if(levelPassed(of(m,k)))return;const w=levelPassed(of(ra,k))?ra:(levelPassed(of(rb,k))?rb:null);if(w)m=mgList(m.filter(x=>x.k!==k),of(w,k),200,x=>x.d||'');});
+ o.runs=m;
+ if(a.learn||b.learn)o.learn=mergeRuns(a.learn,b.learn,own,true);
+ if(!own&&b.pref)o.pref=b.pref;
+ return o;
+}
+function mergeMeta(a,b,A,B,own){
+ a=mgO(a);b=mgO(b);const o=mgFill(a,b),da=mgA(a.days),db=Array.isArray(b.days)?b.days:backfillDays(b,B);
+ o.days=[...new Set(da.concat(db.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d))))].sort().slice(-400);
+ o.last=[a.last||'',b.last||''].sort()[1];
+ let run=0;if(o.last){const has=new Set(o.days);for(let k=o.last;has.has(k);k=addDays(k,-1))run++;}
+ o.streak=Math.max(run,(a.last||'')===o.last?mgN(a.streak):0,(b.last||'')===o.last?mgN(b.streak):0);
+ o.best=Math.max(mgN(a.best),mgN(b.best),o.streak);o.quick=Math.max(mgN(a.quick),mgN(b.quick));
+ if(a.review||b.review){o.review=mgFill(a.review,b.review);Object.keys(o.review).forEach(k=>{const x=mgO(a.review)[k],y=mgO(b.review)[k];if(!x||!y)return;
+  const n=(y.n||0)>(x.n||0)?y:x,l=(y.last||'')>(x.last||'')?y:x;o.review[k]=Object.assign(mgFill(x,y),{n:n.n,ok:n.ok,hist:l.hist,last:l.last});});}
+ if(!own)['part','droneVol','think'].forEach(k=>{if(b[k]!==undefined)o[k]=b[k];});
+ return o;
+}
+function mergePlan(a,b,own){
+ a=mgO(a);b=mgO(b);const o=own?mgFill(a,b):mgFill(b,a),pa=mgO(a.done),pb=mgO(b.done);
+ o.done=mgFill(pa,pb);Object.keys(o.done).forEach(d=>{const x=pa[d],y=pb[d];if(!x||!y)return;const s=[...new Set(mgA(x.s).concat(mgA(y.s)))];o.done[d]={s:s,n:dayComplete(x)?x.n:(dayComplete(y)?y.n:x.n)};});
+ if(a.since&&b.since)o.since=a.since<b.since?a.since:b.since;
+ return o;
+}
+function mergeLessons(a,b){
+ a=mgO(a);b=mgO(b);const days=x=>{const M=mgO(x.__meta);return (Array.isArray(M.days)?M.days:backfillDays(M,x)).length;},own=days(a)>=days(b),o=Object.assign({},a);
+ Object.keys(b).forEach(k=>{const x=a[k],y=b[k];if(k in Object.prototype||!y||typeof y!=='object'||Array.isArray(y))return;
+  if(k==='__meta')o[k]=mergeMeta(x,y,a,b,own);
+  else if(k==='__plan')o[k]=x?mergePlan(x,y,own):y;
+  else if(k==='__profile')o[k]=x&&(x.ts||0)>=(y.ts||0)?x:y;
+  else if(k==='__ear'||k==='__deg'||k==='__chd'||k==='__vx')o[k]=mergeRuns(x,y,own);
+  else if(k==='__tb')o[k]=Object.assign(mgFill(x,y),{log:mgById(mgO(x).log,y.log,120)});
+  else if(k==='__bench'){const tk=mgA(mgO(x).takes);o[k]=Object.assign(mgFill(x,y),{takes:mgById(tk,y.takes)});if(!tk.length&&y.key!=null)o[k].key=y.key;}
+  else if(k.slice(0,2)==='__')o[k]=mgFill(x,y);
+  else o[k]=mergeLesson(mgO(x),y);});
+ return o;
+}
+/* the one restore path (file and GitHub): false if it is not a backup, else what the merge added */
+function applyBackup(d){
+ if(!d||!d.lessons||typeof d.lessons!=='object'||Array.isArray(d.lessons))return false;
+ const d0=meta().days.length,n0=FLAT.filter(isMastered).length,was=JSON.stringify(S);
+ S=mergeLessons(JSON.parse(was),JSON.parse(JSON.stringify(d.lessons)));syncPrefs();
+ const res={days:meta().days.length-d0,lessons:FLAT.filter(isMastered).length-n0,changed:JSON.stringify(S)!==was};
+ persist();render();return res;
+}
+function restoredMsg(r){
+ if(!r.changed)return 'Nothing to add. This phone already has it all.';
+ const p=[];if(r.days)p.push(r.days+' practice day'+(r.days===1?'':'s'));if(r.lessons)p.push(r.lessons+' lesson'+(r.lessons===1?'':'s'));
+ return p.length?'Restored: '+p.join(' and ')+' added.':'Restored: missing details added.';
+}
+const FILE_AT='harmony_file_at';   // when the last backup file was saved: this phone only
+function doExport(){const blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='harmony-path-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();try{localStorage.setItem(FILE_AT,new Date().toISOString());}catch(e){}if(view==='more')render();showToast('Backup file saved');}
+function doImport(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);const res=applyBackup(d);showToast(res?restoredMsg(res):'That is not a Harmony Path backup');}catch(e){showToast('Could not read that file');}};r.readAsText(f);ev.target.value='';}
+function doReset(){if(!confirm('Erase all progress and start the path fresh? Save a backup file first if unsure. This cannot be undone.'))return;S={};persist();render();showToast('Progress reset');}
 /* ===================== GITHUB BACKUP + TODAY LIST (v59) =====================
    The same file as "Back up progress" (backupData), written as harmony.json to a PRIVATE repo through
    the GitHub contents API, and beside it todo.json: today's plan, read-only, for the owner's Today hub.
@@ -3545,25 +3599,32 @@ async function ghPush(force){
  }catch(e){ghSay('Backup failed: '+(e&&e.message||'error'));}
  finally{_ghBusy=false;if(_ghAgain){_ghAgain=false;setTimeout(()=>ghPush(false),1000);}}
 }
-/* screen (⋯ menu → GitHub backup), in the detail panel */
+/* the card on More */
 function ghEsc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function openGitHub(){
- curId=null;stopDrone();stopPitch();stopDTimer();lsStop();
- document.getElementById('dCrumb').textContent='Backup · GitHub';
- document.getElementById('dBody').innerHTML='<h1 class="d-title">GitHub Backup</h1><div class="d-focus">Your progress saved to a private GitHub repo by itself: a few seconds after you practise, when you leave the app, and on the first open each day. Same file as Back up progress — scores and logs, no recordings. Today’s plan goes beside it as todo.json for the Today app.</div><div id="ghBody"></div>';
- paintGitHub();
- document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
+function renderMore(){
+ const pr=profile(),fa=localStorage.getItem(FILE_AT);
+ const seg=['auto','light','dark'].map(v=>'<button class="seg-b theme-opt" data-theme-opt="'+v+'" onclick="setThemePref(\''+v+'\')">'+v[0].toUpperCase()+v.slice(1)+'</button>').join('');
+ return headHTML('Settings and backup','More')+
+  '<section class="card"><div class="card-row"><div><div class="card-title">Your range</div><div class="card-sub">'+(pr?ghEsc(pr.voice)+' · '+rangeMidiName(pr.low)+' to '+rangeMidiName(pr.high):'Not checked yet. It centres the drone in your voice.')+'</div></div><button class="btn-outline" onclick="go(\'setup\')">'+(pr?'Check again':'Start')+'</button></div></section>'+
+  '<section class="card"><div class="card-row"><div><div class="card-title">Reference</div><div class="card-sub">Interval sounds, the song ladder and singing craft.</div></div><button class="btn-outline" onclick="go(\'ref\')">Open</button></div></section>'+
+  '<section class="card gh-card"><div class="card-title">GitHub backup</div><div class="card-sub">Backs up by itself to your private repo, and sends today’s plan to the Today app. Scores and logs only, no recordings.</div><div id="ghBody"></div></section>'+
+  '<section class="card"><div class="card-title">Backup file</div><div class="card-sub">A second copy you keep yourself. Restoring keeps what is here and adds what is missing.</div>'+
+   '<div class="t-row two"><button class="tbtn tog" type="button" onclick="doExport()">Save backup file</button><button class="tbtn tog" type="button" onclick="document.getElementById(\'imp\').click()">Restore from file</button></div>'+
+   '<p class="t-hint">'+(fa?'Last file saved '+ghAgo(fa)+'.':'No file saved yet.')+' Deleting the home-screen icon deletes this app’s data.</p></section>'+
+  '<section class="card"><div class="card-title">Theme</div><div class="seg" role="group" aria-label="Theme" style="margin-top:12px">'+seg+'</div></section>'+
+  '<section class="card"><div class="card-title">Start over</div><div class="card-sub">Erases all progress on this phone. Save a backup file first.</div><div class="t-row two"><button class="tbtn tog danger" type="button" onclick="doReset()">Reset all progress</button></div></section>'+
+  buildMarkHTML();
 }
 function paintGitHub(){
  const el=document.getElementById('ghBody');if(!el)return;const g=ghCfg(),at=localStorage.getItem(GHH+'_at');
  const msg=_ghMsg||(ghOn()?'On.'+(at?' Last backup '+ghAgo(at)+'.':''):'Off. Fill in the three boxes, then Save and back up.');
- el.innerHTML='<section class="card gh-card"><div class="gh-st'+(/fail|more practice|public app|rejected|not found|not a /i.test(msg)?' bad':'')+'" id="ghStat" role="status">'+ghEsc(msg)+'</div>'+
+ el.innerHTML='<div class="gh-st'+(/fail|more practice|public app|rejected|not found|not a /i.test(msg)?' bad':'')+'" id="ghStat" role="status">'+ghEsc(msg)+'</div>'+
   '<label class="gh-f">GitHub account<input id="gh-owner" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+ghEsc(g.owner)+'"></label>'+
-  '<label class="gh-f">Private repo (ends in -data)<input id="gh-repo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="vocal-harmony-data" value="'+ghEsc(g.repo)+'"></label>'+
+  '<label class="gh-f">Private repo<input id="gh-repo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="vocal-harmony-data" value="'+ghEsc(g.repo)+'"></label>'+
   '<label class="gh-f">Token'+(g.token?' (saved, leave blank to keep)':'')+'<input id="gh-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(g.token?'••••••••':'github_pat_…')+'"></label>'+
-  '<div class="t-row"><button class="tbtn" type="button" onclick="ghSave()">Save and back up</button><button class="tbtn tog" type="button" onclick="ghRestore()">Restore from GitHub</button></div>'+
-  '<div class="t-row"><button class="tbtn tog" type="button" onclick="ghAnyway()">Back up anyway</button>'+(g.token?'<button class="tbtn tog" type="button" onclick="ghForget()">Forget token</button>':'')+'</div>'+
-  '<p class="t-hint">Use a private repo only. The token stays on this phone and is never in a backup.</p></section>';
+  '<div class="t-row two"><button class="tbtn" type="button" onclick="ghSave()">Save and back up</button><button class="tbtn tog" type="button" onclick="ghRestore()">Restore from GitHub</button></div>'+
+  '<div class="t-row two"><button class="tbtn tog" type="button" onclick="ghAnyway()">Back up anyway</button>'+(g.token?'<button class="tbtn tog" type="button" onclick="ghForget()">Forget token</button>':'')+'</div>'+
+  '<p class="t-hint">Use a private repo only. The token stays on this phone and is never in a backup.</p>';
 }
 /* read the boxes; refuse the public app repo BEFORE anything is saved (so nothing can push there later) */
 function ghVals(){
@@ -3579,9 +3640,7 @@ async function ghRestore(){
  ghSay('Reading GitHub…');const g=ghCfg();
  try{const cur=await ghGet(g,GH_FILE);if(!cur||!cur.data){ghSay('No backup in that repo yet.');return;}
   if(!cur.data.lessons||typeof cur.data.lessons!=='object'){ghSay('The file on GitHub is not a Harmony Path backup.');return;}
-  const n=ghDaysOf(cur.data),when=cur.data.exported?' from '+ghAgo(cur.data.exported):'';
-  if(!confirm('Replace the progress on this phone with the GitHub copy'+when+' ('+n+' practice day'+(n===1?'':'s')+')?')){ghSay('Restore cancelled. Nothing changed.');return;}
-  applyBackup(cur.data);ghSay('Restored from GitHub.');closeDetail();showToast('Progress restored');}
+  const m=restoredMsg(applyBackup(cur.data));ghSay(m);showToast(m);}
  catch(e){ghSay('Restore failed: '+(e&&e.message||'error'));}
 }
 function ghForget(){const g=ghCfg();delete g.token;localStorage.setItem(GHK,JSON.stringify(g));_ghMsg='';paintGitHub();showToast('Token forgotten');}
