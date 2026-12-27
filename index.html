@@ -678,7 +678,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v62</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v63</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -1704,6 +1704,7 @@ function judgeTrial(noAttempt){
   note=hzToNote(settleHz).name;
  }
  const pass=inTune&&jumped;
+ attLog(jdReview?'rev':'jump',{l:jdReview?String(jdPlan[jdTrial-1]):(curId+':'+jdInterval),q:nlabel(jdTgt)+(jdInKey?' '+degName(jdDeg)+'>'+degName(jdDeg+keyThirdAbove(jdDeg)):''),a:noAttempt?'—':note,ok:pass?1:0,e:((noAttempt?'none':(!inTune?'off':(!jumped?'scoop':'')))+(jdWasEarly?' early':'')).trim()});
  jdResults.push({inTune:inTune,jumped:jumped,pass:pass,note:note,skill:jdReview?jdPlan[jdTrial-1]:null,early:jdWasEarly});
  jdState='judge';
  const passes=jdResults.filter(r=>r.pass).length;
@@ -1749,7 +1750,7 @@ function paintIQ(t){const e=document.getElementById('iqState');if(e)e.textConten
 function resetIQ(){if(iqTimer)clearTimeout(iqTimer);iqTimer=null;iqActive=false;iqState='idle';}
 function toggleIQ(){if(iqActive){resetIQ();paintIQ('Quiz stopped');syncIQ();return;}const c=iqCheck(lessonById(curId));if(!c)return;iqChoices=c.choices||[2,4,7];iqRounds=c.rounds||10;iqDeckArr=iqDeck(iqChoices,c.target,iqRounds);iqActive=true;iqRound=0;iqCorrect=0;iqIv=-1;iqRoot=pickEarRoot();nextIQ();}
 function nextIQ(){if(iqTimer)clearTimeout(iqTimer);iqTimer=null;if(iqRound>=iqRounds){finishIQ();return;}iqRound++;iqIv=iqDeckArr[iqRound-1];iqState='answer';syncIQ();paintIQ('Round '+iqRound+' — what was that jump?');iqPlay();}
-function answerIQ(v){if(!iqActive||iqState!=='answer')return;const ok=v===iqIv;if(ok)iqCorrect++;iqState='reveal';syncIQ();paintIQ((ok?'✓ Yes — '+IQ_NAMES[iqIv]:'✗ That was '+IQ_NAMES[iqIv]+' — listen again')+'   ·   '+iqCorrect+'/'+iqRound);if(ok)iqTimer=setTimeout(nextIQ,1300);else iqTimer=setTimeout(()=>{iqPlay();iqTimer=setTimeout(nextIQ,2100);},500);}
+function answerIQ(v){if(!iqActive||iqState!=='answer')return;const ok=v===iqIv;attLog('iq',{l:curId||'',q:IQ_SHORT[iqIv],a:IQ_SHORT[v],ok:ok?1:0});if(ok)iqCorrect++;iqState='reveal';syncIQ();paintIQ((ok?'✓ Yes — '+IQ_NAMES[iqIv]:'✗ That was '+IQ_NAMES[iqIv]+' — listen again')+'   ·   '+iqCorrect+'/'+iqRound);if(ok)iqTimer=setTimeout(nextIQ,1300);else iqTimer=setTimeout(()=>{iqPlay();iqTimer=setTimeout(nextIQ,2100);},500);}
 function finishIQ(){iqActive=false;iqState='done';const l=lessonById(curId),c=iqCheck(l);if(c){const s=st(curId);if(!s.iq)s.iq={bestCorrect:0,sessions:0};s.iq.bestCorrect=Math.max(s.iq.bestCorrect||0,iqCorrect);s.iq.lastCorrect=iqCorrect;s.iq.lastTotal=iqRounds;s.iq.sessions=(s.iq.sessions||0)+1;if(!s.mastered)evaluateAuto(l,s);markDayActive();persist();paintLessonLog();}const need=c?(c.need||8):8;paintIQ('Quiz complete — '+iqCorrect+' / '+iqRounds+(iqCorrect>=need?'   ✓ passed':'   · need '+need+' to pass'));syncIQ();}
 function intervalQuizHTML(){const l=curId&&lessonById(curId),c=l&&iqCheck(l);if(!c)return '';const tot=c.rounds||10,ch=c.choices||[2,4,7];
  return '<div class="t-label">Listening quiz — what was the jump?</div>'+
@@ -1895,6 +1896,7 @@ function startET(){etActive=true;etStreak=0;etRoot=99;nextET();}
 function nextET(){if(etTimer)clearTimeout(etTimer);etTimer=null;const p=etPick(ET_LEVELS[etLevel].choices,etRoot);etIv=p.iv;etRoot=p.root;etState='answer';paintET('Round '+(etStreak+1)+' — what was the jump?');etPlay();}
 function answerET(v){
  if(!etActive||etState!=='answer')return;
+ attLog('et',{l:etKey(etLevel,etTog),m:'S',q:IQ_SHORT[etIv],a:IQ_SHORT[v],ok:v===etIv?1:0});
  if(v===etIv){etStreak++;etState='reveal';paintET('✓ '+IQ_SHORT[v]+' — '+etStreak+' in a row');etTimer=setTimeout(nextET,750);return;}
  etActive=false;etState='over';
  const r=etRecord(earStore(),etKey(etLevel,etTog),etStreak,todayStr());markDayActive();persist();
@@ -2017,6 +2019,7 @@ function nextDG(first){
 }
 function answerDG(v){
  if(!dgActive||dgState!=='answer')return;
+ attLog('deg',{l:dgKeyOf(dgLevel,dgMove),m:dgLearn?'L':'S',k:keyName(dgKey),q:DEGN[dgDeg],a:DEGN[v],ok:v===dgDeg?1:0});
  const nm=DEGN[dgDeg]+' ('+DG_NUM[dgDeg]+')';
  if(v===dgDeg){dgStreak++;dgState='reveal';paintDG('✓ '+nm+' — '+(dgLearn?dgStreak+' of '+dgRound+' right':dgStreak+' in a row'));const t=dgPlayResolve(0.1);dgTimer=setTimeout(()=>nextDG(false),Math.round(t*1000)+250);return;}
  if(dgLearn){   // learn: hear the answer and carry on
@@ -2124,6 +2127,7 @@ function nextCD(){
 function cdName(c){return c+' ('+CD_CHORDS[c].word+')';}
 function answerCD(v){
  if(!cdActive||cdState!=='answer')return;
+ attLog('chd',{l:cdKeyOf(cdLevel,cdTop),m:cdLearn?'L':'S',k:keyName(cdKey),q:cdChord,a:v,ok:v===cdChord?1:0});
  if(v===cdChord){cdStreak++;cdState='reveal';paintCD('✓ '+cdName(cdChord)+' — '+(cdLearn?cdStreak+' of '+cdRound+' right':cdStreak+' in a row'));const t=cdResolve(0.15);cdT1=setTimeout(nextCD,Math.round(t*1000)+300);return;}
  if(cdLearn){cdState='reveal';paintCD('✗ That was '+cdName(cdChord)+' — you said '+v+'. '+(cdChord==='I'?'Listen: it was already home — nothing pulls.':'Listen: '+cdChord+', then home.'));const t=cdResolve(0.3);cdT1=setTimeout(nextCD,Math.round(t*1000)+700);return;}
  cdActive=false;cdState='over';
@@ -2284,6 +2288,7 @@ function judgeVX(noAttempt){
  vxClear();vxState='judge';
  const hi=vxLow+vxIv,want=part==='low'?vxLow:hi,other=part==='low'?hi:vxLow;
  const r=noAttempt?{ok:false,which:'none',name:'—'}:vxJudge(vxCap,want,other);
+ attLog('vx',{l:vxKeyNow(),m:'S',q:part+' '+nlabel(want),a:r.which+(r.name&&r.name!=='—'?' '+r.name:''),ok:r.ok?1:0});
  if(r.ok&&part==='low'){
   if(vxMem){paintVX('✓ Low note — now the HIGH one, from memory');vxT1=setTimeout(()=>vxListen('high'),700);}
   else{paintVX('✓ Low note — once more, then the HIGH one');vxPair(0.5);vxT1=setTimeout(()=>vxListen('high'),2400);}
@@ -3184,6 +3189,20 @@ function paintListen(msg){
  el.innerHTML=h;lsWire();
 }
 function listenTodayHTML(){return '<section class="card"><div class="card-row"><div><div class="card-title">Walking or on the train?</div><div class="card-sub">Listen on the go: a 10-minute track, no tapping or looking. Counts as today’s Ears step.</div></div><button class="btn-outline" onclick="openListen()">Open</button></div></section>';}
+/* ===================== ANSWER LOG (v63) =====================
+   One row per answer, so the weekly review can see WHICH notes get mixed up, not only session scores.
+   S.__att.log = [{id, d (day), x (drill), l (level / lesson), m (L learn | S streak), k (key), q (played or
+   wanted), a (answered or sung), ok (1|0), e (sung-drill flags: off | scoop | none | early)}], newest last,
+   capped at ATT_CAP. Drills: deg, chd, et, vx, iq (lesson quiz), jump (lesson drills), rev (daily review).
+   No screen shows it: Claude reads it from the backup in the Sunday Review. Restore joins it by id. */
+const ATT_CAP=1000;
+let attN=0;
+function attStore(){if(!S.__att)S.__att={log:[]};if(!Array.isArray(S.__att.log))S.__att.log=[];return S.__att;}
+function attLog(x,o){
+ const L=attStore().log,row={id:Date.now().toString(36)+(attN++%1296).toString(36).padStart(2,'0'),d:todayStr(),x:x};
+ Object.keys(o||{}).forEach(k=>{if(o[k]!==undefined&&o[k]!=='')row[k]=o[k];});
+ L.push(row);if(L.length>ATT_CAP)L.splice(0,L.length-ATT_CAP);persist();return row;
+}
 /* ===================== DRILL TIMER (v56) =====================
    Opening a drill starts a countdown in the lesson header, like the guitar app: commit to the time,
    then stop. It never blocks anything; at zero it turns into "Time" and a toast says so once.
@@ -3429,7 +3448,7 @@ function backupData(){return {lessons:S,exported:new Date().toISOString()};}
    earned is taken away. Same copy twice adds nothing. `mergeLessons` is pure (a = phone, b = backup).
    - lessons: mastered, ticks and recorded are true if either copy says so; bests and session counts take the higher;
      attempt and run logs are joined, then cut to the length the app keeps; two different notes are both kept
-   - practice days, plan ticks, streak-test runs, check-ins and listen-backs are joined by date or id
+   - practice days, plan ticks, streak-test runs, check-ins, listen-backs and the answer log (__att) are joined by date or id
    - settings (plan size, weekly goal, drone, think-first, part): this phone's, unless the backup has more practice
      days, i.e. this is a new or wiped phone; voice range: the newer check
    A new store in S needs a line here, or a restore keeps only the phone's copy of it. */
@@ -3500,6 +3519,7 @@ function mergeLessons(a,b){
   else if(k==='__profile')o[k]=x&&(x.ts||0)>=(y.ts||0)?x:y;
   else if(k==='__ear'||k==='__deg'||k==='__chd'||k==='__vx')o[k]=mergeRuns(x,y,own);
   else if(k==='__tb')o[k]=Object.assign(mgFill(x,y),{log:mgById(mgO(x).log,y.log,120)});
+  else if(k==='__att')o[k]=Object.assign(mgFill(x,y),{log:mgById(mgO(x).log,y.log,ATT_CAP)});
   else if(k==='__bench'){const tk=mgA(mgO(x).takes);o[k]=Object.assign(mgFill(x,y),{takes:mgById(tk,y.takes)});if(!tk.length&&y.key!=null)o[k].key=y.key;}
   else if(k.slice(0,2)==='__')o[k]=mgFill(x,y);
   else o[k]=mergeLesson(mgO(x),y);});

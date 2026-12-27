@@ -100,7 +100,7 @@ const EXPOSE = [
   'belowOf', 'belowLine', 'harmOf', 'rowRunOk', 'setPart',
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
-  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
@@ -1382,6 +1382,35 @@ async function ghTests() {
   // clean up
   delete _ls[A.GHK]; delete _ls[A.GHH]; delete _ls[A.GHH + '_at']; delete sandbox.fetch;
   ok(!Object.keys(_ls).some((k) => k.startsWith('harmony_gh')), 'no GitHub settings left behind');
+  A.setS(saved);
+}
+
+/* ================================================================ */
+/*  v63 — PER-ANSWER LOG                                             */
+/* ================================================================ */
+console.log('\n▸ Answer log: one row per answer, for the weekly review');
+{
+  const saved = A.getS(); A.setS({});
+  const r = A.attLog('deg', { l: '2k', m: 'L', k: 'D♭', q: 're', a: 'mi', ok: 0 });
+  ok(r.x === 'deg' && r.q === 're' && r.a === 'mi' && r.ok === 0 && r.d === A.todayStr() && r.id, 'a row keeps drill, level, played, answered, right/wrong and the day');
+  ok(!('e' in A.attLog('et', { q: 'Step', a: 'Step', ok: 1, e: '' })), 'empty fields are left out (small backups)');
+  for (let i = 0; i < A.ATT_CAP + 50; i++) A.attLog('chd', { q: 'I', a: 'I', ok: 1 });
+  const L = A.attStore().log; eq(L.length, A.ATT_CAP, 'the log keeps the latest ' + A.ATT_CAP + ' answers');
+  eq(new Set(L.map((x) => x.id)).size, L.length, 'every row has its own id');
+  // a real sung trial goes through judgeTrial
+  A.setS({}); A.setThink(0);
+  const hz = (semi) => 261.626 * Math.pow(2, semi / 12);
+  A.setJd({ tgt: 4, root: 0, iv: 4 }); A.afterCue(); for (let i = 0; i < 12; i++) A.feedJump(hz(4), true);
+  let j = A.attStore().log.slice(-1)[0]; ok(j && j.x === 'jump' && j.ok === 1 && j.q === 'E4' && j.a === 'E4' && !j.e, 'a clean sung jump is logged as right');
+  A.setJd({ tgt: 4, root: 0, iv: 4 }); A.afterCue(); for (let i = 0; i < 4; i++) A.feedJump(hz(1), true); for (let i = 0; i < 12; i++) A.feedJump(hz(4), true);
+  j = A.attStore().log.slice(-1)[0]; ok(j.ok === 0 && j.e === 'scoop', 'sliding up into the note is logged as a scoop');
+  A.setJd({ tgt: 4, root: 0, iv: 4 }); A.afterCue(); for (let i = 0; i < 12; i++) A.feedJump(hz(6), true);
+  j = A.attStore().log.slice(-1)[0]; ok(j.ok === 0 && j.e === 'off' && j.a === 'F#4', 'an off-pitch trial records the note actually sung');
+  // restore joins two phones' logs without doubling
+  const a = { __att: { log: [{ id: 'a1', d: '2026-12-20', x: 'deg', q: 'do', a: 'do', ok: 1 }, { id: 's1', d: '2026-12-21', x: 'deg', q: 'mi', a: 'sol', ok: 0 }] } };
+  const b = { __att: { log: [{ id: 's1', d: '2026-12-21', x: 'deg', q: 'mi', a: 'sol', ok: 0 }, { id: 'b1', d: '2026-12-19', x: 'chd', q: 'V', a: 'IV', ok: 0 }] } };
+  const m = A.mergeLessons(a, b).__att.log;
+  ok(m.length === 3 && m.map((x) => x.id).sort().join() === 'a1,b1,s1', 'restore joins both logs by id, no duplicates');
   A.setS(saved);
 }
 

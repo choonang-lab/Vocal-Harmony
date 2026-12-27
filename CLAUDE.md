@@ -65,6 +65,8 @@ only as an offline validation harness (see Testing), never at runtime.
   from `todoData()`: items = today's plan rows titled as on Today (`todoItems` mirrors `renderToday` — if you
   rename a plan row, change both; the harness checks the titles match); week = `meta().days` Mon–Sun, aim =
   `plan().goal`.
+- **Answer log (v63):** every answer calls `attLog(drill, row)` (S.__att.log, cap 1000). A new drill or answer
+  path must log too, or the weekly review can't see it.
 - **Drill timer (v56):** every drill/lesson open starts the header countdown (`startDTimer`); a new
   drill screen should call it with its minutes. Colours follow the Personal App Kit (music violet;
   `~/app-kit/DESIGN.md`): one accent — don't reintroduce a separate checkpoint purple.
