@@ -490,24 +490,24 @@ div.ls{cursor:default;}
 .pl-row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--border);margin-top:12px;}
 .pl-row + .pl-row{margin-top:0;}
 .pl-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer;}
-.pl-chk{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;color:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-.pl-chk .ico{width:20px;height:20px;}
-.pl-chk[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
-.pl-row.done .rt-t{color:var(--text2);}
-.pl-row.done .rt-n{background:var(--surface2);border-color:var(--border);color:var(--muted);}
-.wk-goal{border:1px solid var(--border2);background:transparent;border-radius:999px;padding:4px 10px;font:inherit;font-family:var(--f-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text2);cursor:pointer;}
-.wk-top{display:flex;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap;}
-.wk-n{font-size:2.4rem;font-weight:800;line-height:1;color:var(--text);}
-.wk-of{font-size:0.95rem;font-weight:600;color:var(--text2);}
-.wk-top .chip2{align-self:center;margin-left:auto;}
-.wk-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;}
-.wk-d{display:flex;flex-direction:column;align-items:center;gap:6px;}
-.wk-d i{display:block;width:100%;max-width:34px;aspect-ratio:1;border-radius:50%;background:var(--surface2);border:1.5px solid transparent;}
-.wk-d.done i{background:var(--accent);}
-.wk-d.part i{background:linear-gradient(to top,var(--accent-line) 50%,var(--surface2) 50%);}
-.wk-d.fut i{background:transparent;border-color:var(--border);}
-.wk-d.now i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent-line);}
-.wk-d small{font-family:var(--f-mono);font-size:0.66rem;font-weight:600;color:var(--muted);}
+/* v62: the same check-off look as Guitar Trainer and Today: minutes on the left, a green tick box, small day dots */
+.pl-min{flex:none;width:44px;align-self:flex-start;padding-top:1px;font-size:14px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;}
+.pl-row .rt-t{font-size:1rem;font-weight:600;}
+.pl-row .rt-s{font-size:13px;}
+.pl-chk{flex:0 0 auto;width:var(--tap-min);height:var(--tap-min);margin-right:-11px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.pl-box{width:22px;height:22px;border-radius:var(--radius-sm);border:2px solid var(--line-strong);color:transparent;display:flex;align-items:center;justify-content:center;}
+.pl-box .ico{width:16px;height:16px;stroke-width:3;}
+.pl-chk[aria-pressed="true"] .pl-box{background:var(--good);border-color:var(--good);color:var(--on-accent);}
+.pl-row.done .rt-t{color:var(--muted);text-decoration:line-through;}
+.pl-row.done .pl-min{color:var(--muted);}
+.ak-dots{display:flex;gap:5px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.ak-dot{width:var(--dot-size);height:var(--dot-size);border-radius:50%;background:var(--dot);flex:none;}
+.ak-dot.done{background:var(--good);}
+.ak-dot.part{background:linear-gradient(to top,var(--good) 50%,var(--dot) 50%);}
+.ak-dot.fut{opacity:.45;}
+.ak-dot.now{outline:2px solid var(--accent);outline-offset:1px;}
+.ak-dots .n{margin-left:6px;}
+.wk-goal{border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;}
 .offer{border-color:var(--accent-line);background:var(--accent-bg);}
 .lad{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;}
 .lad-track{position:absolute;left:12.5%;right:12.5%;top:15px;height:3px;border-radius:2px;background:var(--surface2);}
@@ -515,7 +515,7 @@ div.ls{cursor:default;}
 .lad-s{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;}
 .lad-c{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1.5px solid var(--border2);font-family:var(--f-mono);font-size:0.78rem;font-weight:700;color:var(--muted);}
 .lad-c .ico{width:16px;height:16px;}
-.lad-s.ok .lad-c{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.lad-s.ok .lad-c{background:var(--good);border-color:var(--good);color:var(--on-accent);}
 .lad-s.cur .lad-c{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
 .lad-s small{font-size:0.74rem;font-weight:600;color:var(--text2);}
 .lad-s.cur small{color:var(--text);}
@@ -569,11 +569,11 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.45;}
 .mod-prog span,.l-badge,.chip,.road-body b,.pmod-n,.pmod-c,.bcard-sub,.tsel,.pd-read,.rec-time,.slider-val,.hold-num,
 .ll-auto,.ll-prog b,.ll-note,.ll-b,.ll-lk,.metro-dot,.qd-big,.score-val,.streak-box .sk-n,
 .card-eyebrow,.warm b,.rm-eyebrow,.acc > summary .acc-meta,.pd-lock,.pd-gauge text,.kpi-v,.kpi-l,.cal-days,.pm-c,
-.skl-v,.et-n,.wk-n,.wk-d small,.lad-c,.bm-delta,.bm-d,.tb-head,.d-timer,.et-bar span,.rt-n,.build-mark{font-variant-numeric:tabular-nums;}
+.skl-v,.et-n,.lad-c,.bm-delta,.bm-d,.tb-head,.d-timer,.et-bar span,.rt-n,.build-mark{font-variant-numeric:tabular-nums;}
 /* labels: the kit eyebrow (system face, muted, uppercase) instead of accent/mono */
 .eyebrow{font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted);}
 .mod-head .mtag,.d-h,.d-h.cp,.d-h.std,.card-eyebrow,.tool-panel .t-title,.t-label,.rm-eyebrow,.kpi-l,.ls-part,
-.think-l,.dg-h,.tb-head,.tb-g,.d-close,.wk-goal,.streak-box .sk-l,.l-status{font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.think-l,.dg-h,.tb-head,.tb-g,.d-close,.streak-box .sk-l,.l-status{font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
 .bcard-title{color:var(--ink);}
 .bcard li::before{color:var(--muted);}
 .warm b{font-family:var(--font-body);font-size:12px;color:var(--muted);}
@@ -618,7 +618,6 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.45;}
 .seg{border-radius:var(--radius-md);}
 .seg-b{min-height:var(--tap-min);border-radius:8px;}
 .tb-b{min-height:var(--tap-min);border-radius:var(--radius-md);}
-.pl-chk{width:var(--tap-min);height:var(--tap-min);}
 .pill-btn{min-height:var(--tap-min);border-radius:var(--radius-pill);border-color:var(--line-strong);background:var(--chip);color:var(--ink);}
 .cta-sec.purple,.qd-cta.sec{background:var(--chip);border:1px solid var(--line-strong);color:var(--ink);}
 .rec-btn.stop{background:var(--ink);color:var(--bg);}
@@ -679,7 +678,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v61</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v62</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -3264,15 +3263,14 @@ function levelPassed(runs){for(let i=1;i<runs.length;i++)if(runs[i].n>=8&&runs[i
 function earLadder(L){L=L||{runs:[]};const passed=[0,1,2,3].map(l=>levelPassed(L.runs.filter(r=>r.k===String(l))));let level=passed.indexOf(false);if(level<0)level=4;
  const cur=level<4?L.runs.filter(r=>r.k===String(level)).slice(-2).map(r=>r.n):[];return {passed:passed,level:level,recent:cur};}
 function openDegFromPlan(){const lv=Math.min(3,earLadder(S.__deg&&S.__deg.learn).level);degStore().pref={l:lv,m:false,learn:true};persist();openDegTest();}
-function planRowHTML(n,step,title,sub,on,done){
- return '<div class="pl-row'+(done?' done':'')+'"><button class="pl-main" onclick="'+on+'"><span class="rt-n">'+n+'</span><span class="rt-txt"><span class="rt-t">'+title+'</span><span class="rt-s">'+sub+'</span></span></button>'+
-  '<button class="pl-chk" aria-pressed="'+done+'" aria-label="'+(done?'Done — tap to undo':'Mark this step done')+'" onclick="togglePlanStep(\''+step+'\')">'+ico('check')+'</button></div>';
+function planRowHTML(min,step,title,sub,on,done){
+ return '<div class="pl-row'+(done?' done':'')+'"><button class="pl-main" onclick="'+on+'"><span class="pl-min">'+min+' min</span><span class="rt-txt"><span class="rt-t">'+title+'</span><span class="rt-s">'+sub+'</span></span></button>'+
+  '<button class="pl-chk" aria-pressed="'+done+'" aria-label="'+(done?'Done — tap to undo':'Mark this step done')+'" onclick="togglePlanStep(\''+step+'\')"><span class="pl-box">'+ico('check')+'</span></button></div>';
 }
 function weekHTML(P,today){
- const w=weekInfo(P,weekStartOf(today),today),L='MTWTFSS';
- return '<section class="card"><div class="card-eyebrow"><span>This week</span><button class="wk-goal" onclick="cycleGoal()" aria-label="Weekly goal: '+P.goal+' days. Tap to change.">goal '+P.goal+' days</button></div>'+
-  '<div class="wk-top"><span class="wk-n">'+w.complete+'</span><span class="wk-of">of '+P.goal+' days</span>'+(w.met?'<span class="chip2">'+ico('check')+'Goal met</span>':'')+'</div>'+
-  '<div class="wk-dots" role="img" aria-label="'+w.complete+' of '+P.goal+' days done this week">'+w.days.map((d,i)=>'<span class="wk-d '+d.st+(d.today?' now':'')+'"><i></i><small>'+L[i]+'</small></span>').join('')+'</div>'+
+ const w=weekInfo(P,weekStartOf(today),today);
+ return '<section class="card"><div class="card-row"><div class="card-title">This week</div><button class="wk-goal" onclick="cycleGoal()" aria-label="Weekly goal: '+P.goal+' days. Tap to change.">Goal: '+P.goal+' days</button></div>'+
+  '<div class="ak-dots" role="img" aria-label="'+w.complete+' of '+P.goal+' days done this week">'+w.days.map(d=>'<span class="ak-dot '+d.st+(d.today?' now':'')+'"></span>').join('')+'<span class="n">'+w.complete+' of '+P.goal+' this week'+(w.met?' ✓':'')+'</span></div>'+
   '<p class="card-sub" style="margin-top:10px">A day counts when its plan is done. Missed days don’t reset anything — each Monday starts fresh.</p></section>';
 }
 function offerHTML(P,today){
@@ -3282,7 +3280,7 @@ function offerHTML(P,today){
 }
 function ladderHTML(){
  const E=earLadder(S.__deg&&S.__deg.learn),N=['Start','Level 1','Level 2','Level 3'],pct=Math.round(Math.min(E.level,3)/3*100);
- let h='<section class="card"><div class="card-eyebrow"><span>Your ear</span><span>'+E.passed.filter(Boolean).length+' of 4 passed</span></div>';
+ let h='<section class="card"><div class="card-title">Your ear</div><div class="card-sub">'+E.passed.filter(Boolean).length+' of 4 levels passed</div>';
  h+='<div class="lad" role="img" aria-label="Ear ladder: '+E.passed.filter(Boolean).length+' of 4 levels passed"><div class="lad-track"><i style="width:'+pct+'%"></i></div>'+N.map((n,i)=>'<div class="lad-s'+(E.passed[i]?' ok':(i===E.level?' cur':''))+'"><span class="lad-c">'+(E.passed[i]?ico('check'):(i+1))+'</span><small>'+n+'</small></div>').join('')+'</div>';
  const msg=E.level>=4?'All four passed. Try Streak mode, then “New key every round”.':(N[E.level]+(E.level===0?' (do or sol)':'')+': two Learn sessions in a row at 8/10 or better moves you up.'+(E.recent.length?' Your last '+(E.recent.length===1?'one: ':'two: ')+E.recent.join(', ')+'.':''));
  return h+'<p class="card-sub" style="margin-top:10px">'+msg+'</p></section>';
@@ -3294,11 +3292,11 @@ function renderToday(){
  let h=headHTML(dayLabel(new Date())+' · '+wk.complete+' of '+P.goal+' this week','Harmony Path');
  if(!profile())h+='<section class="card"><div class="card-row"><div><div class="card-title">Find your range first</div><div class="card-sub">A one-minute range check centres the drone in your voice.</div></div><button class="btn-outline" onclick="go(\'setup\')">Start</button></div></section>';
  const l=id&&lessonById(id);
- h+='<section class="card plan">'+(m0?'<div class="card-eyebrow"><span>Module '+m0.n+' · '+m0.t+'</span></div>':'')+'<h2 class="plan-h">'+st.title+'</h2><p class="card-sub">'+st.msg+'</p><div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
- h+=planRowHTML(1,'ears','Ears · Scale degrees','One Learn session · '+DG_LEVELS[Math.min(3,lad.level)].name+' · 3 min','openDegFromPlan()',has('ears'));
- h+=l?planRowHTML(2,'voice','Voice · '+l.t,(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+' · 5–6 min'+(jumpChecks(l).length?' · Think first helps':''),'startSession(\''+id+'\')',has('voice'))
-     :planRowHTML(2,'voice','Voice · Daily review','10 scored trials · 5 min','openQuick()',has('voice'));
- if(stp.includes('harm'))h+=planRowHTML(3,'harm','Inside harmony · Pick it out','One run · 3 min','openVoiceX()',has('harm'));
+ h+='<section class="card plan">'+'<h2 class="plan-h">'+st.title+'</h2>'+(m0?'<div class="rt-s">Module '+m0.n+' · '+m0.t+'</div>':'')+'<p class="card-sub" style="margin-top:8px">'+st.msg+'</p><div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
+ h+=planRowHTML(3,'ears','Ears · Scale degrees','One Learn session · '+DG_LEVELS[Math.min(3,lad.level)].name,'openDegFromPlan()',has('ears'));
+ h+=l?planRowHTML(6,'voice','Voice · '+l.t,(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':''),'startSession(\''+id+'\')',has('voice'))
+     :planRowHTML(5,'voice','Voice · Daily review','10 scored trials','openQuick()',has('voice'));
+ if(stp.includes('harm'))h+=planRowHTML(3,'harm','Inside harmony · Pick it out','One run','openVoiceX()',has('harm'));
  h+='</section>';
  if(l){const m=moduleOf(id),cp=moduleCp(m);if(cp&&cp.id!==id&&canChallenge(cp.id)&&!isMastered(cp.id))h+='<button class="cta-sec purple" onclick="openLesson(\''+cp.id+'\')">Already solid on Module '+m.n+'? Test out</button>';}
  h+=listenTodayHTML()+benchTodayHTML()+offerHTML(P,t)+weekHTML(P,t)+ladderHTML();
