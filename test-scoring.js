@@ -100,7 +100,7 @@ const EXPOSE = [
   'belowOf', 'belowLine', 'harmOf', 'rowRunOk', 'setPart',
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
-  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
@@ -108,7 +108,7 @@ const EXPOSE = [
 const wrapper = new Function(
   'with(this){\n' + js +
   '\n;return {' + EXPOSE.join(',') +
-  ',getDg:function(){return {state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
+  ',getDg:function(){return {level:dgLevel,learn:dgLearn,state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
 );
 let A;
 try { A = wrapper.call(sandbox); }
@@ -1444,6 +1444,28 @@ console.log('\n▸ Scale degrees: Find do first (3-second gap)');
   A.openDegFromPlan(); eq(A.getDg().gap, true, 'opening from Today keeps the gap');
   A.toggleDGGap(); ok(A.dgGuideHTML(true).includes('Find do first'), 'guide explains it');
   sandbox.setTimeout = st0; sandbox.clearTimeout = ct0; A.setS(saved);
+}
+
+/* ================================================================ */
+/*  v65 — TODAY'S EARS STEP KEEPS THE DRILL SETTINGS                 */
+/* ================================================================ */
+console.log('\n▸ Today: the Ears step opens with the settings last used');
+{
+  const saved = A.getS(), day = A.todayStr();
+  const passed0 = { best: { 0: 9 }, runs: [{ d: 'a', k: '0', n: 9 }, { d: 'b', k: '0', n: 9 }] };
+  const row = () => A.todoItems(A.plan(), day)[0].sub;
+  A.setS({ __deg: { best: {}, runs: [], learn: passed0 } });
+  eq(JSON.stringify(A.dgPlanPref()), JSON.stringify({ l: 1, m: false, learn: true, gap: false }), 'nothing saved yet: the ladder level, one key');
+  A.setS({ __deg: { best: {}, runs: [], learn: passed0, pref: { l: 0, m: true, learn: false, gap: true } } });
+  A.openDegFromPlan(); const g = A.getDg();
+  ok(g.level === 0 && g.move && g.gap, 'saved level, new keys and gap are all kept, even below the ladder level');
+  eq(g.learn, true, 'always a Learn session from Today');
+  ok(A.getS().__deg.pref.l === 0 && A.getS().__deg.pref.m === true, 'opening from Today does not overwrite the saved choice');
+  eq(row(), 'One Learn session · Start · new keys', 'the row (and todo.json) says what will open');
+  ok(A.renderToday().includes('>' + row() + '<'), 'Today shows the same words as todo.json');
+  A.setS({ __deg: { best: {}, runs: [], pref: { l: 2, m: false, learn: true } } }); eq(row(), 'One Learn session · Level 2', 'one key: no "new keys"');
+  A.setS({ __deg: { best: {}, runs: [], pref: { l: 9, m: true } } }); eq(A.dgPlanPref().l, 0, 'a damaged level falls back to the ladder');
+  A.setS(saved);
 }
 
 /* ================================================================ */

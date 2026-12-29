@@ -132,7 +132,8 @@ melody), plus the Module-0 range probe.
 - Also not a check kind: the **Scale-degree drill** (v45; v49 added level 0 "Start" = do/sol, a Learn mode
   logged in `S.__deg.learn`, and the remembered `S.__deg.pref`) (`openDegTest`, `dg*`, stored in `S.__deg`):
   cadence sets a key, name the degree, every answer resolves to do (`dgResolve`). "Find do first" (v64,
-  `pref.gap`, `dgNoteAt`) puts 3 s before the note, on a timer that `dgStopNote` must cancel. It reuses
+  `pref.gap`, `dgNoteAt`) puts 3 s before the note, on a timer that `dgStopNote` must cancel. Today's Ears step
+  opens with the saved settings (v65, `dgPlanPref`; row text `dgPlanSub`, shared with todo.json). It reuses
   `etRecord`, `etHistoryHTML` and `streakProgHTML` — a third streak test should too.
 - **Timing & blend listen-back** (v55, `TB_ITEMS`, `tbHTML(id, src, groups)`, `S.__tb.log`): a self-check
   under any recording. A new recording surface should add `tbHTML` with a stable per-take id; pass

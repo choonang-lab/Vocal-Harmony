@@ -678,7 +678,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v64</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v65</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -3298,7 +3298,11 @@ function cycleGoal(){const P=plan();P.goal=P.goal>=5?3:P.goal+1;persist();render
 function levelPassed(runs){for(let i=1;i<runs.length;i++)if(runs[i].n>=8&&runs[i-1].n>=8)return true;return false;}
 function earLadder(L){L=L||{runs:[]};const passed=[0,1,2,3].map(l=>levelPassed(L.runs.filter(r=>r.k===String(l))));let level=passed.indexOf(false);if(level<0)level=4;
  const cur=level<4?L.runs.filter(r=>r.k===String(level)).slice(-2).map(r=>r.n):[];return {passed:passed,level:level,recent:cur};}
-function openDegFromPlan(){const lv=Math.min(3,earLadder(S.__deg&&S.__deg.learn).level);const E=degStore();E.pref={l:lv,m:false,learn:true,gap:!!(E.pref&&E.pref.gap)};persist();openDegTest();}
+/* Today's Ears step (v65): the level, new-key and gap settings last used in the drill; before any are saved, the ladder's level
+   in one key. Always a Learn session: a streak can end after one miss, too short for the day's step. */
+function dgPlanPref(){const E=S.__deg,p=E&&E.pref;return p&&DG_LEVELS[p.l]?{l:p.l,m:!!p.m,learn:true,gap:!!p.gap}:{l:Math.min(3,earLadder(E&&E.learn).level),m:false,learn:true,gap:!!(p&&p.gap)};}
+function dgPlanSub(){const p=dgPlanPref();return 'One Learn session · '+DG_LEVELS[p.l].name+(p.m?' · new keys':'');}
+function openDegFromPlan(){const p=dgPlanPref();degStore().pref=p;persist();openDegTest();}
 function planRowHTML(min,step,title,sub,on,done){
  return '<div class="pl-row'+(done?' done':'')+'"><button class="pl-main" onclick="'+on+'"><span class="pl-min">'+min+' min</span><span class="rt-txt"><span class="rt-t">'+title+'</span><span class="rt-s">'+sub+'</span></span></button>'+
   '<button class="pl-chk" aria-pressed="'+done+'" aria-label="'+(done?'Done — tap to undo':'Mark this step done')+'" onclick="togglePlanStep(\''+step+'\')"><span class="pl-box">'+ico('check')+'</span></button></div>';
@@ -3323,13 +3327,13 @@ function ladderHTML(){
 }
 function renderToday(){
  const id=nextLessonId(),P=plan(),M=meta(),t=todayStr(),r=P.done[t],has=x=>!!(r&&r.s.includes(x)),stp=planSteps(P.mins);
- const st=planStatus(P,M.days,t),lad=earLadder(S.__deg&&S.__deg.learn);
+ const st=planStatus(P,M.days,t);
  const wk=weekInfo(P,weekStartOf(t),t),m0=id&&moduleOf(id);
  let h=headHTML(dayLabel(new Date())+' · '+wk.complete+' of '+P.goal+' this week','Harmony Path');
  if(!profile())h+='<section class="card"><div class="card-row"><div><div class="card-title">Find your range first</div><div class="card-sub">A one-minute range check centres the drone in your voice.</div></div><button class="btn-outline" onclick="go(\'setup\')">Start</button></div></section>';
  const l=id&&lessonById(id);
  h+='<section class="card plan">'+'<h2 class="plan-h">'+st.title+'</h2>'+(m0?'<div class="rt-s">Module '+m0.n+' · '+m0.t+'</div>':'')+'<p class="card-sub" style="margin-top:8px">'+st.msg+'</p><div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
- h+=planRowHTML(3,'ears','Ears · Scale degrees','One Learn session · '+DG_LEVELS[Math.min(3,lad.level)].name,'openDegFromPlan()',has('ears'));
+ h+=planRowHTML(3,'ears','Ears · Scale degrees',dgPlanSub(),'openDegFromPlan()',has('ears'));
  h+=l?planRowHTML(6,'voice','Voice · '+l.t,(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':''),'startSession(\''+id+'\')',has('voice'))
      :planRowHTML(5,'voice','Voice · Daily review','10 scored trials','openQuick()',has('voice'));
  if(stp.includes('harm'))h+=planRowHTML(3,'harm','Inside harmony · Pick it out','One run','openVoiceX()',has('harm'));
@@ -3579,8 +3583,8 @@ function ghDaysOf(b){const M=b&&b.lessons&&b.lessons.__meta;return M&&Array.isAr
 function ghGuard(remoteDays,phoneDays){return remoteDays>=3&&phoneDays<remoteDays*0.8;}   // true = don't overwrite
 /* pure (reads S): today's plan rows as the Today screen titles them; minutes as Today's timer uses them */
 function todoItems(P,day){
- const id=nextLessonId(),l=id&&lessonById(id),lad=earLadder(S.__deg&&S.__deg.learn),r=P.done[day],has=x=>!!(r&&r.s.includes(x));
- const it=[{t:'Ears · Scale degrees',sub:'One Learn session · '+DG_LEVELS[Math.min(3,lad.level)].name,min:3,done:has('ears')}];
+ const id=nextLessonId(),l=id&&lessonById(id),r=P.done[day],has=x=>!!(r&&r.s.includes(x));
+ const it=[{t:'Ears · Scale degrees',sub:dgPlanSub(),min:3,done:has('ears')}];
  it.push(l?{t:'Voice · '+l.t,sub:(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':''),min:6,done:has('voice')}
           :{t:'Voice · Daily review',sub:'10 scored trials',min:5,done:has('voice')});
  if(planSteps(P.mins).includes('harm'))it.push({t:'Inside harmony · Pick it out',sub:'One run',min:3,done:has('harm')});
