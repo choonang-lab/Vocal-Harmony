@@ -100,7 +100,7 @@ const EXPOSE = [
   'belowOf', 'belowLine', 'harmOf', 'rowRunOk', 'setPart',
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
-  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'ladderMsg', 'ladderHTML', 'lsOpts', 'lsMixHTML', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'ladderMsg', 'ladderHTML', 'lsOpts', 'lsMixHTML', 'dgMissPlan', 'dgMissHTML', 'dgPlayMiss', 'dgAgain', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
@@ -108,7 +108,7 @@ const EXPOSE = [
 const wrapper = new Function(
   'with(this){\n' + js +
   '\n;return {' + EXPOSE.join(',') +
-  ',getDg:function(){return {level:dgLevel,learn:dgLearn,state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
+  ',getDg:function(){return {key:dgKey,lights:dgLights.length,level:dgLevel,learn:dgLearn,state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
 );
 let A;
 try { A = wrapper.call(sandbox); }
@@ -1531,6 +1531,31 @@ console.log('\n▸ Listen on the go: new key every round, like the drill');
   ok(k.slice(0, 6).every((x) => x === k[0]) && k[6] !== k[0], 'new keys off: one key for 6 rounds, then another');
   ok(!A.lsMixHTML(10).includes('new key every round') && o.key !== onKey, '…no mention of it, and a track made the other way counts as out of date');
   A.setS(saved);
+}
+
+/* ================================================================ */
+/*  v69 — A MISS SHOWS WHERE DO WAS                                  */
+/* ================================================================ */
+console.log('\n▸ Scale degrees: a miss plays do–mi–sol, then the note again');
+{
+  const names = (d) => A.dgMissPlan(d).map((x) => A.DEGN[x.v % 12]).join(' ');
+  eq([0, 4, 7].map(names).join('|'), 'do mi sol do|do mi sol mi|do mi sol sol', 'do, mi, sol: the chord from do upwards, then the missed note');
+  eq([2, 5, 9, 11].map(names).join('|'), 'do re do|do fa mi re do|do la ti do|do ti do', 'other notes: do first, then the walk home');
+  const all = [0, 2, 4, 5, 7, 9, 11].map(A.dgMissPlan);
+  ok(all.every((p) => p[0].v === 0 && p[0].t === 0), 'every miss starts on the do of the chord, not the high one');
+  ok(all.every((p) => p.every((x, i) => !i || x.t >= p[i - 1].t + p[i - 1].d - 1e-9)), 'one note at a time, never overlapping');
+  ok(all.every((p) => p[p.length - 1].t + p[p.length - 1].d <= 4), 'over within 4 seconds');
+  ok(A.dgMissHTML(7).split('class="dg-w"').length === 5 && /sol<\/span><span class="dg-arr"[^>]*>→<\/span><span class="dg-w">sol/.test(A.dgMissHTML(7)), 'the names are on screen, the repeat after an arrow');
+  const saved = A.getS(), st0 = sandbox.setTimeout, ct0 = sandbox.clearTimeout;
+  let q = [], id = 0; sandbox.setTimeout = (f, ms) => { q.push({ id: ++id, f, ms }); return id; }; sandbox.clearTimeout = (i) => { q = q.filter((x) => x.id !== i); };
+  A.setS({ __deg: { best: {}, runs: [], pref: { l: 0, m: true, learn: true, gap: false } } }); A.dgLoadPref();
+  const round = (right) => { const due = q.filter((x) => x.ms === 2650); q = q.filter((x) => x.ms !== 2650); due.forEach((x) => x.f()); const d = A.getDg().deg; A.answerDG(right ? d : (d ? 0 : 7)); };
+  A.startDG(); round(true); eq(A.getDg().lights, 0, 'a right answer still walks home, no names lit');
+  A.stopDG(); q = []; A.startDG(); round(false);
+  eq(A.getDg().lights, 8, 'a miss lights and dims its four names');
+  ok(q.some((x) => x.ms === 350) && Math.max(...q.map((x) => x.ms)) === 350 + 2800 + 700, 'the next round waits until it has finished');
+  A.stopDG(); eq(q.length, 0, 'Stop leaves nothing waiting');
+  sandbox.setTimeout = st0; sandbox.clearTimeout = ct0; A.setS(saved);
 }
 
 /* ================================================================ */

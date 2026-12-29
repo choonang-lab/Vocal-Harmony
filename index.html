@@ -519,6 +519,10 @@ div.ls{cursor:default;}
 .lad-s.cur .lad-c{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
 .lad-s small{font-size:0.74rem;font-weight:600;color:var(--text2);}
 .lad-s.cur small{color:var(--text);}
+.dg-walk{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.dg-w{min-width:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border2);color:var(--text2);text-align:center;}
+.dg-w.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.dg-arr{color:var(--muted);}
 .lad-k{display:inline-flex;align-items:center;gap:3px;margin-top:-3px;font-size:0.7rem;font-weight:600;color:var(--good);white-space:nowrap;}
 .lad-k .ico{width:11px;height:11px;}
 .bm-bar{height:6px;border-radius:3px;background:var(--surface2);margin-top:14px;overflow:hidden;}
@@ -680,7 +684,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v68</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v69</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -1958,13 +1962,13 @@ function earProgHTML(){return streakProgHTML(S.__ear,ET_LEVELS,'t','Ear test','o
 /* ===================== SCALE-DEGREE DRILL (Practice tab, no mic) =====================
    Harmony singers hear the KEY, not bare intervals: "the melody is on mi, so I sing sol".
    Each round a I–IV–V–I cadence sets a major key, then one note plays; name its degree.
-   Every answer then walks the note home to do (re→do, sol→la→ti→do), which is the teaching
-   device. Two modes (v49): Learn = 10 rounds, a miss reveals and carries on (S.__deg.learn);
+   A right answer walks the note home to do (re→do, sol→la→ti→do). A miss (v69) shows where do was:
+   do–mi–sol then the note again, or do then the walk for notes outside that chord (dgMissPlan). Two modes (v49): Learn = 10 rounds, a miss reveals and carries on (S.__deg.learn);
    Streak = one miss ends the run (S.__deg best/runs, like the ear test). Level 0 "Start" = do or sol. */
 const DG_LEVELS={0:{name:'Start',sub:'do or sol — home, or open?',choices:[0,7]},1:{name:'Level 1',sub:'do · mi · sol',choices:[0,4,7]},2:{name:'Level 2',sub:'+ re · fa',choices:[0,2,4,5,7]},3:{name:'Level 3',sub:'the whole scale',choices:[0,2,4,5,7,9,11]}};
 const DG_NUM={0:1,2:2,4:3,5:4,7:5,9:6,11:7};
 const DG_LEARN_N=10;   // learn mode: rounds per session; move up after two sessions at 8+
-let dgActive=false,dgState='idle',dgStreak=0,dgRound=0,dgDeg=0,dgKey=99,dgLevel=0,dgMove=false,dgLearn=true,dgGap=false,dgTimer=null,dgTimer2=null,dgHumT=null,dgNoteT=null;
+let dgActive=false,dgState='idle',dgStreak=0,dgRound=0,dgDeg=0,dgKey=99,dgLevel=0,dgMove=false,dgLearn=true,dgGap=false,dgTimer=null,dgTimer2=null,dgHumT=null,dgNoteT=null,dgMissed=false,dgLights=[];
 const DG_GAP=3;   // "Find do first" (v64): seconds of silence between the last chord and the note, to hum do in
 function degStore(){if(!S.__deg)S.__deg={best:{},runs:[]};const E=S.__deg;if(!E.learn)E.learn={best:{},runs:[]};return E;}
 function dgKeyOf(l,m){return String(l)+(m?'k':'');}
@@ -1991,7 +1995,22 @@ function dgPlay(withKey){
  dgNoteT=setTimeout(()=>{tone(dgKey+dgDeg,1.0,0,0.24);if(dgState==='answer')dgSay(dgAskMsg());},Math.round(dgNoteAt(true)*1000));
 }
 function dgPlayResolve(t0){const p=dgResolve(dgDeg);p.forEach((v,i)=>tone(dgKey+v,i===p.length-1?0.7:0.3,t0+i*0.32,0.22));return t0+p.length*0.32+0.4;}
-function dgClear(){dgStopNote();if(dgTimer)clearTimeout(dgTimer);if(dgTimer2)clearTimeout(dgTimer2);dgTimer=dgTimer2=null;}
+/* pure: what a miss plays, as [{v: semitones above do, t, d}] in seconds. do, mi, sol: the last chord one note at a time from do,
+   then the missed note again. Other notes: do first, then the walk home. */
+function dgMissPlan(d){
+ const C=[0,4,7];
+ if(C.includes(d))return C.map((v,i)=>({v:v,t:i*0.5,d:0.42})).concat({v:d,t:1.8,d:1.0});
+ const p=dgResolve(d);return [{v:0,t:0,d:0.7}].concat(p.map((v,i)=>({v:v,t:1.0+i*0.4,d:i===p.length-1?0.8:0.36})));
+}
+function dgMissHTML(d){const cut=[0,4,7].includes(d)?3:1;return '<span class="dg-walk">'+dgMissPlan(d).map((x,i)=>(i===cut?'<span class="dg-arr" aria-hidden="true">→</span>':'')+'<span class="dg-w">'+DEGN[x.v%12]+'</span>').join('')+'</span>';}
+function dgDarken(){dgLights.forEach(clearTimeout);dgLights=[];}
+/* plays the miss and lights each name as it sounds; returns when it ends */
+function dgPlayMiss(t0){
+ dgDarken();const p=dgMissPlan(dgDeg),light=(i,on)=>{const e=document.querySelectorAll('#dgBody .dg-w')[i];if(e)e.classList.toggle('on',on);};
+ p.forEach((x,i)=>{tone(dgKey+x.v,x.d,t0+x.t,0.24);dgLights.push(setTimeout(()=>light(i,true),Math.round((t0+x.t)*1000)),setTimeout(()=>light(i,false),Math.round((t0+x.t+x.d)*1000)));});
+ const z=p[p.length-1];return t0+z.t+z.d;
+}
+function dgClear(){dgStopNote();dgDarken();if(dgTimer)clearTimeout(dgTimer);if(dgTimer2)clearTimeout(dgTimer2);dgTimer=dgTimer2=null;}
 function resetDG(){dgClear();dgActive=false;dgState='idle';}
 function dgGuideHTML(open){
  const body='<p class="dg-h">What you’ll hear — about 4 seconds</p><ol class="dg-ol">'+
@@ -2002,7 +2021,8 @@ function dgGuideHTML(open){
   '<li>Keep <b>do</b> in your head — the lowest of the last chord’s three upper notes (the deep bass is the same do, an octave down).</li>'+
   '<li><b>Sing the note back</b> out loud. There’s no mic in this drill, so hum or sing freely.</li>'+
   '<li><b>Sing up from do</b> — do… mi… sol — and notice which one it matches.</li>'+
-  '<li>Tap your answer. Then listen: the note <b>walks home</b> to do. That walk is the lesson — sol climbs la, ti, do; mi steps down re, do.</li></ol>'+
+  '<li>Tap your answer. If you’re right, the note <b>walks home</b> to do: sol climbs la, ti, do; mi steps down re, do.</li>'+
+  '<li>If you miss, you hear <b>do, mi, sol</b> one at a time, then the note again. Check that do against your hum: if they differ, you lost do; if they match, you misjudged the climb. (For re, fa, la and ti you hear do, then the note walking home.)</li></ol>'+
   '<p class="dg-h">Buttons and modes</p><ul class="dg-ol">'+
   '<li><b>Key + note</b> plays the whole round again; <b>Note</b> plays just the note. There’s no time limit on answering — replay as often as you like.</li>'+
   '<li><b>Find do first</b> leaves 3 seconds before the note. Hum do on the last chord and hold it. If the note matches your hum, it’s do. If not, climb do, re, mi: land on it and it’s mi; still higher, it’s sol (at Start and Level 1).</li>'+
@@ -2015,7 +2035,7 @@ function openDegTest(){
  curId=null;stopDrone();stopPitch();resetDG();dgLoadPref();
  const E=degStore(),fresh=!E.runs.length&&!E.learn.runs.length;
  document.getElementById('dCrumb').textContent='Practice · Scale degrees';
- document.getElementById('dBody').innerHTML='<h1 class="d-title">Scale-Degree Drill</h1><div class="d-focus">Chords set the key, then one note plays: is it do, mi, sol…? Each answer walks the note home to do, so you hear where it lives.</div>'+dgGuideHTML(fresh)+'<div id="dgBody"></div>';
+ document.getElementById('dBody').innerHTML='<h1 class="d-title">Scale-Degree Drill</h1><div class="d-focus">Chords set the key, then one note plays: is it do, mi, sol…? A right answer walks the note home to do; a miss shows you where do was.</div>'+dgGuideHTML(fresh)+'<div id="dgBody"></div>';
  paintDG();
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
 }
@@ -2039,16 +2059,17 @@ function answerDG(v){
  if(!dgActive||dgState!=='answer')return;
  dgStopNote();
  attLog('deg',{l:dgKeyOf(dgLevel,dgMove),m:dgLearn?'L':'S',k:keyName(dgKey),q:DEGN[dgDeg],a:DEGN[v],ok:v===dgDeg?1:0,e:dgGap?'gap':''});
+ dgMissed=v!==dgDeg;
  const nm=DEGN[dgDeg]+' ('+DG_NUM[dgDeg]+')';
  if(v===dgDeg){dgStreak++;dgState='reveal';paintDG('✓ '+nm+' — '+(dgLearn?dgStreak+' of '+dgRound+' right':dgStreak+' in a row'));const t=dgPlayResolve(0.1);dgTimer=setTimeout(()=>nextDG(false),Math.round(t*1000)+250);return;}
  if(dgLearn){   // learn: hear the answer and carry on
-  dgState='reveal';paintDG('✗ That was '+nm+' — you said '+DEGN[v]+'. Listen: the note, then its walk home.');
-  tone(dgKey+dgDeg,0.6,0.35,0.24);const t=dgPlayResolve(1.05);dgTimer=setTimeout(()=>nextDG(false),Math.round(t*1000)+700);return;
+  dgState='reveal';paintDG('✗ That was '+nm+' — you said '+DEGN[v]+'. '+dgMissHTML(dgDeg));
+  const t=dgPlayMiss(0.35);dgTimer=setTimeout(()=>nextDG(false),Math.round(t*1000)+700);return;
  }
  dgActive=false;dgState='over';
  const r=etRecord(degStore(),dgKeyOf(dgLevel,dgMove),dgStreak,todayStr());markDayActive();planTick('ears');persist();
- paintDG('✗ That was '+nm+' in '+keyName(dgKey)+' major — you said '+DEGN[v]+'. Run over: '+dgStreak+' in a row'+(r.newBest?' — a new best!':'.'));
- tone(dgKey+dgDeg,0.6,0.35,0.24);dgPlayResolve(1.05);
+ paintDG('✗ That was '+nm+' in '+keyName(dgKey)+' major — you said '+DEGN[v]+'. Run over: '+dgStreak+' in a row'+(r.newBest?' — a new best!':'.')+dgMissHTML(dgDeg));
+ dgPlayMiss(0.35);
 }
 function finishLearnDG(){
  dgClear();dgActive=false;dgState='over';
@@ -2057,7 +2078,7 @@ function finishLearnDG(){
  paintDG('Done: '+dgStreak+' of '+DG_LEARN_N+' right. '+(ready?'Two sessions at 8 or more — ready for '+(dgLevel<3?'the next level, or Streak mode here.':'Streak mode.'):(dgStreak>=8?'One more like that and you’re ready to move up.':'Same again next time — this builds slowly, and that’s normal.')));
 }
 function stopDG(){if(!dgActive)return;resetDG();paintDG('Stopped — not recorded.');}
-function dgAgain(){if(dgState!=='over')return;dgCadence(dgKey,0);tone(dgKey+dgDeg,0.6,2.65,0.24);dgPlayResolve(3.35);}
+function dgAgain(){if(dgState!=='over')return;dgCadence(dgKey,0);tone(dgKey+dgDeg,0.6,2.65,0.24);if(dgMissed)dgPlayMiss(3.6);else dgPlayResolve(3.35);}
 function paintDG(msg){
  const el=document.getElementById('dgBody');if(!el)return;
  const E=degStore(),key=dgKeyOf(dgLevel,dgMove),store=dgLearn?E.learn:E,best=store.best[key]||0,L=DG_LEVELS[dgLevel],dis=dgActive?' disabled':'';
