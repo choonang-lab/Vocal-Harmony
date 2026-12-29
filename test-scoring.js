@@ -100,7 +100,7 @@ const EXPOSE = [
   'belowOf', 'belowLine', 'harmOf', 'rowRunOk', 'setPart',
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
-  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'ladderMsg', 'ladderHTML', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
@@ -1048,9 +1048,9 @@ console.log('\n▸ Today: 10-minute plan, weekly goal, forgiving messages, ear l
   eq(A.planOffer(mk({ mins: 10, done: {} }), MON), null, 'missing weeks on 10 never nags');
   // ear ladder
   ok(A.levelPassed([{ n: 8 }, { n: 9 }, { n: 3 }]) && !A.levelPassed([{ n: 8 }, { n: 7 }, { n: 8 }]), 'a level passes on two 8+ sessions in a row, and stays passed');
-  const L = { runs: [{ k: '0', n: 8 }, { k: '0', n: 10 }, { k: '1', n: 6 }, { k: '1', n: 8 }, { k: '1k', n: 9 }, { k: '1k', n: 9 }] };
+  const L = { runs: [{ k: '0', n: 8 }, { k: '0', n: 10 }, { k: '1', n: 6 }, { k: '1', n: 8 }] };
   const E = A.earLadder(L);
-  eq(E.passed.join(), 'true,false,false,false', 'new-key sessions do not pass the same-key ladder');
+  eq(E.passed.join(), 'true,false,false,false', 'Start passed in one key, Level 1 not yet');
   eq(E.level, 1, 'current rung is Level 1'); eq(E.recent.join(), '6,8', '…with its last two scores');
   // the page
   const saved = A.getS(); A.setS({});
@@ -1465,6 +1465,34 @@ console.log('\n▸ Today: the Ears step opens with the settings last used');
   ok(A.renderToday().includes('>' + row() + '<'), 'Today shows the same words as todo.json');
   A.setS({ __deg: { best: {}, runs: [], pref: { l: 2, m: false, learn: true } } }); eq(row(), 'One Learn session · Level 2', 'one key: no "new keys"');
   A.setS({ __deg: { best: {}, runs: [], pref: { l: 9, m: true } } }); eq(A.dgPlanPref().l, 0, 'a damaged level falls back to the ladder');
+  A.setS(saved);
+}
+
+/* ================================================================ */
+/*  v66 — THE EAR LADDER COUNTS NEW-KEY SESSIONS                     */
+/* ================================================================ */
+console.log('\n▸ Ear ladder: new-key sessions count, with their own tick');
+{
+  const R = (s) => ({ best: {}, runs: s ? s.split(' ').map((x) => { const p = x.split(':'); return { d: 'x', k: p[0], n: +p[1] }; }) : [] });
+  const L = (s) => A.earLadder(R(s)), M = (s) => A.ladderMsg(L(s));
+  let E = L('0k:8 0k:9'); ok(E.passed[0] && E.keys[0] && E.level === 1, 'two new-key sessions at 8+ pass the level and earn its tick');
+  E = L('0:8 0:9'); ok(E.passed[0] && !E.keys[0], 'one-key sessions pass the level without the tick');
+  E = L('0:8 0k:9'); ok(!E.passed[0] && !E.keys[0], 'one of each is not two in a row');
+  E = L('0:8 0k:3 0:9'); ok(E.passed[0], 'a poor new-key session in between never costs a one-key pass');
+  E = L('0k:8 0k:9 0k:2 0:1'); ok(E.passed[0] && E.keys[0], 'once earned, both stay');
+  // the owner's own shape on 29 Dec: three levels passed in one key, new-key work under way
+  const own = '1:8 2:8 0:9 1:9 2:9 0:10 0k:10 1k:8 0k:6 0k:8';
+  E = L(own); ok(E.passed.join() === 'true,true,true,false' && E.keys.join() === 'false,false,false,false' && E.level === 3, 'nothing already passed is lost');
+  ok(/^Start with new keys/.test(M(own)) && M(own).includes('last two: 6, 8.'), 'after a new-key session the line is about new keys, with those scores');
+  ok(/^Start is passed with new keys. Next: Level 1 with new keys/.test(M(own + ' 0k:9')), 'one more 8+ and it points to the next level');
+  ok(/^Start is passed with new keys. Next: Level 2/.test(M('1k:8 1k:8 0k:8 0k:8')), 'the next level skips one that already has the tick');
+  ok(/^Level 3: two Learn/.test(M(own + ' 3:4')) && M(own + ' 3:4').includes('last one: 4.'), 'after a one-key session the line is about the current rung');
+  ok(/turn on “New key every round” at Start/.test(M('0:8 0:8 1:8 1:8 2:8 2:8 3:8 3:8')), 'all passed in one key: new keys next');
+  ok(/All four passed with new keys/.test(M('0k:8 0k:8 1k:8 1k:8 2k:8 2k:8 3k:8 3k:8')), 'all passed with new keys: Streak');
+  const saved = A.getS();
+  A.setS({ __deg: { best: {}, runs: [], learn: R(own + ' 0k:9') } }); let h = A.ladderHTML();
+  ok(h.includes('3 of 4 levels passed · 1 with new keys') && h.split('lad-k').length === 2, 'card: the count, and one tick on Start only');
+  A.setS({}); h = A.ladderHTML(); ok(h.includes('>0 of 4 levels passed<') && !h.includes('lad-k'), 'a beginner sees nothing about new keys');
   A.setS(saved);
 }
 

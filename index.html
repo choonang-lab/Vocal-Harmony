@@ -519,6 +519,8 @@ div.ls{cursor:default;}
 .lad-s.cur .lad-c{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
 .lad-s small{font-size:0.74rem;font-weight:600;color:var(--text2);}
 .lad-s.cur small{color:var(--text);}
+.lad-k{display:inline-flex;align-items:center;gap:3px;margin-top:-3px;font-size:0.7rem;font-weight:600;color:var(--good);white-space:nowrap;}
+.lad-k .ico{width:11px;height:11px;}
 .bm-bar{height:6px;border-radius:3px;background:var(--surface2);margin-top:14px;overflow:hidden;}
 .bm-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear;}
 .bm-cmp{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:8px;margin-top:12px;text-align:center;}
@@ -678,7 +680,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v65</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v66</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -3294,10 +3296,23 @@ function togglePlanStep(step){const P=plan(),t=todayStr(),r=P.done[t];if(r&&r.s.
 function setPlanMins(m){const P=plan(),t=todayStr();P.mins=m;P.snooze=weekStartOf(t);if(P.done[t])P.done[t].n=planSteps(m).length;persist();render();showToast(m===15?'15 minutes a day — Pick it out added':'Back to 10 minutes — the habit matters more than the minutes');}
 function snoozeOffer(){plan().snooze=weekStartOf(todayStr());persist();render();}
 function cycleGoal(){const P=plan();P.goal=P.goal>=5?3:P.goal+1;persist();render();}
-/* ear-level ladder: a level is passed by ANY two Learn sessions in a row at 8+ (sticky), same key */
+/* ear-level ladder: a level is passed by ANY two Learn sessions in a row at 8+ (sticky), both in one key or both with new keys
+   (v66; the two are never mixed). keys[] = passed with new keys, its own tick. focus = the level of the latest session if that was new-key. */
 function levelPassed(runs){for(let i=1;i<runs.length;i++)if(runs[i].n>=8&&runs[i-1].n>=8)return true;return false;}
-function earLadder(L){L=L||{runs:[]};const passed=[0,1,2,3].map(l=>levelPassed(L.runs.filter(r=>r.k===String(l))));let level=passed.indexOf(false);if(level<0)level=4;
- const cur=level<4?L.runs.filter(r=>r.k===String(level)).slice(-2).map(r=>r.n):[];return {passed:passed,level:level,recent:cur};}
+function earLadder(L){L=L||{runs:[]};const of=k=>L.runs.filter(r=>r.k===k),two=k=>of(k).slice(-2).map(r=>r.n);
+ const keys=[0,1,2,3].map(l=>levelPassed(of(l+'k'))),passed=[0,1,2,3].map(l=>keys[l]||levelPassed(of(String(l))));let level=passed.indexOf(false);if(level<0)level=4;
+ const last=L.runs[L.runs.length-1],nk=last&&/^[0-3]k$/.test(last.k);
+ return {passed:passed,keys:keys,level:level,recent:level<4?two(String(level)):[],focus:nk?{l:+last.k[0],recent:two(last.k)}:null};}
+/* pure: the line under the ladder. After a new-key session it talks about new keys, else about the current rung. */
+function ladderMsg(E){
+ const N=[0,1,2,3].map(l=>DG_LEVELS[l].name),lastTwo=r=>r.length?' Your last '+(r.length===1?'one: ':'two: ')+r.join(', ')+'.':'';
+ const f=E.focus,next=E.keys.indexOf(false);
+ if(f&&!E.keys[f.l])return N[f.l]+' with new keys: two Learn sessions in a row at 8/10 or better earn the tick.'+lastTwo(f.recent);
+ if(next<0)return 'All four passed with new keys. Try Streak mode.';
+ if(f){const up=E.keys.indexOf(false,f.l);return N[f.l]+' is passed with new keys. Next: '+N[up<0?next:up]+' with new keys.';}
+ if(E.level>=4)return 'All four passed. Next, turn on “New key every round” at '+N[next]+'.';
+ return N[E.level]+(E.level===0?' (do or sol)':'')+': two Learn sessions in a row at 8/10 or better move you up.'+lastTwo(E.recent);
+}
 /* Today's Ears step (v65): the level, new-key and gap settings last used in the drill; before any are saved, the ladder's level
    in one key. Always a Learn session: a streak can end after one miss, too short for the day's step. */
 function dgPlanPref(){const E=S.__deg,p=E&&E.pref;return p&&DG_LEVELS[p.l]?{l:p.l,m:!!p.m,learn:true,gap:!!p.gap}:{l:Math.min(3,earLadder(E&&E.learn).level),m:false,learn:true,gap:!!(p&&p.gap)};}
@@ -3319,11 +3334,10 @@ function offerHTML(P,today){
  return '<section class="card offer"><div class="card-title">A busy couple of weeks?</div><div class="card-sub">Drop back to 10 minutes — showing up matters more than the minutes. You can grow again later.</div><div class="t-row" style="margin-top:12px"><button class="tbtn" onclick="setPlanMins(10)">Back to 10 minutes</button><button class="tbtn tog" onclick="snoozeOffer()">Keep 15</button></div></section>';
 }
 function ladderHTML(){
- const E=earLadder(S.__deg&&S.__deg.learn),N=['Start','Level 1','Level 2','Level 3'],pct=Math.round(Math.min(E.level,3)/3*100);
- let h='<section class="card"><div class="card-title">Your ear</div><div class="card-sub">'+E.passed.filter(Boolean).length+' of 4 levels passed</div>';
- h+='<div class="lad" role="img" aria-label="Ear ladder: '+E.passed.filter(Boolean).length+' of 4 levels passed"><div class="lad-track"><i style="width:'+pct+'%"></i></div>'+N.map((n,i)=>'<div class="lad-s'+(E.passed[i]?' ok':(i===E.level?' cur':''))+'"><span class="lad-c">'+(E.passed[i]?ico('check'):(i+1))+'</span><small>'+n+'</small></div>').join('')+'</div>';
- const msg=E.level>=4?'All four passed. Try Streak mode, then “New key every round”.':(N[E.level]+(E.level===0?' (do or sol)':'')+': two Learn sessions in a row at 8/10 or better moves you up.'+(E.recent.length?' Your last '+(E.recent.length===1?'one: ':'two: ')+E.recent.join(', ')+'.':''));
- return h+'<p class="card-sub" style="margin-top:10px">'+msg+'</p></section>';
+ const E=earLadder(S.__deg&&S.__deg.learn),N=['Start','Level 1','Level 2','Level 3'],pct=Math.round(Math.min(E.level,3)/3*100),nP=E.passed.filter(Boolean).length,nK=E.keys.filter(Boolean).length,sum=nP+' of 4 levels passed'+(nK||E.focus?' · '+nK+' with new keys':'');
+ let h='<section class="card"><div class="card-title">Your ear</div><div class="card-sub">'+sum+'</div>';
+ h+='<div class="lad" role="img" aria-label="Ear ladder: '+sum+'"><div class="lad-track"><i style="width:'+pct+'%"></i></div>'+N.map((n,i)=>'<div class="lad-s'+(E.passed[i]?' ok':(i===E.level?' cur':''))+'"><span class="lad-c">'+(E.passed[i]?ico('check'):(i+1))+'</span><small>'+n+'</small>'+(E.keys[i]?'<span class="lad-k">'+ico('check')+'new keys</span>':'')+'</div>').join('')+'</div>';
+ return h+'<p class="card-sub" style="margin-top:10px">'+ladderMsg(E)+'</p></section>';
 }
 function renderToday(){
  const id=nextLessonId(),P=plan(),M=meta(),t=todayStr(),r=P.done[t],has=x=>!!(r&&r.s.includes(x)),stp=planSteps(P.mins);
