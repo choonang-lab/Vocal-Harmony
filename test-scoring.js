@@ -1514,6 +1514,26 @@ console.log('\n▸ Listen on the go: same level as the scale-degree drill');
 }
 
 /* ================================================================ */
+/*  v68 — LISTEN ON THE GO: NEW KEY EVERY ROUND                      */
+/* ================================================================ */
+console.log('\n▸ Listen on the go: new key every round, like the drill');
+{
+  const saved = A.getS(), set = (m) => A.setS({ __deg: { best: {}, runs: [], pref: { l: 0, m, learn: true } } });
+  // the key of a round = its last chord's lowest upper note
+  const keys = (o) => A.listenPlan(15, o).filter((x) => x.kind === 'deg').map((x) => x.ev.filter((e) => e.type === 'chord')[3].notes[0]);
+  set(true); let o = A.lsOpts(), k = keys(o);
+  ok(k.length > 20 && k.every((x, i) => !i || x !== k[i - 1]), 'new keys on: no two rounds in a row share a key');
+  const bad = A.listenPlan(15, o).filter((x) => x.kind === 'deg').filter((x) => { const c = x.ev.filter((e) => e.type === 'chord')[3], q = x.ev.find((e) => e.role === 'q'), a = x.ev.filter((e) => e.role === 'a').pop(), v = x.ev.find((e) => e.type === 'clip'); const d = q.semi - c.notes[0]; return !o.choices.includes(d) || A.DEGN[d] !== v.id || (a.semi - c.notes[0]) % 12 !== 0; });
+  eq(bad.length, 0, 'every round: the note, the spoken answer and the walk home all belong to that round’s key');
+  ok(A.lsMixHTML(10).includes('new key every round'), 'the Listen screen says so');
+  const onKey = o.key;
+  set(false); o = A.lsOpts(); k = keys(o);
+  ok(k.slice(0, 6).every((x) => x === k[0]) && k[6] !== k[0], 'new keys off: one key for 6 rounds, then another');
+  ok(!A.lsMixHTML(10).includes('new key every round') && o.key !== onKey, '…no mention of it, and a track made the other way counts as out of date');
+  A.setS(saved);
+}
+
+/* ================================================================ */
 /*  SUMMARY                                                          */
 /* ================================================================ */
 mergeTests();

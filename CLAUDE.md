@@ -51,7 +51,7 @@ only as an offline validation harness (see Testing), never at runtime.
   file, theme and (last) Reset: the same order and words as the owner's other apps (`~/app-kit/DESIGN.md`, Layout
   shell). There is no top bar: every tab starts with `headHTML(context, title)`.
 - **Listen on the go (v57,** `openListen`, `listenPlan`, `lsRender`): a rendered WAV for walking, at the drill's
-  level (v67, `dgPlanPref`); answers
+  level and new-key setting (v67–68, `dgPlanPref`, `lsOpts`); answers
   are spoken clips in `listen/` (regenerate with macOS `say -v Samantha -r 170`, phonetic solfège) and
   must stay listed in sw.js OPTIONAL and `LS_CLIPS`. Keep every question followed by a silent gap.
 - **GitHub backup + todo.json (v59,** `ghPush`, `paintGitHub`, More tab): `backupData()` (the Back up progress

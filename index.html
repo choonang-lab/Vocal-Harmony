@@ -680,7 +680,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v67</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v68</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -3115,11 +3115,11 @@ function listenPlan(min,o,rnd){
  add('intro',LS_SLOT.start,[clip('start',0)]);
  const left=total-LS_SLOT.start-LS_SLOT.outro-LS_SLOT.deg-LS_SLOT.echo-LS_SLOT.pick;
  const budget={deg:left*0.4,echo:left*0.3,pick:left*0.3};
- /* scale degrees: one key for 6 rounds, then a new one */
+ /* scale degrees: a new key every round when the drill has that on (o.move, v68), else one key for 6 rounds */
  add('intro',LS_SLOT.deg,[clip('deg',0)]);
- let used=0,k=99,n=0,prevDeg=-1;
+ let used=0,k=99,n=0,prevDeg=-1;const per=o.move?1:6;
  while(used<budget.deg){
-  if(n%6===0)k=dgPickKey(k,rnd);n++;
+  if(n%per===0)k=dgPickKey(k,rnd);n++;
   let d=ch[Math.floor(rnd()*ch.length)];if(d===prevDeg&&ch.length>1&&rnd()<0.5)d=ch[Math.floor(rnd()*ch.length)];prevDeg=d;
   const ev=[],C=[[0,4,7],[0,5,9],[-1,2,7],[0,4,7]],B=[0,5,7,0];
   C.forEach((c,i)=>{ev.push({type:'chord',t:i*0.55,d:0.5,notes:c.map(v=>k+v),bass:k-12+B[i]});});
@@ -3145,7 +3145,7 @@ function listenPlan(min,o,rnd){
  return segs;
 }
 function lsTotal(segs){return segs.reduce((a,x)=>a+x.dur,0);}
-let lsClips=null,lsURL=null,lsAudio=null,lsWake=null,lsBusy=false,lsMin=10,lsTicked=false,lsLv=null;   // lsLv: the drill level the loaded track was made at
+let lsClips=null,lsURL=null,lsAudio=null,lsWake=null,lsBusy=false,lsMin=10,lsTicked=false,lsLv=null;   // lsLv: the drill level + new-key setting (dgKeyOf) the loaded track was made at
 function lsLoadClips(){if(lsClips)return Promise.resolve(lsClips);const a=ac();return Promise.all(LS_CLIPS.map(id=>fetch('listen/'+id+'.m4a').then(r=>{if(!r.ok)throw new Error(id);return r.arrayBuffer();}).then(b=>a.decodeAudioData(b)))).then(bufs=>{lsClips={};LS_CLIPS.forEach((id,i)=>lsClips[id]=bufs[i]);return lsClips;});}
 function lsTone(c,semi,t,d,v){const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=freq(semi);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.03);g.gain.setValueAtTime(v,t+Math.max(0.05,d-0.08));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05);}
 async function lsRender(segs,clips,onProg){
@@ -3165,16 +3165,16 @@ async function lsRender(segs,clips,onProg){
  w(0,'RIFF');hd.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');hd.setUint32(16,16,true);hd.setUint16(20,1,true);hd.setUint16(22,1,true);hd.setUint32(24,LS_SR,true);hd.setUint32(28,LS_SR*2,true);hd.setUint16(32,2,true);hd.setUint16(34,16,true);w(36,'data');hd.setUint32(40,len*2,true);
  return new Blob([hd.buffer].concat(parts),{type:'audio/wav'});
 }
-function lsOpts(){const lv=dgPlanPref().l,r=vxRange();return {choices:DG_LEVELS[lv].choices,level:lv,lo:r[0],hi:r[1]};}
+function lsOpts(){const p=dgPlanPref(),lv=p.l,r=vxRange();return {choices:DG_LEVELS[lv].choices,level:lv,move:p.m,key:dgKeyOf(lv,p.m),lo:r[0],hi:r[1]};}
 function lsMixHTML(min){const o=lsOpts(),seg=listenPlan(min,o,()=>0.5),by=k=>Math.round(seg.filter(x=>x.kind===k).reduce((a,x)=>a+x.dur,0)/60*10)/10;
- return '<ul class="dg-ol"><li><b>Scale degrees</b> · '+DG_LEVELS[o.level].name+' ('+DG_LEVELS[o.level].sub.split(' — ')[0]+') · about '+Math.round(by('deg'))+' min</li><li><b>Echo the third</b> · hum it, then check · about '+Math.round(by('echo'))+' min</li><li><b>Pick it out</b> · hum the low, then the high · about '+Math.round(by('pick'))+' min</li></ul>';}
+ return '<ul class="dg-ol"><li><b>Scale degrees</b> · '+DG_LEVELS[o.level].name+' ('+DG_LEVELS[o.level].sub.split(' — ')[0]+')'+(o.move?' · new key every round':'')+' · about '+Math.round(by('deg'))+' min</li><li><b>Echo the third</b> · hum it, then check · about '+Math.round(by('echo'))+' min</li><li><b>Pick it out</b> · hum the low, then the high · about '+Math.round(by('pick'))+' min</li></ul>';}
 function lsRelease(){try{if(lsWake){lsWake.release();lsWake=null;}}catch(e){}}
 function lsStop(){if(lsAudio){try{lsAudio.pause();}catch(e){}}lsRelease();}
 function openListen(){
  curId=null;stopDrone();stopPitch();stopDTimer();lsStop();
  document.getElementById('dCrumb').textContent='Today · Listen on the go';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Listen on the Go</h1><div class="d-focus">A track to follow with the phone in your pocket — walking, on the train. No tapping, no looking: each round asks, leaves a gap to answer in your head or hum quietly, then a voice tells you and you hear it.</div><div id="lsBody"></div>';
- if(lsURL&&!lsBusy&&lsLv!==lsOpts().level)setListenMin(lsMin);else paintListen();   // drill level changed: drop the old track
+ if(lsURL&&!lsBusy&&lsLv!==lsOpts().key)setListenMin(lsMin);else paintListen();   // drill level or new-key setting changed: drop the old track
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
 }
 function setListenMin(m){if(lsBusy)return;lsMin=m;const old=lsURL;lsURL=null;lsStop();lsAudio=null;paintListen();if(old)URL.revokeObjectURL(old);}   // swap the player out first, then free the old track
@@ -3183,7 +3183,7 @@ async function makeListen(){
  try{
   const clips=await lsLoadClips(),o=lsOpts(),segs=listenPlan(lsMin,o);
   const blob=await lsRender(segs,clips,p=>{const e=document.getElementById('lsProg');if(e)e.style.width=Math.round(p*100)+'%';});
-  const old=lsURL;lsURL=URL.createObjectURL(blob);lsLv=o.level;lsBusy=false;if(old)URL.revokeObjectURL(old);paintListen('Ready — '+Math.round(lsTotal(segs)/60)+' minutes. Press play, then lock the phone.');
+  const old=lsURL;lsURL=URL.createObjectURL(blob);lsLv=o.key;lsBusy=false;if(old)URL.revokeObjectURL(old);paintListen('Ready — '+Math.round(lsTotal(segs)/60)+' minutes. Press play, then lock the phone.');
  }catch(e){lsBusy=false;paintListen('Couldn’t make the track ('+(e&&e.message||'error')+'). Check you’re online the first time, then try again.');}
 }
 function lsWire(){
