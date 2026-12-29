@@ -678,7 +678,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v63</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v64</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -1962,11 +1962,12 @@ function earProgHTML(){return streakProgHTML(S.__ear,ET_LEVELS,'t','Ear test','o
 const DG_LEVELS={0:{name:'Start',sub:'do or sol — home, or open?',choices:[0,7]},1:{name:'Level 1',sub:'do · mi · sol',choices:[0,4,7]},2:{name:'Level 2',sub:'+ re · fa',choices:[0,2,4,5,7]},3:{name:'Level 3',sub:'the whole scale',choices:[0,2,4,5,7,9,11]}};
 const DG_NUM={0:1,2:2,4:3,5:4,7:5,9:6,11:7};
 const DG_LEARN_N=10;   // learn mode: rounds per session; move up after two sessions at 8+
-let dgActive=false,dgState='idle',dgStreak=0,dgRound=0,dgDeg=0,dgKey=99,dgLevel=0,dgMove=false,dgLearn=true,dgTimer=null,dgTimer2=null;
+let dgActive=false,dgState='idle',dgStreak=0,dgRound=0,dgDeg=0,dgKey=99,dgLevel=0,dgMove=false,dgLearn=true,dgGap=false,dgTimer=null,dgTimer2=null,dgHumT=null,dgNoteT=null;
+const DG_GAP=3;   // "Find do first" (v64): seconds of silence between the last chord and the note, to hum do in
 function degStore(){if(!S.__deg)S.__deg={best:{},runs:[]};const E=S.__deg;if(!E.learn)E.learn={best:{},runs:[]};return E;}
 function dgKeyOf(l,m){return String(l)+(m?'k':'');}
-function dgLoadPref(){const p=degStore().pref;if(p){if(DG_LEVELS[p.l])dgLevel=p.l;dgMove=!!p.m;dgLearn=p.learn!==false;}}
-function dgSavePref(){degStore().pref={l:dgLevel,m:dgMove,learn:dgLearn};persist();}
+function dgLoadPref(){const p=degStore().pref;if(p){if(DG_LEVELS[p.l])dgLevel=p.l;dgMove=!!p.m;dgLearn=p.learn!==false;dgGap=!!p.gap;}}
+function dgSavePref(){degStore().pref={l:dgLevel,m:dgMove,learn:dgLearn,gap:dgGap};persist();}
 /* pure: ready to move up? the last two learn sessions both 8+ out of 10 */
 function dgReady(runs){const r=runs.slice(-2);return r.length===2&&r.every(x=>x.n>=8);}
 /* pure: a new tonic (F3–E4), never the same as the last one */
@@ -1974,14 +1975,26 @@ function dgPickKey(prev,rnd){rnd=rnd||Math.random;let k=prev;for(let i=0;i<8&&(k
 /* pure: the way home — by step to the nearest do (fa and below fall, sol and above rise) */
 function dgResolve(d){return ({0:[0],2:[2,0],4:[4,2,0],5:[5,4,2,0],7:[7,9,11,12],9:[9,11,12],11:[11,12]})[d]||[d];}
 function dgCadence(k,t0){const C=[[0,4,7],[0,5,9],[-1,2,7],[0,4,7]],B=[0,5,7,0];C.forEach((ch,i)=>{ch.forEach(v=>tone(k+v,0.5,t0+i*0.55,0.09));tone(k-12+B[i],0.5,t0+i*0.55,0.11);});return t0+4*0.55;}
-function dgPlay(withKey){const t=withKey?dgCadence(dgKey,0)+0.45:0;tone(dgKey+dgDeg,1.0,t,0.24);}
+/* pure: when the note sounds, in seconds after the round starts. The last chord ends at 2.15 s. */
+function dgNoteAt(gap){return gap?2.15+DG_GAP:2.65;}
+function dgSay(m){const el=document.querySelector('#dgBody .et-msg');if(el)el.textContent=m;}
+function dgStopNote(){clearTimeout(dgHumT);clearTimeout(dgNoteT);dgHumT=dgNoteT=null;}
+/* With the gap on, the note waits on a timer (not the audio clock), so a tap on Note, an answer or Stop cancels it. */
+function dgPlay(withKey){
+ dgStopNote();
+ if(!withKey){tone(dgKey+dgDeg,1.0,0,0.24);if(dgState==='answer')dgSay(dgAskMsg());return;}
+ dgCadence(dgKey,0);
+ if(!dgGap){tone(dgKey+dgDeg,1.0,dgNoteAt(false),0.24);return;}
+ dgHumT=setTimeout(()=>dgSay('Hum do now, the last chord’s home note, and hold it…'),1650);   // as the last chord sounds
+ dgNoteT=setTimeout(()=>{tone(dgKey+dgDeg,1.0,0,0.24);if(dgState==='answer')dgSay(dgAskMsg());},Math.round(dgNoteAt(true)*1000));
+}
 function dgPlayResolve(t0){const p=dgResolve(dgDeg);p.forEach((v,i)=>tone(dgKey+v,i===p.length-1?0.7:0.3,t0+i*0.32,0.22));return t0+p.length*0.32+0.4;}
-function dgClear(){if(dgTimer)clearTimeout(dgTimer);if(dgTimer2)clearTimeout(dgTimer2);dgTimer=dgTimer2=null;}
+function dgClear(){dgStopNote();if(dgTimer)clearTimeout(dgTimer);if(dgTimer2)clearTimeout(dgTimer2);dgTimer=dgTimer2=null;}
 function resetDG(){dgClear();dgActive=false;dgState='idle';}
 function dgGuideHTML(open){
  const body='<p class="dg-h">What you’ll hear — about 4 seconds</p><ol class="dg-ol">'+
   '<li><b>Four chords</b> (2 s) set the key: home → away → further away → home. The deep bass walks do, fa, sol, do.</li>'+
-  '<li><b>A short pause.</b></li>'+
+  '<li><b>A short pause</b>, or 3 seconds with <b>Find do first</b> on (the round is then about 6 seconds).</li>'+
   '<li><b>One note</b>, held for a second. It is a note of that key, between do and the do above. At Start and Level 1 it is always one of the three notes of the last chord.</li></ol>'+
   '<p class="dg-h">What to do</p><ol class="dg-ol">'+
   '<li>Keep <b>do</b> in your head — the lowest of the last chord’s three upper notes (the deep bass is the same do, an octave down).</li>'+
@@ -1990,6 +2003,7 @@ function dgGuideHTML(open){
   '<li>Tap your answer. Then listen: the note <b>walks home</b> to do. That walk is the lesson — sol climbs la, ti, do; mi steps down re, do.</li></ol>'+
   '<p class="dg-h">Buttons and modes</p><ul class="dg-ol">'+
   '<li><b>Key + note</b> plays the whole round again; <b>Note</b> plays just the note. There’s no time limit on answering — replay as often as you like.</li>'+
+  '<li><b>Find do first</b> leaves 3 seconds before the note. Hum do on the last chord and hold it. If the note matches your hum, it’s do. If not, climb do, re, mi: land on it and it’s mi; still higher, it’s sol (at Start and Level 1).</li>'+
   '<li><b>Learn</b>: 10 rounds, and a miss shows you the answer and carries on. After two sessions at 8 or more, move up a level.</li>'+
   '<li><b>Streak</b>: one miss ends the run. Use it once a level feels easy.</li></ul>';
  return '<details class="acc dg-guide"'+(open?' open':'')+'><summary>What you’ll hear · what to do'+ico('chevd')+'</summary><div class="acc-body">'+body+'</div></details>';
@@ -2005,8 +2019,10 @@ function openDegTest(){
 }
 function setDGLevel(l){if(dgActive)return;dgLevel=l;dgState='idle';dgSavePref();paintDG();}
 function toggleDGMove(){if(dgActive)return;dgMove=!dgMove;dgState='idle';dgSavePref();paintDG();}
+function toggleDGGap(){if(dgActive)return;dgGap=!dgGap;dgState='idle';dgSavePref();paintDG();}
 function setDGMode(learn){if(dgActive)return;dgLearn=!!learn;dgState='idle';dgSavePref();paintDG();}
 function dgRoundLabel(){return dgLearn?'Round '+dgRound+' of '+DG_LEARN_N:'Round '+dgRound;}
+function dgAskMsg(){return dgRoundLabel()+' — which note was that?';}
 function startDG(){dgActive=true;dgStreak=0;dgRound=0;dgKey=dgPickKey(99);nextDG(true);}
 function nextDG(first){
  dgClear();
@@ -2014,12 +2030,13 @@ function nextDG(first){
  dgRound++;
  if(dgMove&&!first)dgKey=dgPickKey(dgKey);
  const ch=DG_LEVELS[dgLevel].choices;dgDeg=ch[Math.floor(Math.random()*ch.length)];
- dgState='cue';paintDG(dgRoundLabel()+' — chords set the key'+(first||dgMove?' ('+keyName(dgKey)+' major)':'')+', then one note…');dgPlay(true);
- dgTimer2=setTimeout(()=>{if(dgState==='cue'){dgState='answer';paintDG(dgRoundLabel()+' — which note was that?');}},2650);   // answers open as the note sounds
+ dgState='cue';paintDG(dgRoundLabel()+' — chords set the key'+(first||dgMove?' ('+keyName(dgKey)+' major)':'')+', then '+(dgGap?'3 seconds to hum do, then ':'')+'one note…');dgPlay(true);
+ dgTimer2=setTimeout(()=>{if(dgState==='cue'){dgState='answer';paintDG(dgAskMsg());}},Math.round(dgNoteAt(dgGap)*1000));   // answers open as the note sounds
 }
 function answerDG(v){
  if(!dgActive||dgState!=='answer')return;
- attLog('deg',{l:dgKeyOf(dgLevel,dgMove),m:dgLearn?'L':'S',k:keyName(dgKey),q:DEGN[dgDeg],a:DEGN[v],ok:v===dgDeg?1:0});
+ dgStopNote();
+ attLog('deg',{l:dgKeyOf(dgLevel,dgMove),m:dgLearn?'L':'S',k:keyName(dgKey),q:DEGN[dgDeg],a:DEGN[v],ok:v===dgDeg?1:0,e:dgGap?'gap':''});
  const nm=DEGN[dgDeg]+' ('+DG_NUM[dgDeg]+')';
  if(v===dgDeg){dgStreak++;dgState='reveal';paintDG('✓ '+nm+' — '+(dgLearn?dgStreak+' of '+dgRound+' right':dgStreak+' in a row'));const t=dgPlayResolve(0.1);dgTimer=setTimeout(()=>nextDG(false),Math.round(t*1000)+250);return;}
  if(dgLearn){   // learn: hear the answer and carry on
@@ -2047,11 +2064,11 @@ function paintDG(msg){
  h+='<div class="et-sub">'+(dgLearn?'10 rounds — a miss shows you the answer and carries on':'One miss ends the run')+'</div>';
  h+='<div class="seg" role="group" aria-label="Level" style="margin-top:12px">'+[0,1,2,3].map(l=>'<button class="seg-b" aria-pressed="'+(dgLevel===l)+'"'+dis+' onclick="setDGLevel('+l+')">'+DG_LEVELS[l].name+'</button>').join('')+'</div>';
  h+='<div class="et-sub">'+L.sub+'</div>';
- h+='<div class="t-row" style="justify-content:center"><button class="tbtn tog'+(dgMove?' on':'')+'" aria-pressed="'+dgMove+'"'+dis+' onclick="toggleDGMove()">New key every round (harder)</button></div>';
+ h+='<div class="t-row" style="justify-content:center"><button class="tbtn tog'+(dgMove?' on':'')+'" aria-pressed="'+dgMove+'"'+dis+' onclick="toggleDGMove()">New key every round (harder)</button><button class="tbtn tog'+(dgGap?' on':'')+'" aria-pressed="'+dgGap+'"'+dis+' onclick="toggleDGGap()">Find do first (3-second gap)</button></div>';
  h+='<div class="et-score"><div><div class="et-n">'+dgStreak+'</div><div class="kpi-l">'+(dgLearn?(dgActive?'Right · round '+dgRound+'/'+DG_LEARN_N:(dgState==='over'?'Right of '+DG_LEARN_N:'Right')):'In a row')+'</div></div><div><div class="et-n et-best">'+best+'</div><div class="kpi-l">'+(dgLearn?'Best of 10':'Your best here')+'</div></div></div>';
  if(dgActive){
   h+='<div class="et-grid dg-grid">'+L.choices.map(v=>'<button class="tbtn tog et-ans"'+(dgState!=='answer'?' disabled':'')+' onclick="answerDG('+v+')">'+DEGN[v]+'<small>'+DG_NUM[v]+'</small></button>').join('')+'</div>';
-  h+='<div class="t-row" style="justify-content:center"><button class="tbtn tog" onclick="dgPlay(true)">'+ico('play')+'Key + note</button><button class="tbtn tog" onclick="dgPlay(false)">'+ico('play')+'Note</button><button class="tbtn tog" onclick="stopDG()">'+ico('stop')+'Stop</button></div>';
+  h+='<div class="t-row" style="justify-content:center"><button class="tbtn tog"'+(dgState==='cue'?' disabled':'')+' onclick="dgPlay(true)">'+ico('play')+'Key + note</button><button class="tbtn tog"'+(dgState==='cue'?' disabled':'')+' onclick="dgPlay(false)">'+ico('play')+'Note</button><button class="tbtn tog" onclick="stopDG()">'+ico('stop')+'Stop</button></div>';
  }else{
   h+='<button class="cta" onclick="startDG()">'+ico('play')+(dgLearn?(dgState==='over'?'Start another 10':'Start 10 rounds'):(dgState==='over'?'Start a new run':'Start a run'))+'</button>';
   if(dgState==='over')h+='<div class="t-row" style="justify-content:center;margin-top:10px"><button class="tbtn tog" onclick="dgAgain()">'+ico('play')+'Hear the last one in the key again</button></div>';
@@ -3192,7 +3209,7 @@ function listenTodayHTML(){return '<section class="card"><div class="card-row"><
 /* ===================== ANSWER LOG (v63) =====================
    One row per answer, so the weekly review can see WHICH notes get mixed up, not only session scores.
    S.__att.log = [{id, d (day), x (drill), l (level / lesson), m (L learn | S streak), k (key), q (played or
-   wanted), a (answered or sung), ok (1|0), e (sung-drill flags: off | scoop | none | early)}], newest last,
+   wanted), a (answered or sung), ok (1|0), e (sung-drill flags: off | scoop | none | early; deg: gap = "Find do first" was on)}], newest last,
    capped at ATT_CAP. Drills: deg, chd, et, vx, iq (lesson quiz), jump (lesson drills), rev (daily review).
    No screen shows it: Claude reads it from the backup in the Sunday Review. Restore joins it by id. */
 const ATT_CAP=1000;
@@ -3281,7 +3298,7 @@ function cycleGoal(){const P=plan();P.goal=P.goal>=5?3:P.goal+1;persist();render
 function levelPassed(runs){for(let i=1;i<runs.length;i++)if(runs[i].n>=8&&runs[i-1].n>=8)return true;return false;}
 function earLadder(L){L=L||{runs:[]};const passed=[0,1,2,3].map(l=>levelPassed(L.runs.filter(r=>r.k===String(l))));let level=passed.indexOf(false);if(level<0)level=4;
  const cur=level<4?L.runs.filter(r=>r.k===String(level)).slice(-2).map(r=>r.n):[];return {passed:passed,level:level,recent:cur};}
-function openDegFromPlan(){const lv=Math.min(3,earLadder(S.__deg&&S.__deg.learn).level);degStore().pref={l:lv,m:false,learn:true};persist();openDegTest();}
+function openDegFromPlan(){const lv=Math.min(3,earLadder(S.__deg&&S.__deg.learn).level);const E=degStore();E.pref={l:lv,m:false,learn:true,gap:!!(E.pref&&E.pref.gap)};persist();openDegTest();}
 function planRowHTML(min,step,title,sub,on,done){
  return '<div class="pl-row'+(done?' done':'')+'"><button class="pl-main" onclick="'+on+'"><span class="pl-min">'+min+' min</span><span class="rt-txt"><span class="rt-t">'+title+'</span><span class="rt-s">'+sub+'</span></span></button>'+
   '<button class="pl-chk" aria-pressed="'+done+'" aria-label="'+(done?'Done — tap to undo':'Mark this step done')+'" onclick="togglePlanStep(\''+step+'\')"><span class="pl-box">'+ico('check')+'</span></button></div>';

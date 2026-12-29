@@ -100,7 +100,7 @@ const EXPOSE = [
   'belowOf', 'belowLine', 'harmOf', 'rowRunOk', 'setPart',
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
-  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
@@ -108,7 +108,7 @@ const EXPOSE = [
 const wrapper = new Function(
   'with(this){\n' + js +
   '\n;return {' + EXPOSE.join(',') +
-  ',getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
+  ',getDg:function(){return {state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
 );
 let A;
 try { A = wrapper.call(sandbox); }
@@ -1412,6 +1412,38 @@ console.log('\n▸ Answer log: one row per answer, for the weekly review');
   const m = A.mergeLessons(a, b).__att.log;
   ok(m.length === 3 && m.map((x) => x.id).sort().join() === 'a1,b1,s1', 'restore joins both logs by id, no duplicates');
   A.setS(saved);
+}
+
+/* ================================================================ */
+/*  v64 — FIND DO FIRST (scale degrees)                              */
+/* ================================================================ */
+console.log('\n▸ Scale degrees: Find do first (3-second gap)');
+{
+  const saved = A.getS(), st0 = sandbox.setTimeout, ct0 = sandbox.clearTimeout;
+  let q = [], id = 0; sandbox.setTimeout = (f, ms) => { q.push({ id: ++id, f, ms }); return id; }; sandbox.clearTimeout = (i) => { q = q.filter((x) => x.id !== i); };
+  const at = (ms) => q.filter((x) => x.ms === ms).length;
+  const fire = (ms) => { const due = q.filter((x) => x.ms <= ms); q = q.filter((x) => x.ms > ms); due.forEach((x) => x.f()); };
+  eq(A.dgNoteAt(false), 2.65, 'gap off: the note comes when it always did');
+  ok(Math.abs(A.dgNoteAt(true) - 2.15 - 3) < 1e-9, 'gap on: 3 seconds of silence after the last chord ends');
+  A.setS({ __deg: { best: {}, runs: [], pref: { l: 0, m: true, learn: true } } });
+  A.dgLoadPref(); eq(A.getDg().gap, false, 'off until chosen, also for settings saved before v64');
+  A.startDG(); ok(at(2650) === 1 && q.length === 1, 'gap off: answers open at 2.65 s, nothing else waiting');
+  fire(2650); A.answerDG(A.getDg().deg); ok(!('e' in A.attStore().log.slice(-1)[0]), 'gap off: the answer row has no gap flag');
+  A.toggleDGGap(); eq(A.getDg().gap, false, 'cannot be switched in the middle of a session');
+  A.stopDG(); q = [];
+  A.toggleDGGap(); eq(A.getS().__deg.pref.gap, true, 'the choice is remembered');
+  A.startDG(); ok(at(1650) === 1 && at(5150) === 2 && at(2650) === 0, 'gap on: hum prompt on the last chord; note and answers together at 5.15 s');
+  fire(2650); eq(A.getDg().state, 'cue', 'answers stay shut during the gap');
+  fire(5150); eq(A.getDg().state, 'answer', 'answers open as the note sounds');
+  A.dgPlay(true); ok(at(5150) === 1, 'Key + note replays with the gap too');
+  A.dgPlay(true); ok(at(5150) === 1, 'a second tap replaces the waiting note, not doubles it');
+  A.dgPlay(false); ok(at(5150) === 0 && at(1650) === 0, 'tapping Note cancels the waiting one');
+  A.dgPlay(true); A.answerDG(A.getDg().deg); ok(at(5150) === 0, 'answering cancels a waiting note, so it cannot sound over the walk home');
+  eq(A.attStore().log.slice(-1)[0].e, 'gap', 'answers given with the gap are marked for the weekly review');
+  A.stopDG(); eq(q.length, 0, 'Stop leaves nothing waiting'); A.startDG(); A.stopDG(); eq(q.length, 0, 'Stop during the gap: the note never sounds');
+  A.openDegFromPlan(); eq(A.getDg().gap, true, 'opening from Today keeps the gap');
+  A.toggleDGGap(); ok(A.dgGuideHTML(true).includes('Find do first'), 'guide explains it');
+  sandbox.setTimeout = st0; sandbox.clearTimeout = ct0; A.setS(saved);
 }
 
 /* ================================================================ */
