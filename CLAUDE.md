@@ -73,6 +73,8 @@ only as an offline validation harness (see Testing), never at runtime.
   (`LADR`, `skillLadder`) is five skills: 1–2 ticked by the owner (`S.__skill`), 3–4 by the check, 5 by lesson 2.2. Passing
   step 1 moves the walking track from Follow to Find (`findRound`).
 - **A finished walk finishes the day (v71):** `planTick('walk')` → `dayDone`. `dayComplete` stays strict (ears + voice at home).
+- **Today is the only plan (v72).** Practice is extras: add a drill to `practiceDrills()` with the ladder step it fits, never an order,
+  a total time or another "daily" anything.
 - **Answer log (v63):** every answer calls `attLog(drill, row)` (S.__att.log, cap 1000). A new drill or answer
   path must log too, or the weekly review can't see it.
 - **Drill timer (v56):** every drill/lesson open starts the header countdown (`startDTimer`); a new

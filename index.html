@@ -473,7 +473,7 @@ div.ls{cursor:default;}
 .think-l{font-family:var(--f-mono);font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
 .rt{margin-top:16px;}
 .rt-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;border-top:1px solid var(--border);background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer;}
-.card-eyebrow + .rt-row{margin-top:10px;}
+.card-title + .rt-row,.card-sub + .rt-row{margin-top:10px;}
 .rt-row[disabled]{cursor:default;opacity:0.6;}
 .rt-n{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-line);font-family:var(--f-mono);font-size:0.8rem;font-weight:700;}
 .rt-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
@@ -692,7 +692,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v71</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v72</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -2990,14 +2990,14 @@ function finishReview(){
 function openQuick(){
  startDTimer(5,'review');
  curId=null;stopDrone();stopPitch();clearTarget();
- document.getElementById('dCrumb').textContent='Daily Review';
- let h='<div class="d-title">5-Minute Daily Review</div><div class="d-focus">A quick mixed review of the pitch skills you’ve learned — weighted toward the ones that are shaky or haven’t come up lately. Ten trials, scored for you, and it logs your streak when you finish.</div>';
+ document.getElementById('dCrumb').textContent='Mixed Review';
+ let h='<div class="d-title">Mixed Review</div><div class="d-focus">A quick mixed review of the pitch skills you’ve learned — weighted toward the ones that are shaky or haven’t come up lately. Ten trials, scored for you, and it logs your streak when you finish.</div>';
  h+='<div class="d-section"><div class="d-h">Today’s mix</div><div class="rv-mix" id="rvMix"></div></div>';
  h+='<div class="d-section">'+tunerHTML('tuner_quick')+
   '<div class="hold" style="flex-wrap:wrap;gap:8px"><button class="tbtn rv-btn" onclick="startReview()">▶ Start review — '+REVIEW_N+' trials</button><div class="hold-meter"><div id="jdTrial" style="font-size:13px;opacity:.8">—</div><div id="jdScore" style="font:700 16px/1 var(--font-body);font-variant-numeric:tabular-nums">0 / '+REVIEW_N+'</div></div></div>'+
   '<div id="jdState" style="min-height:18px;font-size:13px;text-align:center;margin:6px 0;font-weight:600"></div>'+
   '<div class="t-hint">Turn on the tuner, then start. Each trial plays a note — or “do” and then a note, for thirds in the key — and tells you what to sing. Sing it straight away; miss one and you hear the answer. Headphones in.</div></div>';
- h+='<button class="unmark" onclick="logQuick()">Practised without the tuner? Log today’s drill by hand</button>';
+ h+='<button class="unmark" onclick="logQuick()">Practised without the tuner? Log it by hand</button>';
  document.getElementById('dBody').innerHTML=h;paintReviewMix();
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
 }
@@ -3092,7 +3092,7 @@ function renderPath(){
  const tot=FLAT.length,doneN=FLAT.filter(isMastered).length,pset=!!profile();
  let h=headHTML(doneN+' of '+tot+' lessons mastered','Path');
  h+='<div class="bar" style="margin-top:4px"><i style="width:'+Math.round(doneN/tot*100)+'%"></i></div>';
- h+='<p class="page-sub">Modules unlock in order — or pass a checkpoint early to test out.</p><div class="road-list">';
+ h+='<p class="page-sub">Your singing lessons. Today’s Voice step opens the next one, so you rarely need this tab. Modules unlock in order, or pass a checkpoint early to test out.</p><div class="road-list">';
  h+='<div class="rm"><div class="rm-row"><button class="rm-main" onclick="go(\'setup\')">'+rmNode(pset?'done':'ring','0',0,1)+'<span class="rm-text"><span class="rm-eyebrow">Module 0 · '+(pset?'done':'1 min · optional')+'</span><span class="rm-title">Find Your Range</span></span></button></div></div>';
  MODULES.forEach(m=>{
   const p=moduleProgress(m),locked=statusOf(m.lessons[0].id)==='locked'&&p.done===0,open=pathOpen===m.n;
@@ -3376,7 +3376,7 @@ function attLog(x,o){
    Opening a drill starts a countdown in the lesson header, like the guitar app: commit to the time,
    then stop. It never blocks anything; at zero it turns into "Time" and a toast says so once.
    Minutes: the routine's own (scale degrees / pick it out / chords 3, ear test 2, review 5); a lesson
-   gets 6 from Today's plan, 5 from the Practice routine, else its own "~N min". */
+   gets 6 from Today's plan, 5 from the Practice tab, else its own "~N min". */
 let dtTick=null,dtEnd=0,dtKey='',dtNext=null,dtDone=false;
 function dtFmt(ms){if(ms<=0)return 'Time';const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function lessonMin(l){const m=l&&l.time&&String(l.time).match(/(\d+)/);const n=m?parseInt(m[1],10):5;return Math.max(2,Math.min(20,n));}
@@ -3490,6 +3490,8 @@ function ladderHTML(){
  return '<section class="card"><div class="card-title">Your ear</div><div class="card-sub">'+n+' of 5 steps passed'+(L.cur<5?' · now: '+LADR[L.cur].t.toLowerCase():'')+'</div><ol class="lad">'+LADR.map((x,i)=>{const ok=L.passed[i],cur=i===L.cur,hand=x.id==='follow'||x.id==='find';
   return '<li class="lad-s'+(ok?' ok':(cur?' cur':''))+'"><span class="lad-c" aria-hidden="true">'+(ok?ico('check'):(i+1))+'</span><div class="lad-t"><div class="lad-n">'+x.t+(ok?'<span class="sr-only"> (passed)</span>':'')+'</div>'+(ok?'':'<div class="lad-d">'+sub(x,i)+'</div>')+(cur&&hand?'<button class="tbtn tog" onclick="setSkill(\''+x.id+'\',true)">This feels easy now</button>':'')+'</div>'+(ok&&hand&&!(x.id==='follow'&&L.passed[1])?'<button class="lad-u" onclick="setSkill(\''+x.id+'\',false)" aria-label="Undo: '+x.t+'">Undo</button>':'')+'</li>';}).join('')+'</ol></section>';
 }
+/* the Voice row's small line, shared with todo.json */
+function voiceSub(id){const l=lessonById(id);return (l.cp?'Next on your Path · checkpoint':'Next lesson on your Path · '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':'');}
 function renderToday(){
  const id=nextLessonId(),P=plan(),M=meta(),t=todayStr(),r=P.done[t],has=x=>!!(r&&r.s.includes(x)),stp=planSteps(P.mins);
  const st=planStatus(P,M.days,t);
@@ -3501,8 +3503,8 @@ function renderToday(){
  h+=planRowHTML(10,'walk','Walk · Listen on the go','Walking or on the train · finishes the day','openListen()',has('walk'));
  h+='<div class="pl-or">'+(has('walk')?'Extra, only if you like':'Or at home')+'</div>';
  h+=planRowHTML(3,'ears','Ears · Scale degrees',dgPlanSub(),'openDegFromPlan()',has('ears'));
- h+=l?planRowHTML(6,'voice','Voice · '+l.t,(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':''),'startSession(\''+id+'\')',has('voice'))
-     :planRowHTML(5,'voice','Voice · Daily review','10 scored trials','openQuick()',has('voice'));
+ h+=l?planRowHTML(6,'voice','Voice · '+l.t,voiceSub(id),'startSession(\''+id+'\')',has('voice'))
+     :planRowHTML(5,'voice','Voice · Mixed review','10 scored trials','openQuick()',has('voice'));
  if(stp.includes('harm'))h+=planRowHTML(3,'harm','Inside harmony · Pick it out','One run','openVoiceX()',has('harm'));
  h+='</section>';
  if(l){const m=moduleOf(id),cp=moduleCp(m);if(cp&&cp.id!==id&&canChallenge(cp.id)&&!isMastered(cp.id))h+='<button class="cta-sec purple" onclick="openLesson(\''+cp.id+'\')">Already solid on Module '+m.n+'? Test out</button>';}
@@ -3529,47 +3531,47 @@ function reviewAccHTML(){
  const RS=reviewStats(),today=todayStr(),pool=reviewPool();
  const seen=id=>!!(RS[id]&&RS[id].hist&&RS[id].hist.length);
  const ids=REVIEW_SKILLS.map(k=>k.id).filter(id=>pool.includes(id)||seen(id));
+ if(!reviewReady()&&!ids.some(seen))return '';   // nothing to mix yet (v72)
  let h='<section class="card"><div class="card-eyebrow"><span>Review accuracy</span><span>'+(meta().quick||0)+' logged</span></div>';
  if(!ids.some(seen))h+='<p class="card-sub" style="margin-top:10px">No reviews yet. After your first one, each skill shows how many of its last 10 trials you landed.</p>';
  else h+=ids.map(id=>{const k=reviewSkill(id),st2=RS[id],hh=(st2&&st2.hist)||[],ok=hh.filter(Boolean).length,pct=hh.length?Math.round(ok/hh.length*100):0,d=reviewDays(st2,today);
   const when=d==null?'not yet':(d===0?'today':(d===1?'yesterday':d+'d ago'));
   return '<div class="skl"><span class="skl-n">'+k.short+'</span><span class="meter" role="img" aria-label="'+k.short+': '+(hh.length?ok+' of '+hh.length+' recent trials landed':'not reviewed yet')+'"><i style="width:'+pct+'%"></i></span><span class="skl-v">'+(hh.length?ok+'/'+hh.length:'—')+'</span><span class="skl-w">'+when+'</span></div>';}).join('');
- return h+'<button class="cta-sec" onclick="openQuick()">Do today’s 5-minute review</button></section>';
+ return h+'<button class="cta-sec" onclick="openQuick()">Do a 5-minute review</button></section>';
 }
 /* ---- Practice Room ---- */
-/* Ear routine (v48): the listening/singing drills in the order to practise them — hear the key,
-   sing from the inner ear, find a voice inside harmony, then a quick check. Step 2 opens Jump to It,
-   or the furthest of Echo the Third / Half a Walk while it is still locked. */
+/* Practice = extras (v72). Today is the only plan, so nothing here has an order or a total time. Drills sit under "Good for you now"
+   or "Later" by ladder step (skillLadder); Later ones still open. The singing row opens Jump to It, or the furthest of Echo the
+   Third / Half a Walk while it is still locked. */
 const RT_SING=['2.2','2.half','2.echo'];
 function rtSingId(){return RT_SING.find(id=>statusOf(id)!=='locked')||null;}
 function rtThinkDefault(M){if(M.think===undefined)M.think=2;return M.think;}   // first time only; a chosen Off stays Off
 function openRoutineSing(){const id=rtSingId();if(!id)return;rtThinkDefault(meta());persist();dtNext=5;openLesson(id);}
+/* the review mixes sung skills, so it waits until there are two to mix */
+function reviewReady(){return reviewPool().length>1;}
+function practiceDrills(){
+ const p=skillLadder().passed,sid=rtSingId(),sl=sid&&lessonById(sid);
+ return [
+  {t:'Listen on the go',s:'Hum along, no tapping · 10 min',on:'openListen()',now:true},
+  {t:'Scale degrees',s:'Hear where a note sits in the key · 3 min',on:'openDegTest()',now:true},
+  {t:sl?sl.t:'Jump to It',s:sl?'Hear it in your head, then sing · 5 min · lesson '+lessonNo(sid):'Opens at Echo the Third, lesson '+lessonNo('2.echo')+' on your Path',on:'openRoutineSing()',now:!!sl,off:!sl},
+  {t:'Pick it out',s:'Sing one note out of two · 3 min',on:'openVoiceX()',now:p[1],after:2},
+  {t:'Interval ear test',s:'Name the jump between two notes · 2 min',on:'openEarTest()',now:p[2],after:3},
+  {t:'Chord changes',s:'Hear the chords move under a tune · 3 min',on:'openChordTest()',now:p[3],after:4}
+ ].concat(reviewReady()?[{t:'Mixed review',s:'Ten notes to sing back from your lessons · 5 min',on:'openQuick()',now:true}]:[]);
+}
 function routineHTML(){
- const sid=rtSingId(),sl=sid&&lessonById(sid);
- const row=(n,t,sub,on,dis)=>'<button class="rt-row" onclick="'+on+'"'+(dis?' disabled':'')+'><span class="rt-n">'+n+'</span><span class="rt-txt"><span class="rt-t">'+t+'</span><span class="rt-s">'+sub+'</span></span>'+(dis?'':ico('chevd'))+'</button>';
- const best=b=>b?' · best '+b:'';
- return '<section class="card rt"><div class="card-eyebrow"><span>Ear routine · in this order</span><span>~12 min</span></div>'+
-  row(1,'Scale degrees','Hear where a note sits in the key · 3 min'+best(degBestAny()),'openDegTest()')+
-  row(2,sl?(sl.t+' — think first'):'Jump to It — think first',sl?('Hear it in your head, then sing · 5 min · lesson '+lessonNo(sid)+(sid!=='2.2'?' (Jump to It is still locked)':'')):'Unlocks at Echo the Third (lesson '+lessonNo('2.echo')+')','openRoutineSing()',!sl)+
-  row(3,'Pick it out','Sing one note out of two · 3 min'+best(vxBestAny()),'openVoiceX()')+
-  row(4,'Chord changes','Hear the chords move under a tune · 3 min · for Module 5'+best(cdBestAny()),'openChordTest()')+
-  row(5,'Interval ear test','Optional quick check · 2 min'+best(etBestAny()),'openEarTest()')+
-  '</section>';
+ const all=practiceDrills(),row=d=>'<button class="rt-row" onclick="'+d.on+'"'+(d.off?' disabled':'')+'><span class="rt-txt"><span class="rt-t">'+d.t+'</span><span class="rt-s">'+(!d.now&&d.after?'Best after step '+d.after+' of Your ear · ':'')+d.s+'</span></span>'+(d.off?'':ico('chevd'))+'</button>';
+ const card=(t,L,note)=>L.length?'<section class="card rt"><div class="card-title">'+t+'</div>'+(note?'<div class="card-sub">'+note+'</div>':'')+L.map(row).join('')+'</section>':'';
+ return card('Good for you now',all.filter(d=>d.now))+card('Later',all.filter(d=>!d.now),'You can try these early, but they’ll feel hard for now.'+(all.some(d=>d.off)?' The greyed one opens from your Path.':''));
 }
 function renderRoom(){
- return headHTML('Warm-ups and free practice','Practice')+'<p class="page-sub">The sound tools from the lessons, in one place — for warm-ups and free practice. Warm up first: gentle humming, lip trills, sirens low to high.</p>'+
+ return headHTML('Optional','Extra practice')+'<p class="page-sub">Today is your plan. Come here only when you want more.</p>'+
  routineHTML()+
- '<button class="cta" onclick="openQuick()">'+ico('mic')+'Start the 5-minute daily review</button>'+
- '<button class="cta-sec" onclick="openListen()">Listen on the go — no tapping, no looking</button>'+
  '<button class="cta-sec" onclick="go(\'ref\')">Reference — intervals, song ladder &amp; craft</button>'+
+ '<h2 class="plan-h" style="margin:28px 0 4px">Sound tools</h2><p class="page-sub">The players and tuner from your lessons, for warming up or trying things out.</p>'+
  toolHTML('tone')+toolHTML('interval')+toolHTML('row')+metroHTML()+
- '<div class="tool-panel"><div class="t-title">Quick Recorder</div>'+recorderHTML()+'</div>'+
- '<div class="bcard"><div class="bcard-title">The 30–40 minute session</div><div class="bcard-sub">2–3 sessions a week · no calendar, only gates</div><div class="road">'+
- '<div class="road-row"><span class="road-tag">5 min</span><span class="road-body">Warm up — humming, lip trills, sirens. Never harmonize on a cold voice.</span></div>'+
- '<div class="road-row"><span class="road-tag">5 min</span><span class="road-body">Module 1 maintenance — one drone hold, whatever module you are in.</span></div>'+
- '<div class="road-row"><span class="road-tag">15–20 min</span><span class="road-body">Current lesson work.</span></div>'+
- '<div class="road-row"><span class="road-tag">5–10 min</span><span class="road-body">Sing for fun — end every session on a song you love. That is what keeps a no-deadline program alive.</span></div>'+
- '</div><p style="font-size:0.74rem;color:var(--muted);margin-top:12px;line-height:1.5">Only 10 minutes? Hit the <b>daily review</b> button above — a scored, mixed review of every pitch skill you’ve learned, leaning on the shaky ones. Highest value per minute in the program.</p></div>';
+ '<div class="tool-panel"><div class="t-title">Quick Recorder</div>'+recorderHTML()+'</div>';
 }
 /* ---- Reference ---- */
 function renderRef(){
@@ -3755,8 +3757,8 @@ function todoItems(P,day){
  /* v71: the walk is one item and finishes the day. The home steps show only once one of them has been started. */
  if(has('walk')||!has('ears')&&!has('voice')&&!has('harm'))return [{t:'Walk · Listen on the go',sub:'Finishes the day. Or at home: Ears, then Voice',min:10,done:has('walk')}];
  const it=[{t:'Ears · Scale degrees',sub:dgPlanSub(),min:3,done:has('ears')}];
- it.push(l?{t:'Voice · '+l.t,sub:(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':''),min:6,done:has('voice')}
-          :{t:'Voice · Daily review',sub:'10 scored trials',min:5,done:has('voice')});
+ it.push(l?{t:'Voice · '+l.t,sub:voiceSub(id),min:6,done:has('voice')}
+          :{t:'Voice · Mixed review',sub:'10 scored trials',min:5,done:has('voice')});
  if(planSteps(P.mins).includes('harm'))it.push({t:'Inside harmony · Pick it out',sub:'One run',min:3,done:has('harm')});
  it.forEach(x=>{x.sub=x.sub.slice(0,80);});return it;
 }

@@ -101,7 +101,7 @@ const EXPOSE = [
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
   'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'ladderHTML', 'lsOpts', 'lsMixHTML', 'dgMissPlan', 'dgMissHTML', 'dgPlayMiss', 'dgAgain', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
-  'skillLadder', 'setSkill', 'dayDone', 'ckPassed', 'ckLevel', 'ckDue', 'ckDeck', 'ckMark', 'ckMsg', 'ckWeak', 'ckResultHTML', 'ckTodayHTML', 'ckProgHTML', 'openCheck', 'startCK', 'ckAnswer', 'stopCK', 'closeDetail', 'findRound', 'finishLearnDG', 'lsCheck', 'CK_ZONES',
+  'practiceDrills', 'reviewReady', 'renderRoom', 'renderPath', 'voiceSub', 'skillLadder', 'setSkill', 'dayDone', 'ckPassed', 'ckLevel', 'ckDue', 'ckDeck', 'ckMark', 'ckMsg', 'ckWeak', 'ckResultHTML', 'ckTodayHTML', 'ckProgHTML', 'openCheck', 'startCK', 'ckAnswer', 'stopCK', 'closeDetail', 'findRound', 'finishLearnDG', 'lsCheck', 'CK_ZONES',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
@@ -763,6 +763,8 @@ group('practice days: history, backfill, live streak, calendar');
 
   // review accuracy: empty state, then text values per skill
   A.setS({});
+  eq(A.reviewAccHTML(), '', 'v72: only one sung skill so far, so no review card yet');
+  ['1.1', '1.2', '1.3'].forEach((id) => { A.st(id).mastered = true; });
   ok(A.reviewAccHTML().includes('No reviews yet'), 'review accuracy has an empty state');
   A.setS({ __meta: { streak: 0, best: 0, last: '', quick: 1, review: { unison: { hist: [true, true, false], n: 3, ok: 2, last: A.todayStr() } } } });
   ok(/Same note.*2\/3.*today/.test(A.reviewAccHTML()), 'each skill shows landed/attempted as text and when it was last reviewed');
@@ -950,21 +952,37 @@ console.log('\n▸ Pick it out: two notes together, sing each one');
 }
 
 /* ================================================================ */
-/*  v48 — EAR ROUTINE ON THE PRACTICE TAB                            */
+/*  v72 — PRACTICE TAB: EXTRAS (was the v48 ear routine)              */
 /* ================================================================ */
-console.log('\n▸ Ear routine: drills in practice order, step 2 follows your progress');
+console.log('\n▸ Practice: extras sorted by what fits now, no second plan');
 {
   const saved = A.getS(); A.setS({});
   const masterUpTo = (stop) => { for (const id of A.FLAT) { if (id === stop) break; A.st(id).mastered = true; } };
+  const names = (now) => A.practiceDrills().filter((d) => !!d.now === now).map((d) => d.t).join();
   eq(A.rtSingId(), null, 'brand new: the singing step waits (Echo the Third still locked)');
-  ok(A.routineHTML().includes('Unlocks at Echo the Third'), '…and says where it unlocks');
-  masterUpTo('2.echo'); eq(A.rtSingId(), '2.echo', 'at Echo the Third: step 2 opens it');
-  masterUpTo('2.half'); eq(A.rtSingId(), '2.half', 'at Half a Walk: step 2 opens it');
-  masterUpTo('2.2'); eq(A.rtSingId(), '2.2', 'at Jump to It: step 2 opens Jump to It');
+  ok(A.routineHTML().includes('Opens at Echo the Third'), '…and says where it opens');
+  eq(names(true), 'Listen on the go,Scale degrees', 'step 1: the walk and scale degrees fit now');
+  eq(names(false), 'Jump to It,Pick it out,Interval ear test,Chord changes', '…the rest is Later');
+  let h = A.renderRoom();
+  ok(h.indexOf('Good for you now') < h.indexOf('>Later<') && h.includes('Best after step 2') && h.includes('openVoiceX()'), 'Later drills say when, and can still be opened');
+  ok(!/in this order|30–40|Only 10 minutes|daily review|openQuick/i.test(h) && h.includes('Today is your plan'), 'no competing plan, and no review with one skill');
+  ok(['Quick Recorder', 'Sound tools', "go('ref')"].every((t) => h.includes(t)) && !/undefined|''/.test(h.replace(/=''/g, '')), 'tools, recorder and Reference are all still there');
+  A.setSkill('follow', true); ok(!names(true).includes('Pick it out'), 'step 1 passed: Pick it out still waits');
+  A.setSkill('find', true); ok(names(true).includes('Pick it out') && !names(true).includes('Interval'), 'step 2 passed: Pick it out moves up');
+  A.getS().__chk = { runs: [0, 0].map((l) => ({ l, n: 16, z: {} })) }; ok(names(true).includes('Interval') && !names(true).includes('Chord'), 'step 3: the interval test');
+  A.getS().__chk.runs.push({ l: 1, n: 16, z: {} }, { l: 1, n: 16, z: {} }); ok(names(true).includes('Chord changes'), 'step 4: chord changes');
+  masterUpTo('1.2'); ok(!A.reviewReady(), 'one lesson done: still one skill, no review');
+  masterUpTo('1.4'); ok(A.reviewReady() && names(true).endsWith('Mixed review') && A.renderRoom().includes('openQuick()'), 'two skills to mix: the review appears');
+  masterUpTo('2.echo'); eq(A.rtSingId(), '2.echo', 'at Echo the Third: the singing row opens it'); ok(names(true).includes('Echo the Third'), '…and moves to now');
+  masterUpTo('2.half'); eq(A.rtSingId(), '2.half', 'at Half a Walk: it opens that');
+  masterUpTo('2.2'); eq(A.rtSingId(), '2.2', 'at Jump to It: it opens Jump to It');
   masterUpTo('2.3'); eq(A.rtSingId(), '2.2', 'past it: still Jump to It');
-  const h = A.routineHTML(), at = (t) => h.indexOf(t);
-  ok(at('Scale degrees') < at('Jump to It') && at('Jump to It') < at('Pick it out') && at('Pick it out') < at('Interval ear test'), 'order: scale degrees → Jump to It → pick it out → ear test');
-  const M1 = {}; eq(A.rtThinkDefault(M1), 2, 'first routine visit turns Think first on at 2 s');
+  ok(!A.renderRoom().includes('>Later<'), 'everything unlocked: no empty Later card');
+  A.setS({}); ok(A.renderPath().includes('Your singing lessons. Today’s Voice step opens the next one'), 'Path says what it is for');
+  A.planTick('ears'); const v = A.todoItems(A.plan(), A.todayStr())[1].sub;
+  eq(v, 'Next lesson on your Path · 1.1', 'the Voice step says where it comes from'); ok(A.renderToday().includes('>' + v + '<'), '…in the same words on Today');
+  ok(A.FLAT.every((id) => A.voiceSub(id).length <= 80), 'every version fits the Today app’s 80 characters');
+  const M1 = {}; eq(A.rtThinkDefault(M1), 2, 'first visit turns Think first on at 2 s');
   const M2 = { think: 0 }; eq(A.rtThinkDefault(M2), 0, '…but a chosen Off stays Off');
   A.setS(saved);
 }
