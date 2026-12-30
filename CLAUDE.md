@@ -53,7 +53,8 @@ only as an offline validation harness (see Testing), never at runtime.
 - **Listen on the go (v57,** `openListen`, `listenPlan`, `lsRender`): a rendered WAV for walking, at the drill's
   level and new-key setting (v67–68, `dgPlanPref`, `lsOpts`); answers
   are spoken clips in `listen/` (regenerate with macOS `say -v Samantha -r 170`, phonetic solfège) and
-  must stay listed in sw.js OPTIONAL and `LS_CLIPS`. Keep every question followed by a silent gap.
+  must stay listed in sw.js OPTIONAL and `LS_CLIPS`. It opens with Follow the note (v70, `followRound`): the note comes
+  before the pair, nothing to guess; the owner found picking a note out of two too hard. Don't make it harder until they say so. Keep every question followed by a silent gap.
 - **GitHub backup + todo.json (v59,** `ghPush`, `paintGitHub`, More tab): `backupData()` (the Back up progress
   file, `{lessons:S, exported}`, no audio) goes to a PRIVATE repo as `harmony.json`; restores go through
   `applyBackup()` (file and GitHub alike). Settings in their own key `harmony_gh` {owner, repo, token}: the

@@ -1213,7 +1213,7 @@ console.log('\n▸ Listen on the go: a track you can follow without looking');
   for (const m of [5, 10, 15]) {
     const segs = A.listenPlan(m, { choices: [0, 4, 7], lo: -9, hi: 5 }, rnd), tot = A.lsTotal(segs);
     ok(tot >= m * 60 && tot <= m * 60 + 30, m + ' min: the track lasts ' + Math.round(tot) + ' s (between ' + m * 60 + ' and +30)');
-    ok(['deg', 'echo', 'pick'].every((k) => segs.some((x) => x.kind === k)), m + ' min: all three blocks are in it');
+    ok(['follow', 'deg', 'echo'].every((k) => segs.some((x) => x.kind === k)), m + ' min: all three blocks are in it');
     ok(segs.every((x) => x.ev.every((e) => e.t >= 0 && e.t + (e.d || 0) <= x.dur + 1e-9)), m + ' min: nothing spills past the end of its round');
   }
   const segs = A.listenPlan(10, { choices: [0, 4, 7], lo: -9, hi: 5 }, rnd), deg = segs.filter((x) => x.kind === 'deg');
@@ -1223,10 +1223,16 @@ console.log('\n▸ Listen on the go: a track you can follow without looking');
   ok(deg.every((x) => [0, 4, 7].includes(((x.ev.find((e) => e.role === 'q').semi - x.ev[0].notes[0]) % 12 + 12) % 12)), '…using only the notes of your ladder level');
   const echo = segs.filter((x) => x.kind === 'echo');
   ok(echo.every((x) => { const q = x.ev[0], a = x.ev.filter((e) => e.role === 'a'); return a.some((e) => e.semi === q.semi + 4) && a[0].t - (q.t + q.d) >= 2.4; }), 'echo: 2.5 s to hum, then do and the third above it');
-  const pick = segs.filter((x) => x.kind === 'pick');
-  ok(pick.every((x) => { const qs = x.ev.filter((e) => e.role === 'q').map((e) => e.semi).sort((a, b) => a - b), a = x.ev.filter((e) => e.role === 'a').map((e) => e.semi), cl = x.ev.filter((e) => e.type === 'clip').map((e) => e.id); return a[0] === qs[0] && a[1] === qs[1] && cl.join() === 'low,high'; }), 'pick it out: "low" then the low note, "high" then the high note');
-  ok(pick.every((x) => x.ev.filter((e) => e.type === 'tone').every((e) => e.semi >= -9 && e.semi <= 5)) && echo.every((x) => x.ev.every((e) => e.semi >= -9 && e.semi <= 5)), 'every sung note stays inside the voice range');
-  ok(A.LS_SLOT.start >= 5.7 && A.LS_SLOT.deg >= 4.3 && A.LS_SLOT.echo >= 4.1 && A.LS_SLOT.pick >= 4.2 && A.LS_SLOT.outro >= 2.5, 'each spoken intro fits its slot (clip lengths measured)');
+  const fol = segs.filter((x) => x.kind === 'follow'), T = (x, r) => x.ev.filter((e) => e.role === r);
+  eq(segs.findIndex((x) => x.kind === 'follow') < segs.findIndex((x) => x.kind === 'deg'), true, 'follow the note comes first, before the scale degrees');
+  ok(fol.length >= 8 && fol.every((x, i) => !i || T(x, 'alone')[1].semi !== T(fol[i - 1], 'alone')[1].semi), 'follow: at least 8 rounds in 10 minutes, each in a new key');
+  ok(fol.every((x) => T(x, 'alone')[0].semi - T(x, 'alone')[1].semi === 7 && x.ev.filter((e) => e.type === 'clip').map((e) => e.id).join() === 'sol,do'), '…always the do and sol of one key, sol first, and the voice names the one to follow');
+  ok(fol.every((x) => [0, 1].every((i) => { const a = T(x, 'alone')[i], m = T(x, 'me')[i], o = T(x, 'other')[i], c = T(x, 'check')[i]; return a.semi === m.semi && m.semi === c.semi && o.semi === T(x, 'alone')[1 - i].semi && a.t + a.d <= m.t && m.t === o.t && m.d === o.d && m.t + m.d <= c.t; })), '…it sounds alone, then the other note joins, then it is alone again to check');
+  ok(fol.every((x) => [0, 1].every((i) => T(x, 'me')[i].v > T(x, 'other')[i].v)), '…and the note to follow is the louder of the two');
+  ok(fol.every((x) => { const c = x.ev.filter((e) => e.type === 'clip'); return [0, 1].every((i) => T(x, 'alone')[i].t - c[i].t >= 0.6) && c[1].t >= T(x, 'check')[0].t + T(x, 'check')[0].d + 0.8; }), '…no note under the voice, and a breath between the two halves');
+  ok(fol.every((x) => x.ev.filter((e) => e.type === 'tone').every((e) => e.semi >= -9 && e.semi <= 5)) && echo.every((x) => x.ev.every((e) => e.semi >= -9 && e.semi <= 5)), 'every sung note stays inside the voice range');
+  ok(!A.lsMixHTML(10).includes('Pick it out') && A.lsMixHTML(10).includes('Follow the note'), 'the Listen screen lists Follow the note, not Pick it out');
+  ok(A.LS_SLOT.start >= 5.7 && A.LS_SLOT.deg >= 4.3 && A.LS_SLOT.echo >= 4.1 && A.LS_SLOT.follow >= 4.9 && A.LS_SLOT.outro >= 2.5, 'each spoken intro fits its slot (clip lengths measured)');
   ok(A.listenTodayHTML().includes('openListen()'), 'Today offers it');
 }
 

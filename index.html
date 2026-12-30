@@ -684,7 +684,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v69</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v70</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -3119,23 +3119,38 @@ async function startSession(id){
 }
 function reviewChipsHTML(){const RS=reviewStats(),today=todayStr();return reviewPool().map(id=>{const k=reviewSkill(id),s=RS[id],hh=(s&&s.hist)||[],d=reviewDays(s,today),due=d==null||d>=3;const acc=hh.length?(hh.filter(Boolean).length+'/'+hh.length):'new';return '<span class="chip2 '+(due?'due':'soft')+'">'+k.short+' · '+(due&&hh.length?'due':acc)+'</span>';}).join('');}
 /* ===================== LISTEN ON THE GO (v57) =====================
-   A track for the commute. Three blocks: scale degrees at your drill level (v67, dgPlanPref: the level Today opens; chords, a note,
-   3 s to name it, then a voice says it and the note walks home), Echo the third (do, 2.5 s to hum
-   the third, then do + the third together), and Pick it out (two notes, "low" + 2.5 s to hum it,
-   the low note, "high" + 2.5 s, the high note). Spoken clips in listen/*.m4a (Mac "Samantha"
+   A track for the commute. Three blocks: Follow the note (v70: do and sol of a new key; the voice names one, it
+   sounds alone, the other joins, then it is alone again: hum it all the way through, nothing to guess), scale
+   degrees at your drill level (v67, dgPlanPref: the level Today opens; chords, a note, 3 s to name it, then a voice
+   says it and the note walks home) and Echo the third (do, 2.5 s to hum the third, then do + the third
+   together). Follow replaced Pick it out here: finding a note inside two was too hard to start with, so the note
+   now comes BEFORE the pair. Next steps when it feels easy: the pair first, then the full chord. Spoken clips in listen/*.m4a (Mac "Samantha"
    voice, made for this personal app). The plan is pure (listenPlan); rendering goes round by round
    through OfflineAudioContext at 16 kHz into one 16-bit WAV, so memory stays small. Played through
    an <audio> element: unlike Web Audio it ignores the silent switch and can keep playing locked. */
-const LS_SR=16000,LS_CLIPS=['do','re','mi','fa','sol','la','ti','low','high','start','deg','echo','pick','outro'];
-const LS_SLOT={start:6.2,deg:4.8,echo:4.6,pick:4.7,outro:3.0};
+const LS_SR=16000,LS_CLIPS=['do','re','mi','fa','sol','la','ti','start','follow','deg','echo','outro'];
+const LS_SLOT={start:6.2,follow:5.6,deg:4.8,echo:4.6,outro:3.0};
+/* pure: one Follow round — sol, then do, each named, alone (2 s), with the other (3 s, the followed note a little louder), alone again */
+const FW_HALF=8.6;
+function followRound(k){
+ const ev=[];[[7,0],[0,7]].forEach((p,i)=>{const t=i*FW_HALF,me=k+p[0],other=k+p[1];
+  ev.push({type:'clip',id:DEGN[p[0]],t:t},{type:'tone',t:t+0.9,d:2.0,semi:me,v:0.22,role:'alone'},
+   {type:'tone',t:t+2.95,d:3.0,semi:me,v:0.22,role:'me'},{type:'tone',t:t+2.95,d:3.0,semi:other,v:0.15,role:'other'},
+   {type:'tone',t:t+6.0,d:1.5,semi:me,v:0.22,role:'check'});});
+ return ev;
+}
 /* pure: the whole track as segments of timed events — no audio, so the harness can check it */
 function listenPlan(min,o,rnd){
  rnd=rnd||Math.random;o=o||{};const ch=o.choices||[0,7],lo=o.lo!=null?o.lo:-9,hi=o.hi!=null?o.hi:5;
  const total=min*60,segs=[],add=(kind,dur,ev)=>segs.push({kind:kind,dur:dur,ev:ev});
  const clip=(id,t)=>({type:'clip',id:id,t:t});
  add('intro',LS_SLOT.start,[clip('start',0)]);
- const left=total-LS_SLOT.start-LS_SLOT.outro-LS_SLOT.deg-LS_SLOT.echo-LS_SLOT.pick;
- const budget={deg:left*0.4,echo:left*0.3,pick:left*0.3};
+ const left=total-LS_SLOT.start-LS_SLOT.outro-LS_SLOT.follow-LS_SLOT.deg-LS_SLOT.echo;
+ /* follow the note, first: about 30% in whole rounds; scale degrees and the echo share the rest 4 : 3 */
+ add('intro',LS_SLOT.follow,[clip('follow',0)]);
+ const nF=Math.max(1,Math.round(left*0.3/(2*FW_HALF)));let pl=99;
+ for(let i=0;i<nF;i++){const q=vxPick([7],pl,lo,hi,rnd);pl=q.low;add('follow',2*FW_HALF,followRound(q.low));}
+ const rest=left-nF*2*FW_HALF,budget={deg:rest*4/7,echo:rest*3/7};
  /* scale degrees: a new key every round when the drill has that on (o.move, v68), else one key for 6 rounds */
  add('intro',LS_SLOT.deg,[clip('deg',0)]);
  let used=0,k=99,n=0,prevDeg=-1;const per=o.move?1:6;
@@ -3154,13 +3169,6 @@ function listenPlan(min,o,rnd){
  while(used<budget.echo){
   let r=pr;for(let i=0;i<8&&(r===pr||r<lo||r>hi-4);i++)r=lo+Math.floor(rnd()*(hi-4-lo+1));pr=r;
   add('echo',5.6,[{type:'tone',t:0,d:1.0,semi:r,v:0.24,role:'q'},{type:'tone',t:3.5,d:1.5,semi:r,v:0.18,role:'a'},{type:'tone',t:3.5,d:1.5,semi:r+4,v:0.22,role:'a'}]);used+=5.6;
- }
- /* pick it out: two notes, hum the low, then the high */
- add('intro',LS_SLOT.pick,[clip('pick',0)]);used=0;let pl=99;
- while(used<budget.pick){
-  const q=vxPick([8,9],pl,lo,hi,rnd);pl=q.low;
-  add('pick',10.6,[{type:'tone',t:0,d:1.6,semi:q.low,v:0.2,role:'q'},{type:'tone',t:0,d:1.6,semi:q.low+q.iv,v:0.2,role:'q'},clip('low',1.9),
-   {type:'tone',t:4.9,d:1.0,semi:q.low,v:0.24,role:'a'},clip('high',6.2),{type:'tone',t:9.2,d:1.0,semi:q.low+q.iv,v:0.24,role:'a'}]);used+=10.6;
  }
  add('outro',LS_SLOT.outro,[clip('outro',0)]);
  return segs;
@@ -3188,13 +3196,13 @@ async function lsRender(segs,clips,onProg){
 }
 function lsOpts(){const p=dgPlanPref(),lv=p.l,r=vxRange();return {choices:DG_LEVELS[lv].choices,level:lv,move:p.m,key:dgKeyOf(lv,p.m),lo:r[0],hi:r[1]};}
 function lsMixHTML(min){const o=lsOpts(),seg=listenPlan(min,o,()=>0.5),by=k=>Math.round(seg.filter(x=>x.kind===k).reduce((a,x)=>a+x.dur,0)/60*10)/10;
- return '<ul class="dg-ol"><li><b>Scale degrees</b> · '+DG_LEVELS[o.level].name+' ('+DG_LEVELS[o.level].sub.split(' — ')[0]+')'+(o.move?' · new key every round':'')+' · about '+Math.round(by('deg'))+' min</li><li><b>Echo the third</b> · hum it, then check · about '+Math.round(by('echo'))+' min</li><li><b>Pick it out</b> · hum the low, then the high · about '+Math.round(by('pick'))+' min</li></ul>';}
+ return '<ul class="dg-ol"><li><b>Follow the note</b> · hum one note and hold it while the other joins · about '+Math.round(by('follow'))+' min</li><li><b>Scale degrees</b> · '+DG_LEVELS[o.level].name+' ('+DG_LEVELS[o.level].sub.split(' — ')[0]+')'+(o.move?' · new key every round':'')+' · about '+Math.round(by('deg'))+' min</li><li><b>Echo the third</b> · hum it, then check · about '+Math.round(by('echo'))+' min</li></ul>';}
 function lsRelease(){try{if(lsWake){lsWake.release();lsWake=null;}}catch(e){}}
 function lsStop(){if(lsAudio){try{lsAudio.pause();}catch(e){}}lsRelease();}
 function openListen(){
  curId=null;stopDrone();stopPitch();stopDTimer();lsStop();
  document.getElementById('dCrumb').textContent='Today · Listen on the go';
- document.getElementById('dBody').innerHTML='<h1 class="d-title">Listen on the Go</h1><div class="d-focus">A track to follow with the phone in your pocket — walking, on the train. No tapping, no looking: each round asks, leaves a gap to answer in your head or hum quietly, then a voice tells you and you hear it.</div><div id="lsBody"></div>';
+ document.getElementById('dBody').innerHTML='<h1 class="d-title">Listen on the Go</h1><div class="d-focus">A track to follow with the phone in your pocket — walking, on the train. No tapping, no looking. First you hum along, with nothing to guess. Then each round asks, leaves a gap to answer in your head or hum quietly, and gives you the answer.</div><div id="lsBody"></div>';
  if(lsURL&&!lsBusy&&lsLv!==lsOpts().key)setListenMin(lsMin);else paintListen();   // drill level or new-key setting changed: drop the old track
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
 }
