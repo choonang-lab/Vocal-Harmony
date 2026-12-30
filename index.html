@@ -385,6 +385,7 @@ div.ls{cursor:default;}
 .d-foot .gate-hint.fin{margin:0 0 8px;color:var(--text2);}
 .item-opt{font-size:0.78rem;color:var(--muted);margin-top:3px;}
 .us-line{margin-top:12px;}
+.us-rule{margin-top:8px;}
 .us-line .bar{flex:none;width:100%;margin-bottom:7px;}
 .d-foot .unmark{margin-top:8px;}
 .master-btn.notready{color:var(--muted);}
@@ -511,7 +512,6 @@ div.ls{cursor:default;}
 .ak-dot.fut{opacity:.45;}
 .ak-dot.now{outline:2px solid var(--accent);outline-offset:1px;}
 .ak-dots .n{margin-left:6px;}
-.wk-goal{border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;}
 .offer{border-color:var(--accent-line);background:var(--accent-bg);}
 .lad{list-style:none;margin:12px 0 0;padding:0;}
 .lad-s{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--border);}
@@ -640,16 +640,15 @@ body{font-family:var(--font-body);font-size:16px;line-height:1.45;}
 .cta-sec.purple,.qd-cta.sec{background:var(--chip);border:1px solid var(--line-strong);color:var(--ink);}
 .rec-btn.stop{background:var(--ink);color:var(--bg);}
 /* small targets keep their look; an invisible ring brings the hit area to 44px */
-.check,.wk-goal{position:relative;}
-.check::before,.wk-goal::before{content:'';position:absolute;inset:-11px;}
-.wk-goal::before{inset:-10px -4px;}
+.check{position:relative;}
+.check::before{content:'';position:absolute;inset:-11px;}
 /* checkboxes: radius-sm; a ticked box is done, so it fills good (kit CheckRow) */
 .check{border-radius:var(--radius-sm);border-color:var(--line-strong);}
 .check.on,.check.std.on{background:var(--good);border-color:var(--good);}
 .check.on::after{color:var(--on-accent);}
 .toggle-chip .tg{border-radius:var(--radius-sm);}
 /* chips, pills, tags: radius-pill, neutral unless they mark state */
-.chip,.ll-b,.ll-auto,.road-tag,.chip2,.ls-tag,.pill,.bm-delta,.pd-lock,.wk-goal,.d-timer{border-radius:var(--radius-pill);}
+.chip,.ll-b,.ll-auto,.road-tag,.chip2,.ls-tag,.pill,.bm-delta,.pd-lock,.d-timer{border-radius:var(--radius-pill);}
 .chip,.chip.tempo,.chip.covers,.chip.cp,.road-tag,.road-tag.c,.road-tag.peak,.road-tag.mando,.ll-auto{font-family:var(--font-body);background:var(--chip);border:1px solid var(--line);color:var(--ink-2);}
 .chip{font-size:0.68rem;padding:2px 8px;}
 .road-tag{text-transform:none;letter-spacing:0;font-size:0.72rem;font-weight:700;padding:3px 10px;}
@@ -696,7 +695,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v73</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v74</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -3440,8 +3439,8 @@ function useClock(){
 function useLine(got,mins){return Math.min(mins,Math.floor(got/60))+' of '+mins+' min so far';}
 function useLineHTML(P,day){
  const got=useSecs(day),n=Math.floor(got/60);
- if(dayDone(P.done[day]))return n?'<p class="card-sub us-line">'+n+' min of practice today.</p>':'';
- return '<div class="us-line"><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(got/P.mins/0.6))+'%"></i></div><div class="card-sub">'+(n?'<b>'+useLine(got,P.mins)+'</b>. It adds up by itself.':'Any '+P.mins+' minutes finishes the day. It adds up by itself.')+'</div></div>';
+ if(dayDone(P.done[day]))return n?'<p class="card-sub us-line">'+n+' min today</p>':'';
+ return '<div class="us-line"><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(got/P.mins/0.6))+'%"></i></div><div class="card-sub">'+Math.min(P.mins,n)+' of '+P.mins+' min today</div><div class="card-sub us-rule">Any '+P.mins+' minutes counts. If it’s busy, just do Ears.</div></div>';
 }
 function useBoot(){
  usTap=usTick=Date.now();useStart();useKeep();
@@ -3515,22 +3514,22 @@ function planStatus(P,days,today){
  const w=weekInfo(P,weekStartOf(today),today),done=dayDone(P.done[today]),g=P.goal;
  const prev=(days||[]).filter(d=>d<today).sort();const last=prev[prev.length-1];
  const gap=last?Math.round((pdate(today)-pdate(last))/86400000):null;
- const plural=n=>n+' day'+(n===1?'':'s');
- if(done)return {title:'Done for today',msg:w.met?'That makes '+w.complete+' this week — goal met. Anything more is a bonus.':'That’s '+w.complete+' of '+g+' this week. See you tomorrow, or whenever you can.'};
+ if(done)return {title:'Done for today',msg:w.met?'This week’s goal is met. Anything more is a bonus.':'See you tomorrow, or whenever you can.'};
  const title='Your '+P.mins+' minutes';
  if(last===undefined)return {title:title,msg:'Start small. Today’s '+P.mins+' minutes is the whole job.'};
  if(earsOnlyRun(P,today)>=EARS_NUDGE&&!(P.done[today]&&P.done[today].s.includes('voice')))return {title:title,msg:'Your ears are ahead: the last '+earsOnlyRun(P,today)+' practice days were ears only. Today, add the Voice lesson (about 6 minutes).'};
  if(gap>=3)return {title:title,msg:'Welcome back. No catching up needed — today’s '+P.mins+' minutes is all that counts.'};
  if(w.met)return {title:title,msg:'This week’s goal is already met — today is a bonus.'};
  if(w.complete+w.left<g)return {title:title,msg:'This week’s goal is out of reach, but every day still counts — and Monday is a fresh start.'};
- return {title:title,msg:plural(g-w.complete)+' to go for this week’s goal, '+plural(w.left)+' left.'};
+ return {title:title,msg:''};   // an ordinary day: the week card has the count
 }
 function planTick(step){const P=plan(),t=todayStr();const r=P.done[t]||(P.done[t]={s:[],n:planSteps(P.mins).length});if(!r.s.includes(step))r.s.push(step);
  const old=Object.keys(P.done).filter(k=>k<addDays(t,-120));old.forEach(k=>delete P.done[k]);persist();}
 function togglePlanStep(step){const P=plan(),t=todayStr(),r=P.done[t];if(r&&r.s.includes(step)){r.s=r.s.filter(x=>x!==step);persist();}else{planTick(step);const c=curId;curId=null;markDayActive(true);curId=c;}render();}   // a lingering curId must not tick voice
 function setPlanMins(m){const P=plan(),t=todayStr();P.mins=m;P.snooze=weekStartOf(t);if(P.done[t])P.done[t].n=planSteps(m).length;persist();render();showToast(m===15?'15 minutes a day — Pick it out added':'Back to 10 minutes — the habit matters more than the minutes');}
 function snoozeOffer(){plan().snooze=weekStartOf(todayStr());persist();render();}
-function cycleGoal(){const P=plan();P.goal=P.goal>=5?3:P.goal+1;persist();render();}
+/* on More (v74); repaints only its own buttons, so words typed in the GitHub boxes stay */
+function setGoal(n){plan().goal=n;persist();document.querySelectorAll('[data-goal]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.goal===n)));showToast('Weekly goal: '+n+' days');}
 /* The old ear ladder (Learn scores). Since v71 only the fallback level for the drill (dgPlanPref) and restore (levelPassed) use it. */
 function levelPassed(runs){for(let i=1;i<runs.length;i++)if(runs[i].n>=8&&runs[i-1].n>=8)return true;return false;}
 function earLadder(L){L=L||{runs:[]};const of=k=>L.runs.filter(r=>r.k===k),passed=[0,1,2,3].map(l=>levelPassed(of(l+'k'))||levelPassed(of(String(l)))),i=passed.indexOf(false);return {passed:passed,level:i<0?4:i};}
@@ -3556,9 +3555,8 @@ function planRowHTML(min,step,title,sub,on,done){
 }
 function weekHTML(P,today){
  const w=weekInfo(P,weekStartOf(today),today);
- return '<section class="card"><div class="card-row"><div class="card-title">This week</div><button class="wk-goal" onclick="cycleGoal()" aria-label="Weekly goal: '+P.goal+' days. Tap to change.">Goal: '+P.goal+' days</button></div>'+
-  '<div class="ak-dots" role="img" aria-label="'+w.complete+' of '+P.goal+' days done this week">'+w.days.map(d=>'<span class="ak-dot '+d.st+(d.today?' now':'')+'"></span>').join('')+'<span class="n">'+w.complete+' of '+P.goal+' this week'+(w.met?' ✓':'')+'</span></div>'+
-  '<p class="card-sub" style="margin-top:10px">A day counts at '+P.mins+' minutes, added up, or when you finish the walking track. On a busy day, the Ears step alone is enough. Missed days don’t reset anything — each Monday starts fresh.</p></section>';
+ return '<section class="card"><div class="card-title">This week</div>'+
+  '<div class="ak-dots" role="img" aria-label="'+w.complete+' of '+P.goal+' days done this week">'+w.days.map(d=>'<span class="ak-dot '+d.st+(d.today?' now':'')+'"></span>').join('')+'<span class="n">'+w.complete+' of '+P.goal+' this week'+(w.met?' ✓':'')+'</span></div></section>';
 }
 function offerHTML(P,today){
  const o=planOffer(P,today);if(!o)return '';
@@ -3581,16 +3579,16 @@ function renderToday(){
  let h=headHTML(dayLabel(new Date())+' · '+wk.complete+' of '+P.goal+' this week','Harmony Path');
  if(!profile())h+='<section class="card"><div class="card-row"><div><div class="card-title">Find your range first</div><div class="card-sub">A one-minute range check centres the drone in your voice.</div></div><button class="btn-outline" onclick="go(\'setup\')">Start</button></div></section>';
  const l=id&&lessonById(id);
- h+='<section class="card plan">'+'<h2 class="plan-h">'+st.title+'</h2>'+(m0?'<div class="rt-s">Module '+m0.n+' · '+m0.t+'</div>':'')+'<p class="card-sub" style="margin-top:8px">'+st.msg+'</p>'+useLineHTML(P,t)+'<div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
+ h+='<section class="card plan">'+'<h2 class="plan-h">'+st.title+'</h2>'+(m0?'<div class="rt-s">Module '+m0.n+' · '+m0.t+'</div>':'')+''+(st.msg?'<p class="card-sub" style="margin-top:8px">'+st.msg+'</p>':'')+useLineHTML(P,t)+'<div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
  h+=planRowHTML(10,'walk','Walk · Listen on the go','Walking or on the train · finishes the day','openListen()',has('walk'));
  h+='<div class="pl-or">'+(has('walk')||has('mins')?'Extra, only if you like':'Or at home')+'</div>';
  h+=planRowHTML(3,'ears','Ears · Scale degrees',dgPlanSub(),'openDegFromPlan()',has('ears'));
  h+=l?planRowHTML(6,'voice','Voice · '+l.t,voiceSub(id),'startSession(\''+id+'\')',has('voice'))
      :planRowHTML(5,'voice','Voice · Mixed review','10 scored trials','openQuick()',has('voice'));
  if(stp.includes('harm'))h+=planRowHTML(3,'harm','Inside harmony · Pick it out','One run','openVoiceX()',has('harm'));
- h+='</section>';
+ h+='</section>'+weekHTML(P,t);
  if(l){const m=moduleOf(id),cp=moduleCp(m);if(cp&&cp.id!==id&&canChallenge(cp.id)&&!isMastered(cp.id))h+='<button class="cta-sec purple" onclick="openLesson(\''+cp.id+'\')">Already solid on Module '+m.n+'? Test out</button>';}
- h+=ckTodayHTML()+benchTodayHTML()+offerHTML(P,t)+weekHTML(P,t)+ladderHTML();
+ h+=ckTodayHTML()+benchTodayHTML()+offerHTML(P,t)+ladderHTML();
  return h;
 }
 /* Practice calendar: the last 12 weeks, Monday-first columns, one hue (practised) on a neutral
@@ -3912,6 +3910,7 @@ function renderMore(){
  const seg=['auto','light','dark'].map(v=>'<button class="seg-b theme-opt" data-theme-opt="'+v+'" onclick="setThemePref(\''+v+'\')">'+v[0].toUpperCase()+v.slice(1)+'</button>').join('');
  return headHTML('Settings and backup','More')+
   '<section class="card"><div class="card-row"><div><div class="card-title">Your range</div><div class="card-sub">'+(pr?ghEsc(pr.voice)+' · '+rangeMidiName(pr.low)+' to '+rangeMidiName(pr.high):'Not checked yet. It centres the drone in your voice.')+'</div></div><button class="btn-outline" onclick="go(\'setup\')">'+(pr?'Check again':'Start')+'</button></div></section>'+
+  '<section class="card"><div class="card-title">Weekly goal</div><div class="card-sub">Missed days don’t reset anything. Each Monday starts fresh.</div><div class="seg" role="group" aria-label="Weekly goal" style="margin-top:12px">'+[3,4,5].map(n=>'<button class="seg-b" data-goal="'+n+'" aria-pressed="'+(plan().goal===n)+'" onclick="setGoal('+n+')">'+n+' days</button>').join('')+'</div></section>'+
   '<section class="card"><div class="card-row"><div><div class="card-title">Reference</div><div class="card-sub">Interval sounds, the song ladder and singing craft.</div></div><button class="btn-outline" onclick="go(\'ref\')">Open</button></div></section>'+
   '<section class="card gh-card"><div class="card-title">GitHub backup</div><div class="card-sub">Backs up by itself to your private repo, and sends today’s plan to the Today app. Scores and logs only, no recordings.</div><div id="ghBody"></div></section>'+
   '<section class="card"><div class="card-title">Backup file</div><div class="card-sub">A second copy you keep yourself. Restoring keeps what is here and adds what is missing.</div>'+

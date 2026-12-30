@@ -101,7 +101,7 @@ const EXPOSE = [
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
   'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'ladderHTML', 'lsOpts', 'lsMixHTML', 'dgMissPlan', 'dgMissHTML', 'dgPlayMiss', 'dgAgain', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
-  'gateStds', 'gateMet', 'readyToFinish', 'openLesson', 'markMastered', 'paintLessonLog', 'useStore', 'useStart', 'useVisit', 'usePlace', 'useCounts', 'useSecs', 'useAdd', 'useIdle', 'useClock', 'useLineHTML', 'mergeUse', 'lsHeard', 'openDegTest', 'openListen', 'togglePlanStep', 'setPlanMins', 'weekInfo', 'planOffer', 'earsOnlyRun',
+  'setGoal', 'gateStds', 'gateMet', 'readyToFinish', 'openLesson', 'markMastered', 'paintLessonLog', 'useStore', 'useStart', 'useVisit', 'usePlace', 'useCounts', 'useSecs', 'useAdd', 'useIdle', 'useClock', 'useLineHTML', 'mergeUse', 'lsHeard', 'openDegTest', 'openListen', 'togglePlanStep', 'setPlanMins', 'weekInfo', 'planOffer', 'earsOnlyRun',
   'practiceDrills', 'reviewReady', 'renderRoom', 'renderPath', 'voiceSub', 'skillLadder', 'setSkill', 'dayDone', 'ckPassed', 'ckLevel', 'ckDue', 'ckDeck', 'ckMark', 'ckMsg', 'ckWeak', 'ckResultHTML', 'ckTodayHTML', 'ckProgHTML', 'openCheck', 'startCK', 'ckAnswer', 'stopCK', 'closeDetail', 'findRound', 'finishLearnDG', 'lsCheck', 'CK_ZONES',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
@@ -1695,16 +1695,27 @@ console.log('\n▸ Minutes: any 10 finish the day, added up');
   A.setS({}); A.setUs({ cur: null, scr: '' });
   A.useAdd('today', 900); A.useAdd('practice', 900); A.useAdd('path', 900);
   ok(A.useSecs(t) === 0 && !rec().s.length, 'time on the tabs is not practice');
-  ok(/Any 10 minutes finishes the day/.test(A.renderToday()), 'Today states the rule before you start');
+  ok(/Any 10 minutes counts/.test(A.renderToday()), 'Today states the rule before you start');
   A.useAdd('ear', 200); A.useStart(); ok(!A.useAdd('chord', 399), 'under ten minutes: not done');
   ok(A.useSecs(t) === 599 && !A.dayDone(rec()), 'minutes add up across visits');
-  let h = A.renderToday(); ok(/9 of 10 min so far/.test(h) && /width:100%|width:99%/.test(h), 'Today shows the minutes so far');
+  let h = A.renderToday(); ok(/9 of 10 min today/.test(h) && /width:100%|width:99%/.test(h), 'Today shows the minutes so far');
   eq(A.todoData().todo.items.map((x) => x.sub).join(), '9 of 10 min so far', 'todo.json carries them');
   ok(A.useAdd('pick', 1) === true && rec().s.join() === 'mins' && A.dayDone(rec()), 'the tenth minute finishes the day');
   ok(A.useAdd('pick', 5) === false, 'and says so once');
-  h = A.renderToday(); ok(/Done for today/.test(h) && /10 min of practice today/.test(h) && /Extra, only if you like/.test(h) && !/so far/.test(h), 'Today: done');
+  h = A.renderToday(); ok(/Done for today/.test(h) && />10 min today</.test(h) && /Extra, only if you like/.test(h) && !/so far/.test(h), 'Today: done');
   ok(A.weekInfo(A.plan(), A.weekStartOf(t), t).complete === 1 && A.meta().days.includes(t), 'it counts for the week and the calendar');
   const T = A.todoData().todo; ok(T.items.length === 1 && T.items[0].done === true && T.items[0].min === 10 && T.week.n === 1, 'todo.json: one done item, the week counted');
+  // v74: the week card, framed as in Guitar Trainer
+  { A.setS({}); A.plan().goal = 4; const d1 = A.weekStartOf(t); A.plan().done[d1] = { s: ['walk'], n: 2 }; A.plan().since = A.addDays(t, -60); A.meta().days = [A.addDays(t, -1)];
+    const h4 = A.renderToday(), i = h4.indexOf('>This week<'), card = h4.slice(i, h4.indexOf('</section>', i)), at = (s) => h4.indexOf(s);
+    ok(i > at('Voice · ') && i < at('Test out') && i < at('ear check') && i < at('>Your ear<'), 'This week sits right under today’s session');
+    eq(card.replace(/<[^>]+>/g, ''), '>This week1 of 4 this week', 'the card is dots and one count: no goal button, no rule');
+    eq((card.match(/class="ak-dot /g) || []).length, 7, 'seven dots');
+    eq((h4.match(/1 of 4 this week/g) || []).length, 2, 'the count shows once in the header and once in the card');
+    ok(!/to go|days left/.test(h4) && !/<p[^>]*><\/p>/.test(h4), 'an ordinary day has no second count and no empty line');
+    eq((h4.match(/Any 10 minutes counts\. If it’s busy, just do Ears\./g) || []).length, 1, 'the rule is one line, in the session card');
+    const m0 = A.renderMore(); ok(/data-goal="4" aria-pressed="true"/.test(m0) && m0.indexOf('Weekly goal') < m0.indexOf('GitHub backup'), 'the goal is set on More, before the backups');
+    A.setGoal(5); ok(A.plan().goal === 5 && /data-goal="5" aria-pressed="true"/.test(A.renderMore()) && /1 of 5 this week/.test(A.renderToday()), 'changing it there changes Today'); }
   // voice only
   A.setS({}); A.setUs({ cur: '1.1' }); A.useAdd('lesson:1.1', 359); ok(!rec().s.length, 'under six lesson minutes: Voice not ticked');
   A.useAdd('lesson:1.1', 1); eq(rec().s.join(), 'voice', 'six minutes in lessons ticks Voice');
@@ -1716,7 +1727,7 @@ console.log('\n▸ Minutes: any 10 finish the day, added up');
   // what counted before still counts, the same way
   ok(A.dayDone({ s: ['walk'], n: 2 }) && A.dayDone({ s: ['ears', 'voice'], n: 2 }) && A.dayCounts({ s: ['ears'], n: 2 }) && !A.dayDone({ s: ['ears'], n: 2 }) && !A.dayCounts({ s: ['voice'], n: 2 }), 'old days read exactly as before');
   ok(!A.dayComplete({ s: ['mins'], n: 2 }), 'the offer to grow to 15 still needs ears + voice days');
-  A.setS({}); A.plan().mins = 15; A.useAdd('deg', 899); ok(!A.dayDone(rec()) && /14 of 15 min so far/.test(A.renderToday()), 'on 15 minutes the target is 15'); A.useAdd('deg', 1); ok(A.dayDone(rec()), '…and 15 finishes it');
+  A.setS({}); A.plan().mins = 15; A.useAdd('deg', 899); ok(!A.dayDone(rec()) && /14 of 15 min today/.test(A.renderToday()), 'on 15 minutes the target is 15'); A.useAdd('deg', 1); ok(A.dayDone(rec()), '…and 15 finishes it');
   A.setS({}); A.planTick('ears'); A.useAdd('deg', 180); eq(A.todoItems(A.plan(), t).map((x) => /so far/.test(x.sub)).join(), 'false,true', 'home rows: the minutes sit on the next open row');
   ok(A.todoItems(A.plan(), t).every((x) => x.sub.length <= 80), 'subs stay within 80 characters');
   // idle
