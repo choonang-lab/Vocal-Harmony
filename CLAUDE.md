@@ -45,7 +45,7 @@ only as an offline validation harness (see Testing), never at runtime.
   innerHTML. Views: `today` (landing — next lesson + one-tap `startSession`), `path` (the module
   roadmap; a numeric view maps here with that module expanded), `setup`, `room` (Practice tab),
   `ref`, `prog`, `more`. **Today (v50) is a daily plan** (`renderToday`, `S.__plan`): steps tick via `planTick`
-  ('ears' | 'voice' | 'harm'). A new practice path that should count must call `planTick` too —
+  ('walk' | 'ears' | 'voice' | 'harm'). A new practice path that should count must call `planTick` too —
   `markDayActive()` only ticks 'voice' when a lesson is open (`curId`). Navigation is the bottom `#tabbar` (`renderNav`): Today,
   Path, Practice, Progress, More. **More (v61, `renderMore`)** holds the range check, Reference, GitHub backup, backup
   file, theme and (last) Reset: the same order and words as the owner's other apps (`~/app-kit/DESIGN.md`, Layout
@@ -67,6 +67,12 @@ only as an offline validation harness (see Testing), never at runtime.
   from `todoData()`: items = today's plan rows titled as on Today (`todoItems` mirrors `renderToday` — if you
   rename a plan row, change both; the harness checks the titles match); week = `meta().days` Mon–Sun, aim =
   `plan().goal`.
+- **Measuring vs practising (v71):** daily work has NO score (Learn mode, the walking track). The measure is the weekly ear
+  check (`openCheck`, `ck*`, `S.__chk`): 18 balanced questions, no right/wrong until the end, once per Mon–Sun week. Don't add
+  retakes, hints or replays to it, or change its timing: past results would stop being comparable. The "Your ear" ladder
+  (`LADR`, `skillLadder`) is five skills: 1–2 ticked by the owner (`S.__skill`), 3–4 by the check, 5 by lesson 2.2. Passing
+  step 1 moves the walking track from Follow to Find (`findRound`).
+- **A finished walk finishes the day (v71):** `planTick('walk')` → `dayDone`. `dayComplete` stays strict (ears + voice at home).
 - **Answer log (v63):** every answer calls `attLog(drill, row)` (S.__att.log, cap 1000). A new drill or answer
   path must log too, or the weekly review can't see it.
 - **Drill timer (v56):** every drill/lesson open starts the header countdown (`startDTimer`); a new
@@ -136,8 +142,8 @@ melody), plus the Module-0 range probe.
   cadence sets a key, name the degree, a right answer resolves to do (`dgResolve`), a miss
   plays do–mi–sol then the note (v69, `dgMissPlan`). "Find do first" (v64,
   `pref.gap`, `dgNoteAt`) puts 3 s before the note, on a timer that `dgStopNote` must cancel. Today's Ears step
-  opens with the saved settings (v65, `dgPlanPref`; row text `dgPlanSub`, shared with todo.json). The ear ladder counts one-key and
-  new-key ('k') Learn sessions as separate pairs (v66, `earLadder`: `passed`, `keys`). It reuses
+  opens with the saved settings (v65, `dgPlanPref`; row text `dgPlanSub`, shared with todo.json). `earLadder` (old Learn
+  scores) now only gives the drill's fallback level. It reuses
   `etRecord`, `etHistoryHTML` and `streakProgHTML` — a third streak test should too.
 - **Timing & blend listen-back** (v55, `TB_ITEMS`, `tbHTML(id, src, groups)`, `S.__tb.log`): a self-check
   under any recording. A new recording surface should add `tbHTML` with a stable per-take id; pass

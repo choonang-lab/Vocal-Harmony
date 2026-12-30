@@ -491,7 +491,7 @@ div.ls{cursor:default;}
 .pl-row + .pl-row{margin-top:0;}
 .pl-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer;}
 /* v62: the same check-off look as Guitar Trainer and Today: minutes on the left, a green tick box, small day dots */
-.pl-min{flex:none;width:44px;align-self:flex-start;padding-top:1px;font-size:14px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;}
+.pl-min{flex:none;width:48px;white-space:nowrap;align-self:flex-start;padding-top:1px;font-size:14px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;}
 .pl-row .rt-t{font-size:1rem;font-weight:600;}
 .pl-row .rt-s{font-size:13px;}
 .pl-chk{flex:0 0 auto;width:var(--tap-min);height:var(--tap-min);margin-right:-11px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;}
@@ -509,22 +509,30 @@ div.ls{cursor:default;}
 .ak-dots .n{margin-left:6px;}
 .wk-goal{border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;}
 .offer{border-color:var(--accent-line);background:var(--accent-bg);}
-.lad{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;}
-.lad-track{position:absolute;left:12.5%;right:12.5%;top:15px;height:3px;border-radius:2px;background:var(--surface2);}
-.lad-track i{display:block;height:100%;border-radius:2px;background:var(--accent);}
-.lad-s{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;}
-.lad-c{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1.5px solid var(--border2);font-family:var(--f-mono);font-size:0.78rem;font-weight:700;color:var(--muted);}
+.lad{list-style:none;margin:12px 0 0;padding:0;}
+.lad-s{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--border);}
+.lad-c{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1.5px solid var(--border2);font-family:var(--f-mono);font-size:0.78rem;font-weight:700;color:var(--muted);}
 .lad-c .ico{width:16px;height:16px;}
 .lad-s.ok .lad-c{background:var(--good);border-color:var(--good);color:var(--on-accent);}
 .lad-s.cur .lad-c{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
-.lad-s small{font-size:0.74rem;font-weight:600;color:var(--text2);}
-.lad-s.cur small{color:var(--text);}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.lad-t{flex:1;min-width:0;}
+.lad-n{font-size:0.95rem;font-weight:600;color:var(--text2);line-height:32px;}
+.lad-s.cur .lad-n{color:var(--text);}
+.lad-d{font-size:0.82rem;color:var(--muted);line-height:1.45;}
+.lad-t .tbtn{margin-top:10px;}
+.lad-u{flex:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:0.8rem;text-decoration:underline;min-width:44px;min-height:44px;margin:-6px 0;cursor:pointer;}
+.pl-or{font-size:0.82rem;font-weight:600;color:var(--muted);border-top:1px solid var(--border);padding-top:12px;}
+.pl-or + .pl-row{border-top:0;margin-top:0;}
+#ckBody .et-grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin-bottom:14px;}
+.ck-t{width:100%;border-collapse:collapse;margin-top:12px;font-size:0.88rem;}
+.ck-t th{font-size:0.75rem;font-weight:600;color:var(--muted);padding:6px 4px;text-align:center;}
+.ck-t td{padding:10px 4px;text-align:center;border-top:1px solid var(--border);font-variant-numeric:tabular-nums;}
+.ck-t tbody th{font-size:0.95rem;color:var(--text);text-align:left;border-top:1px solid var(--border);}
 .dg-walk{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;}
 .dg-w{min-width:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border2);color:var(--text2);text-align:center;}
 .dg-w.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .dg-arr{color:var(--muted);}
-.lad-k{display:inline-flex;align-items:center;gap:3px;margin-top:-3px;font-size:0.7rem;font-weight:600;color:var(--good);white-space:nowrap;}
-.lad-k .ico{width:11px;height:11px;}
 .bm-bar{height:6px;border-radius:3px;background:var(--surface2);margin-top:14px;overflow:hidden;}
 .bm-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear;}
 .bm-cmp{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:8px;margin-top:12px;text-align:center;}
@@ -684,7 +692,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v70</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v71</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -1867,7 +1875,7 @@ function paintBM(msg){
 }
 function benchTodayHTML(){
  const B=bench(),due=benchDue(B.takes,todayStr());
- if(!due.due||(meta().days||[]).length<3)return '';
+ if(!due.due||(meta().days||[]).length<3||(due.first&&skillLadder().cur<4))return '';   // v71: not offered before the thirds step; Progress still has it
  return '<section class="card offer"><div class="card-row"><div><div class="card-title">Monthly check-in'+(due.first?'':' due')+'</div><div class="card-sub">'+(due.first?'2 minutes: record your starting point on one short harmony line, to compare against later.':'2 minutes: sing the same line as last time and hear how far you’ve come.')+'</div></div><button class="btn-outline" onclick="openBench()">Start</button></div></section>';
 }
 function benchProgHTML(){
@@ -1946,8 +1954,7 @@ function streakProgHTML(E,LV,mode,title,open,btn,extra){
  Object.keys(LV).map(Number).sort((a,b)=>a-b).forEach(l=>[false,true].forEach(t=>{const k=String(l)+(t?mode:''),n=E.runs.filter(r=>r.k===k).length;if(n||!t)rows.push('<div class="skl"><span class="skl-n">'+LV[l].name+(t?' · hard':'')+'</span><span class="skl-w" style="text-align:left">'+LV[l].sub+'</span><span class="skl-v">'+(E.best[k]!=null?E.best[k]:(n?0:'—'))+'</span><span class="skl-w">'+(n?n+' run'+(n===1?'':'s'):'not yet')+'</span></div>');}));
  return '<section class="card"><div class="card-eyebrow"><span>'+title+' · best in a row</span><span>'+E.runs.length+' run'+(E.runs.length===1?'':'s')+'</span></div>'+rows.join('')+(extra||'')+'<button class="cta-sec" onclick="'+open+'()">'+btn+'</button></section>';
 }
-/* learn-mode sessions for the Progress card: last and best out of 10, per level + mode tried */
-function dgLearnRows(){return learnRowsFor(S.__deg,DG_LEVELS);}
+/* learn-mode sessions for the Progress card (chords): last and best out of 10, per level + mode tried */
 function learnRowsFor(E,LV){
  const L=E&&E.learn;if(!L||!L.runs.length)return '';
  const keys=[...new Set(L.runs.map(r=>r.k))].sort();
@@ -1958,7 +1965,7 @@ function vxVoiceRows(){
  const E=S.__vx;if(!E||!E.runs)return '';const keys=[...new Set(E.runs.map(r=>r.k).filter(k=>k.endsWith('v')))].sort();
  return keys.map(k=>{const lv=VX_LEVELS[parseInt(k,10)];if(!lv)return '';const n=E.runs.filter(r=>r.k===k).length;return '<div class="skl"><span class="skl-n">'+lv.name+(k.indexOf('m')>=0?' · hard':'')+'</span><span class="skl-w" style="text-align:left">your voice</span><span class="skl-v">'+(E.best[k]!=null?E.best[k]:0)+'</span><span class="skl-w">'+n+' run'+(n===1?'':'s')+'</span></div>';}).join('');
 }
-function earProgHTML(){return streakProgHTML(S.__ear,ET_LEVELS,'t','Ear test','openEarTest','Take the ear test')+streakProgHTML(S.__deg,DG_LEVELS,'k','Scale degrees','openDegTest','Take the scale-degree drill',dgLearnRows())+streakProgHTML(S.__chd,CD_LEVELS,'m','Chord changes','openChordTest','Take the chord drill',learnRowsFor(S.__chd,CD_LEVELS))+streakProgHTML(S.__vx,VX_LEVELS,'m','Pick it out','openVoiceX','Take the pick-it-out drill',vxVoiceRows());}
+function earProgHTML(){return streakProgHTML(S.__ear,ET_LEVELS,'t','Ear test','openEarTest','Take the ear test')+streakProgHTML(S.__deg,DG_LEVELS,'k','Scale degrees','openDegTest','Take the scale-degree drill')+streakProgHTML(S.__chd,CD_LEVELS,'m','Chord changes','openChordTest','Take the chord drill',learnRowsFor(S.__chd,CD_LEVELS))+streakProgHTML(S.__vx,VX_LEVELS,'m','Pick it out','openVoiceX','Take the pick-it-out drill',vxVoiceRows());}
 /* ===================== SCALE-DEGREE DRILL (Practice tab, no mic) =====================
    Harmony singers hear the KEY, not bare intervals: "the melody is on mi, so I sing sol".
    Each round a I–IV–V–I cadence sets a major key, then one note plays; name its degree.
@@ -1967,7 +1974,7 @@ function earProgHTML(){return streakProgHTML(S.__ear,ET_LEVELS,'t','Ear test','o
    Streak = one miss ends the run (S.__deg best/runs, like the ear test). Level 0 "Start" = do or sol. */
 const DG_LEVELS={0:{name:'Start',sub:'do or sol — home, or open?',choices:[0,7]},1:{name:'Level 1',sub:'do · mi · sol',choices:[0,4,7]},2:{name:'Level 2',sub:'+ re · fa',choices:[0,2,4,5,7]},3:{name:'Level 3',sub:'the whole scale',choices:[0,2,4,5,7,9,11]}};
 const DG_NUM={0:1,2:2,4:3,5:4,7:5,9:6,11:7};
-const DG_LEARN_N=10;   // learn mode: rounds per session; move up after two sessions at 8+
+const DG_LEARN_N=10;   // learn mode: rounds per session (no score on screen since v71; runs are still saved)
 let dgActive=false,dgState='idle',dgStreak=0,dgRound=0,dgDeg=0,dgKey=99,dgLevel=0,dgMove=false,dgLearn=true,dgGap=false,dgTimer=null,dgTimer2=null,dgHumT=null,dgNoteT=null,dgMissed=false,dgLights=[];
 const DG_GAP=3;   // "Find do first" (v64): seconds of silence between the last chord and the note, to hum do in
 function degStore(){if(!S.__deg)S.__deg={best:{},runs:[]};const E=S.__deg;if(!E.learn)E.learn={best:{},runs:[]};return E;}
@@ -2026,7 +2033,7 @@ function dgGuideHTML(open){
   '<p class="dg-h">Buttons and modes</p><ul class="dg-ol">'+
   '<li><b>Key + note</b> plays the whole round again; <b>Note</b> plays just the note. There’s no time limit on answering — replay as often as you like.</li>'+
   '<li><b>Find do first</b> leaves 3 seconds before the note. Hum do on the last chord and hold it. If the note matches your hum, it’s do. If not, climb do, re, mi: land on it and it’s mi; still higher, it’s sol (at Start and Level 1).</li>'+
-  '<li><b>Learn</b>: 10 rounds, and a miss shows you the answer and carries on. After two sessions at 8 or more, move up a level.</li>'+
+  '<li><b>Learn</b>: 10 rounds, and a miss shows you the answer and carries on. No score: the weekly ear check measures you.</li>'+
   '<li><b>Streak</b>: one miss ends the run. Use it once a level feels easy.</li></ul>';
  return '<details class="acc dg-guide"'+(open?' open':'')+'><summary>What you’ll hear · what to do'+ico('chevd')+'</summary><div class="acc-body">'+body+'</div></details>';
 }
@@ -2061,7 +2068,7 @@ function answerDG(v){
  attLog('deg',{l:dgKeyOf(dgLevel,dgMove),m:dgLearn?'L':'S',k:keyName(dgKey),q:DEGN[dgDeg],a:DEGN[v],ok:v===dgDeg?1:0,e:dgGap?'gap':''});
  dgMissed=v!==dgDeg;
  const nm=DEGN[dgDeg]+' ('+DG_NUM[dgDeg]+')';
- if(v===dgDeg){dgStreak++;dgState='reveal';paintDG('✓ '+nm+' — '+(dgLearn?dgStreak+' of '+dgRound+' right':dgStreak+' in a row'));const t=dgPlayResolve(0.1);dgTimer=setTimeout(()=>nextDG(false),Math.round(t*1000)+250);return;}
+ if(v===dgDeg){dgStreak++;dgState='reveal';paintDG('✓ '+nm+' — '+(dgLearn?'right':dgStreak+' in a row'));const t=dgPlayResolve(0.1);dgTimer=setTimeout(()=>nextDG(false),Math.round(t*1000)+250);return;}
  if(dgLearn){   // learn: hear the answer and carry on
   dgState='reveal';paintDG('✗ That was '+nm+' — you said '+DEGN[v]+'. '+dgMissHTML(dgDeg));
   const t=dgPlayMiss(0.35);dgTimer=setTimeout(()=>nextDG(false),Math.round(t*1000)+700);return;
@@ -2074,21 +2081,20 @@ function answerDG(v){
 function finishLearnDG(){
  dgClear();dgActive=false;dgState='over';
  const L=degStore().learn,k=dgKeyOf(dgLevel,dgMove);etRecord(L,k,dgStreak,todayStr());markDayActive();planTick('ears');persist();
- const ready=dgReady(L.runs.filter(r=>r.k===k));
- paintDG('Done: '+dgStreak+' of '+DG_LEARN_N+' right. '+(ready?'Two sessions at 8 or more — ready for '+(dgLevel<3?'the next level, or Streak mode here.':'Streak mode.'):(dgStreak>=8?'One more like that and you’re ready to move up.':'Same again next time — this builds slowly, and that’s normal.')));
+ paintDG('Done: '+DG_LEARN_N+' rounds. No score here; the weekly ear check does the measuring.');
 }
 function stopDG(){if(!dgActive)return;resetDG();paintDG('Stopped — not recorded.');}
 function dgAgain(){if(dgState!=='over')return;dgCadence(dgKey,0);tone(dgKey+dgDeg,0.6,2.65,0.24);if(dgMissed)dgPlayMiss(3.6);else dgPlayResolve(3.35);}
 function paintDG(msg){
  const el=document.getElementById('dgBody');if(!el)return;
- const E=degStore(),key=dgKeyOf(dgLevel,dgMove),store=dgLearn?E.learn:E,best=store.best[key]||0,L=DG_LEVELS[dgLevel],dis=dgActive?' disabled':'';
+ const store=degStore(),key=dgKeyOf(dgLevel,dgMove),best=store.best[key]||0,L=DG_LEVELS[dgLevel],dis=dgActive?' disabled':'';
  let h='<div class="tool-panel">';
  h+='<div class="seg" role="group" aria-label="Mode">'+[['Learn',true],['Streak',false]].map(m=>'<button class="seg-b" aria-pressed="'+(dgLearn===m[1])+'"'+dis+' onclick="setDGMode('+m[1]+')">'+m[0]+'</button>').join('')+'</div>';
- h+='<div class="et-sub">'+(dgLearn?'10 rounds — a miss shows you the answer and carries on':'One miss ends the run')+'</div>';
+ h+='<div class="et-sub">'+(dgLearn?'10 rounds, no score — a miss shows you the answer and carries on':'One miss ends the run')+'</div>';
  h+='<div class="seg" role="group" aria-label="Level" style="margin-top:12px">'+[0,1,2,3].map(l=>'<button class="seg-b" aria-pressed="'+(dgLevel===l)+'"'+dis+' onclick="setDGLevel('+l+')">'+DG_LEVELS[l].name+'</button>').join('')+'</div>';
  h+='<div class="et-sub">'+L.sub+'</div>';
  h+='<div class="t-row" style="justify-content:center"><button class="tbtn tog'+(dgMove?' on':'')+'" aria-pressed="'+dgMove+'"'+dis+' onclick="toggleDGMove()">New key every round (harder)</button><button class="tbtn tog'+(dgGap?' on':'')+'" aria-pressed="'+dgGap+'"'+dis+' onclick="toggleDGGap()">Find do first (3-second gap)</button></div>';
- h+='<div class="et-score"><div><div class="et-n">'+dgStreak+'</div><div class="kpi-l">'+(dgLearn?(dgActive?'Right · round '+dgRound+'/'+DG_LEARN_N:(dgState==='over'?'Right of '+DG_LEARN_N:'Right')):'In a row')+'</div></div><div><div class="et-n et-best">'+best+'</div><div class="kpi-l">'+(dgLearn?'Best of 10':'Your best here')+'</div></div></div>';
+ if(!dgLearn)h+='<div class="et-score"><div><div class="et-n">'+dgStreak+'</div><div class="kpi-l">In a row</div></div><div><div class="et-n et-best">'+best+'</div><div class="kpi-l">Your best here</div></div></div>';   // v71: Learn is practice, no score
  if(dgActive){
   h+='<div class="et-grid dg-grid">'+L.choices.map(v=>'<button class="tbtn tog et-ans"'+(dgState!=='answer'?' disabled':'')+' onclick="answerDG('+v+')">'+DEGN[v]+'<small>'+DG_NUM[v]+'</small></button>').join('')+'</div>';
   h+='<div class="t-row" style="justify-content:center"><button class="tbtn tog"'+(dgState==='cue'?' disabled':'')+' onclick="dgPlay(true)">'+ico('play')+'Key + note</button><button class="tbtn tog"'+(dgState==='cue'?' disabled':'')+' onclick="dgPlay(false)">'+ico('play')+'Note</button><button class="tbtn tog" onclick="stopDG()">'+ico('stop')+'Stop</button></div>';
@@ -2097,7 +2103,110 @@ function paintDG(msg){
   if(dgState==='over')h+='<div class="t-row" style="justify-content:center;margin-top:10px"><button class="tbtn tog" onclick="dgAgain()">'+ico('play')+'Hear the last one in the key again</button></div>';
  }
  h+='<div class="et-msg" role="status">'+(msg||'')+'</div></div>';
- el.innerHTML=h+etHistoryHTML(store,key,best,(dgLearn?'Learn · ':'')+L.name+(dgMove?' · new keys':''),dgLearn?DG_LEARN_N:0);
+ el.innerHTML=h+(dgLearn?'':etHistoryHTML(store,key,best,L.name+(dgMove?' · new keys':'')));
+}
+/* ===================== WEEKLY EAR CHECK (v71) =====================
+   The measure; everything daily is practice. The same 18 questions' worth every time: each note of the level
+   equally often in low, middle and high keys, always a new key, always the 3 s gap, and no right or wrong until
+   the end. Once a week (Mon–Sun), so it cannot be trained by repeating it. Two checks in a row at 15+ pass the
+   level: 0 = do or sol, then 1 = do, mi or sol. By guessing, 15 of 18 at level 0 comes up about 1 time in 260.
+   S.__chk.runs = [{id, d, l, n (right of 18), z:{do:[low,mid,high], ...}}]; answers go to the log as x:'chk'. */
+const CK_N=18,CK_PASS=15,CK_ZONES=[[-7,-6,-5,-4],[-3,-2,-1,0],[1,2,3,4]],CK_ZN=['low','middle','high'];
+let ckActive=false,ckState='idle',ckI=0,ckLv=0,ckQs=[],ckAns=[],ckTs=[],ckLast=null;
+function ckStore(){if(!S.__chk)S.__chk={runs:[]};if(!Array.isArray(S.__chk.runs))S.__chk.runs=[];return S.__chk;}
+function ckRuns(){return S.__chk&&Array.isArray(S.__chk.runs)?S.__chk.runs:[];}
+/* pure: has this level been passed (two checks in a row at 15+; stays passed) */
+function ckPassed(runs,l){const r=runs.filter(x=>x.l===l);for(let i=1;i<r.length;i++)if(r[i].n>=CK_PASS&&r[i-1].n>=CK_PASS)return true;return false;}
+function ckLevel(runs){return ckPassed(runs,0)?1:0;}
+/* pure: one check a week, Monday to Sunday */
+function ckDue(runs,today){const w=weekStartOf(today);return !runs.some(r=>r.d>=w);}
+/* pure: the 18 questions [{k, d, z}] — balanced by note and key zone, no key twice in a row */
+function ckDeck(l,rnd){
+ rnd=rnd||Math.random;const ch=DG_LEVELS[l].choices,per=CK_N/(ch.length*3),mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ const q=[];CK_ZONES.forEach((Z,z)=>ch.forEach(d=>mix(Z.slice()).slice(0,per).forEach(k=>q.push({k:k,d:d,z:z}))));
+ for(let i=0;i<500;i++){mix(q);if(q.every((x,j)=>!j||x.k!==q[j-1].k))break;}
+ return q;
+}
+/* pure: marks a finished check */
+function ckMark(qs,ans){const z={};let n=0;qs.forEach((q,i)=>{const nm=DEGN[q.d];if(!z[nm])z[nm]=[0,0,0];if(ans[i]===q.d){n++;z[nm][q.z]++;}});return {n:n,z:z};}
+/* pure: what the latest check at its level says, against the ones before it. 1–3 either way is chance. */
+function ckMsg(runs){
+ const run=runs[runs.length-1];if(!run)return '';const r=runs.filter(x=>x.l===run.l),prev=r[r.length-2];
+ if(run.n>=CK_PASS&&prev&&prev.n>=CK_PASS)return 'Two checks in a row at '+CK_PASS+' or more: step passed.'+(run.l===0?' From next week the check adds mi. Set your drill to Level 1 to practise it.':'');
+ if(run.n>=CK_PASS)return CK_PASS+' or more. Do that again next time and the step is passed.';
+ if(!prev)return 'This is your starting point. Guessing would get about '+CK_N/DG_LEVELS[run.l].choices.length+'.';
+ const d=run.n-prev.n;
+ if(d>=4)return 'Up '+d+' from last time. That is more than chance: a real step up.';
+ if(d<=-4)return 'Down '+(-d)+' from last time. One low week is normal; watch the next few.';
+ return 'About the same as last time ('+prev.n+'). A change of 1 to 3 either way is just chance.';
+}
+/* pure: the weakest note + key zone over the last 4 checks at this level, or null if nothing was missed */
+function ckWeak(runs,l){
+ const r=runs.filter(x=>x.l===l).slice(-4);if(!r.length)return null;const per=CK_N/(DG_LEVELS[l].choices.length*3);let w=null;
+ Object.keys(r[0].z).forEach(nm=>[0,1,2].forEach(z=>{const n=r.reduce((a,x)=>a+((x.z[nm]||[])[z]||0),0),of=per*r.length;if(n<of&&(!w||n<w.n))w={nm:nm,z:z,n:n,of:of};}));
+ return w;
+}
+function ckResultHTML(runs){
+ const run=runs[runs.length-1],per=CK_N/(DG_LEVELS[run.l].choices.length*3),w=ckWeak(runs,run.l),r=runs.filter(x=>x.l===run.l).slice(-12);
+ let h='<table class="ck-t"><thead><tr><th></th>'+['Low keys','Middle keys','High keys'].map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+DG_LEVELS[run.l].choices.map(d=>'<tr><th scope="row">'+DEGN[d]+'</th>'+(run.z[DEGN[d]]||[0,0,0]).map(n=>'<td>'+n+' of '+per+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ if(w)h+='<p class="card-sub" style="margin-top:10px">Weakest so far: <b>'+w.nm+' in '+CK_ZN[w.z]+' keys</b>, '+w.n+' of '+w.of+(runs.filter(x=>x.l===run.l).length>1?' over your last '+Math.min(4,r.length)+' checks':'')+'.</p>';
+ if(r.length>1)h+='<div class="et-bars" role="img" aria-label="Last '+r.length+' checks, right out of 18: '+r.map(x=>x.n).join(', ')+'">'+r.map(x=>'<div class="et-bar'+(x.n>=CK_PASS?' best':'')+'" title="'+x.d+': '+x.n+' of 18"><span>'+x.n+'</span><i style="height:'+Math.max(3,Math.round(x.n/CK_N*100))+'%"></i></div>').join('')+'</div><p class="card-sub" style="margin-top:8px">Right out of 18, oldest first. '+CK_PASS+' is the pass mark.</p>';
+ return h;
+}
+function ckTodayHTML(){
+ const R=ckRuns();if(ckDueNow()===false)return '';
+ return '<section class="card offer"><div class="card-row"><div><div class="card-title">This week’s ear check</div><div class="card-sub">'+(R.length?'18 questions, about 3 minutes. See if you’ve moved.':'18 questions, about 3 minutes. The first one sets your starting point.')+'</div></div><button class="btn-outline" onclick="openCheck()">Start</button></div></section>';
+}
+function ckDueNow(){return ckDue(ckRuns(),todayStr());}
+function ckProgHTML(){
+ const R=ckRuns(),run=R[R.length-1],due=ckDueNow();
+ return '<section class="card"><div class="card-eyebrow"><span>Weekly ear check</span><span>'+(due?(run?'due this week':'not started'):'next '+bmShort(addDays(weekStartOf(todayStr()),7)))+'</span></div>'+
+  (run?'<div class="card-title" style="margin-top:8px">'+run.n+' of '+CK_N+' · '+bmShort(run.d)+'</div><div class="card-sub">'+ckMsg(R)+'</div>'+ckResultHTML(R):'<p class="card-sub" style="margin-top:10px">Your measure of progress: the same 18 questions’ worth each week, in low, middle and high keys.</p>')+
+  (due?'<button class="cta-sec" onclick="openCheck()">Take this week’s check</button>':'')+'</section>';
+}
+function ckClear(){ckTs.forEach(clearTimeout);ckTs=[];}
+function resetCK(){ckClear();ckActive=false;ckState='idle';}
+function openCheck(){
+ curId=null;stopDrone();stopPitch();stopDTimer();resetCK();ckLast=null;
+ document.getElementById('dCrumb').textContent='Today · Ear check';
+ document.getElementById('dBody').innerHTML='<h1 class="d-title">Weekly Ear Check</h1><div class="d-focus">Four chords set the key, 3 seconds to hum do, then one note. Name it. You’ll see your results at the end, not along the way.</div><div id="ckBody"></div>';
+ paintCK();
+ document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
+}
+function startCK(){if(ckActive||!ckDueNow())return;ckLv=ckLevel(ckRuns());ckQs=ckDeck(ckLv);ckAns=[];ckI=0;ckActive=true;ckRound();}
+function ckRound(){
+ ckClear();const q=ckQs[ckI];ckState='cue';paintCK('Listen: the chords set a new key…');dgCadence(q.k,0);
+ ckTs.push(setTimeout(()=>paintCK('Hum do now, and hold it…'),1650),
+  setTimeout(()=>{tone(q.k+q.d,1.0,0,0.24);ckState='answer';paintCK('Which note was that?');},Math.round(dgNoteAt(true)*1000)));
+}
+function ckAnswer(v){
+ if(!ckActive||ckState!=='answer')return;
+ ckAns.push(v);ckI++;ckState='wait';
+ if(ckI>=CK_N){ckFinish();return;}
+ paintCK('Got it.');ckTs.push(setTimeout(ckRound,900));
+}
+function ckFinish(){
+ ckClear();ckActive=false;ckState='over';const m=ckMark(ckQs,ckAns);
+ ckQs.forEach((q,i)=>attLog('chk',{l:String(ckLv),k:keyName(q.k),q:DEGN[q.d],a:DEGN[ckAns[i]],ok:ckAns[i]===q.d?1:0}));
+ ckLast={id:Date.now().toString(36),d:todayStr(),l:ckLv,n:m.n,z:m.z};
+ const C=ckStore();C.runs.push(ckLast);if(C.runs.length>200)C.runs.shift();
+ markDayActive();planTick('ears');persist();paintCK();
+}
+function stopCK(){if(!ckActive)return;resetCK();paintCK('Stopped. Nothing was saved, so you can start again any time this week.');}
+function paintCK(msg){
+ const el=document.getElementById('ckBody');if(!el)return;const R=ckRuns(),lv=ckActive?ckLv:ckLevel(R);let h='<div class="tool-panel">';
+ if(ckActive){
+  h+='<div class="t-label">Question '+Math.min(CK_N,ckI+(ckState==='wait'?0:1))+' of '+CK_N+'</div><div class="bm-bar"><i style="width:'+Math.round(ckI/CK_N*100)+'%"></i></div>';
+  h+='<div class="et-msg" role="status">'+(msg||'')+'</div>';
+  h+='<div class="et-grid dg-grid">'+DG_LEVELS[lv].choices.map(v=>'<button class="tbtn tog et-ans"'+(ckState!=='answer'?' disabled':'')+' onclick="ckAnswer('+v+')">'+DEGN[v]+'<small>'+DG_NUM[v]+'</small></button>').join('')+'</div>';
+  h+='<div class="t-row" style="justify-content:center"><button class="tbtn tog" onclick="stopCK()">'+ico('stop')+'Stop</button></div>';
+ }else if(ckDueNow()){
+  h+='<div class="t-label">Before you start</div><ul class="dg-ol"><li><b>'+CK_N+' questions</b>, about 3 minutes: '+DG_LEVELS[lv].choices.map(d=>DEGN[d]).join(' or ')+', in low, middle and high keys.</li><li><b>Earphones in</b>, somewhere quiet. Each note plays once.</li><li><b>One check a week.</b> Don’t worry about the score; it’s there to show where you are.</li></ul>';
+  h+='<button class="cta" onclick="startCK()">'+ico('play')+'Start the check</button><div class="et-msg" role="status">'+(msg||'')+'</div>';
+ }else{
+  const run=R[R.length-1];h+='<div class="et-score" style="grid-template-columns:1fr"><div><div class="et-n">'+run.n+'</div><div class="kpi-l">Right of '+CK_N+'</div></div></div><div class="et-msg" role="status">'+ckMsg(R)+'</div>'+ckResultHTML(R)+'<div class="t-hint">Next check from '+bmShort(addDays(weekStartOf(todayStr()),7))+'.</div>';
+ }
+ el.innerHTML=h+'</div>';
 }
 /* ===================== CHORD CHANGES (Practice tab, no mic, v53) =====================
    Harmony notes must fit the chord underneath, not just the melody — Module 5 depends on hearing
@@ -3079,7 +3188,7 @@ function paintFooter(){
 }
 function toggleTask(i,el){const s=st(curId);s.tasks[i]=!s.tasks[i];persist();if(el)el.classList.toggle('on',!!s.tasks[i]);else openLesson(curId);}
 function toggleStd(i,el){const s=st(curId);s.stds[i]=!s.stds[i];persist();if(el)paintFooter();else openLesson(curId);}
-function closeDetail(){stopDTimer();lsStop();stopDrone();stopPitch();stopHold();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();document.getElementById('scrim').classList.remove('open');document.getElementById('detail').classList.remove('open');document.body.style.overflow='';render();}
+function closeDetail(){stopDTimer();resetCK();if(dgActive)resetDG();lsStop();stopDrone();stopPitch();stopHold();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();document.getElementById('scrim').classList.remove('open');document.getElementById('detail').classList.remove('open');document.body.style.overflow='';render();}
 function toggleRec(){const s=st(curId);s.recorded=!s.recorded;persist();openLesson(curId);}
 function saveNotes(v){const s=st(curId);const l=lessonById(curId);if(l.cp)s.review=v;else s.notes=v;persist();}
 /* Checkpoints the app fully auto-scores (every standard is ticked by an auto check:
@@ -3128,8 +3237,8 @@ function reviewChipsHTML(){const RS=reviewStats(),today=todayStr();return review
    voice, made for this personal app). The plan is pure (listenPlan); rendering goes round by round
    through OfflineAudioContext at 16 kHz into one 16-bit WAV, so memory stays small. Played through
    an <audio> element: unlike Web Audio it ignores the silent switch and can keep playing locked. */
-const LS_SR=16000,LS_CLIPS=['do','re','mi','fa','sol','la','ti','start','follow','deg','echo','outro'];
-const LS_SLOT={start:6.2,follow:5.6,deg:4.8,echo:4.6,outro:3.0};
+const LS_SR=16000,LS_CLIPS=['do','re','mi','fa','sol','la','ti','start','follow','find','deg','echo','outro'];
+const LS_SLOT={start:6.2,follow:5.6,find:5.6,deg:4.8,echo:4.6,outro:3.0};
 /* pure: one Follow round — sol, then do, each named, alone (2 s), with the other (3 s, the followed note a little louder), alone again */
 const FW_HALF=8.6;
 function followRound(k){
@@ -3139,18 +3248,26 @@ function followRound(k){
    {type:'tone',t:t+6.0,d:1.5,semi:me,v:0.22,role:'check'});});
  return ev;
 }
+/* pure: one Find round (ladder step 2) — both notes, "so", 3 s to hum it, sol alone to check, both again; then the same for do */
+const FD_HALF=10.6;
+function findRound(k){
+ const ev=[];[7,0].forEach((d,i)=>{const t=i*FD_HALF,both=(t0,len,r)=>[0,7].forEach(v=>ev.push({type:'tone',t:t0,d:len,semi:k+v,v:0.2,role:r}));
+  both(t,2.0,'q');ev.push({type:'clip',id:DEGN[d],t:t+2.2});
+  ev.push({type:'tone',t:t+5.9,d:1.5,semi:k+d,v:0.22,role:'check'});both(t+7.7,1.8,'again');});
+ return ev;
+}
 /* pure: the whole track as segments of timed events — no audio, so the harness can check it */
 function listenPlan(min,o,rnd){
  rnd=rnd||Math.random;o=o||{};const ch=o.choices||[0,7],lo=o.lo!=null?o.lo:-9,hi=o.hi!=null?o.hi:5;
  const total=min*60,segs=[],add=(kind,dur,ev)=>segs.push({kind:kind,dur:dur,ev:ev});
  const clip=(id,t)=>({type:'clip',id:id,t:t});
  add('intro',LS_SLOT.start,[clip('start',0)]);
- const left=total-LS_SLOT.start-LS_SLOT.outro-LS_SLOT.follow-LS_SLOT.deg-LS_SLOT.echo;
- /* follow the note, first: about 30% in whole rounds; scale degrees and the echo share the rest 4 : 3 */
- add('intro',LS_SLOT.follow,[clip('follow',0)]);
- const nF=Math.max(1,Math.round(left*0.3/(2*FW_HALF)));let pl=99;
- for(let i=0;i<nF;i++){const q=vxPick([7],pl,lo,hi,rnd);pl=q.low;add('follow',2*FW_HALF,followRound(q.low));}
- const rest=left-nF*2*FW_HALF,budget={deg:rest*4/7,echo:rest*3/7};
+ const left=total-LS_SLOT.start-LS_SLOT.outro-LS_SLOT[o.find?'find':'follow']-LS_SLOT.deg-LS_SLOT.echo;
+ /* follow the note (or, from ladder step 2, find the note), first: about 30% in whole rounds; scale degrees and the echo share the rest 4 : 3 */
+ const kind=o.find?'find':'follow',half=o.find?FD_HALF:FW_HALF,round=o.find?findRound:followRound;add('intro',LS_SLOT[kind],[clip(kind,0)]);
+ const nF=Math.max(1,Math.round(left*0.3/(2*half)));let pl=99;
+ for(let i=0;i<nF;i++){const q=vxPick([7],pl,lo,hi,rnd);pl=q.low;add(kind,2*half,round(q.low));}
+ const rest=left-nF*2*half,budget={deg:rest*4/7,echo:rest*3/7};
  /* scale degrees: a new key every round when the drill has that on (o.move, v68), else one key for 6 rounds */
  add('intro',LS_SLOT.deg,[clip('deg',0)]);
  let used=0,k=99,n=0,prevDeg=-1;const per=o.move?1:6;
@@ -3174,7 +3291,7 @@ function listenPlan(min,o,rnd){
  return segs;
 }
 function lsTotal(segs){return segs.reduce((a,x)=>a+x.dur,0);}
-let lsClips=null,lsURL=null,lsAudio=null,lsWake=null,lsBusy=false,lsMin=10,lsTicked=false,lsLv=null;   // lsLv: the drill level + new-key setting (dgKeyOf) the loaded track was made at
+let lsClips=null,lsURL=null,lsAudio=null,lsWake=null,lsBusy=false,lsMin=10,lsArmed=false,lsLv=null;   // lsLv: the drill level + new-key setting (dgKeyOf) the loaded track was made at
 function lsLoadClips(){if(lsClips)return Promise.resolve(lsClips);const a=ac();return Promise.all(LS_CLIPS.map(id=>fetch('listen/'+id+'.m4a').then(r=>{if(!r.ok)throw new Error(id);return r.arrayBuffer();}).then(b=>a.decodeAudioData(b)))).then(bufs=>{lsClips={};LS_CLIPS.forEach((id,i)=>lsClips[id]=bufs[i]);return lsClips;});}
 function lsTone(c,semi,t,d,v){const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=freq(semi);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.03);g.gain.setValueAtTime(v,t+Math.max(0.05,d-0.08));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05);}
 async function lsRender(segs,clips,onProg){
@@ -3194,21 +3311,21 @@ async function lsRender(segs,clips,onProg){
  w(0,'RIFF');hd.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');hd.setUint32(16,16,true);hd.setUint16(20,1,true);hd.setUint16(22,1,true);hd.setUint32(24,LS_SR,true);hd.setUint32(28,LS_SR*2,true);hd.setUint16(32,2,true);hd.setUint16(34,16,true);w(36,'data');hd.setUint32(40,len*2,true);
  return new Blob([hd.buffer].concat(parts),{type:'audio/wav'});
 }
-function lsOpts(){const p=dgPlanPref(),lv=p.l,r=vxRange();return {choices:DG_LEVELS[lv].choices,level:lv,move:p.m,key:dgKeyOf(lv,p.m),lo:r[0],hi:r[1]};}
+function lsOpts(){const p=dgPlanPref(),lv=p.l,r=vxRange();return {choices:DG_LEVELS[lv].choices,level:lv,move:p.m,find:!!(S.__skill&&S.__skill.follow),key:dgKeyOf(lv,p.m)+(S.__skill&&S.__skill.follow?'f':''),lo:r[0],hi:r[1]};}
 function lsMixHTML(min){const o=lsOpts(),seg=listenPlan(min,o,()=>0.5),by=k=>Math.round(seg.filter(x=>x.kind===k).reduce((a,x)=>a+x.dur,0)/60*10)/10;
- return '<ul class="dg-ol"><li><b>Follow the note</b> · hum one note and hold it while the other joins · about '+Math.round(by('follow'))+' min</li><li><b>Scale degrees</b> · '+DG_LEVELS[o.level].name+' ('+DG_LEVELS[o.level].sub.split(' — ')[0]+')'+(o.move?' · new key every round':'')+' · about '+Math.round(by('deg'))+' min</li><li><b>Echo the third</b> · hum it, then check · about '+Math.round(by('echo'))+' min</li></ul>';}
+ return '<ul class="dg-ol"><li>'+(o.find?'<b>Find the note</b> · hear two notes, hum the one asked for':'<b>Follow the note</b> · hum one note and hold it while the other joins')+' · about '+Math.round(by(o.find?'find':'follow'))+' min</li><li><b>Scale degrees</b> · '+DG_LEVELS[o.level].name+' ('+DG_LEVELS[o.level].sub.split(' — ')[0]+')'+(o.move?' · new key every round':'')+' · about '+Math.round(by('deg'))+' min</li><li><b>Echo the third</b> · hum it, then check · about '+Math.round(by('echo'))+' min</li></ul>';}
 function lsRelease(){try{if(lsWake){lsWake.release();lsWake=null;}}catch(e){}}
 function lsStop(){if(lsAudio){try{lsAudio.pause();}catch(e){}}lsRelease();}
 function openListen(){
  curId=null;stopDrone();stopPitch();stopDTimer();lsStop();
  document.getElementById('dCrumb').textContent='Today · Listen on the go';
- document.getElementById('dBody').innerHTML='<h1 class="d-title">Listen on the Go</h1><div class="d-focus">A track to follow with the phone in your pocket — walking, on the train. No tapping, no looking. First you hum along, with nothing to guess. Then each round asks, leaves a gap to answer in your head or hum quietly, and gives you the answer.</div><div id="lsBody"></div>';
+ document.getElementById('dBody').innerHTML='<h1 class="d-title">Listen on the Go</h1><div class="d-focus">A track to follow with the phone in your pocket — walking, on the train. No tapping, no looking. '+(lsOpts().find?'E':'First you hum along, with nothing to guess. Then e')+'ach round asks, leaves a gap to answer in your head or hum quietly, and gives you the answer.</div><div id="lsBody"></div>';
  if(lsURL&&!lsBusy&&lsLv!==lsOpts().key)setListenMin(lsMin);else paintListen();   // drill level or new-key setting changed: drop the old track
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
 }
 function setListenMin(m){if(lsBusy)return;lsMin=m;const old=lsURL;lsURL=null;lsStop();lsAudio=null;paintListen();if(old)URL.revokeObjectURL(old);}   // swap the player out first, then free the old track
 async function makeListen(){
- if(lsBusy)return;lsBusy=true;lsTicked=false;paintListen('Making your track…');
+ if(lsBusy)return;lsBusy=true;lsArmed=false;paintListen('Making your track…');
  try{
   const clips=await lsLoadClips(),o=lsOpts(),segs=listenPlan(lsMin,o);
   const blob=await lsRender(segs,clips,p=>{const e=document.getElementById('lsProg');if(e)e.style.width=Math.round(p*100)+'%';});
@@ -3219,9 +3336,14 @@ function lsWire(){
  const a=document.getElementById('lsAudio');if(!a)return;lsAudio=a;
  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Listening practice · '+lsMin+' min',artist:'Harmony Path',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});}catch(e){}}
  a.addEventListener('play',()=>{const k=document.getElementById('lsWake');if(k&&k.checked&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{lsWake=w;}).catch(()=>{});});
- a.addEventListener('pause',lsRelease);a.addEventListener('ended',lsRelease);
- a.addEventListener('timeupdate',()=>{if(!lsTicked&&a.duration&&a.currentTime>=a.duration*0.8){lsTicked=true;markDayActive();planTick('ears');persist();showToast('Ears done for today');}});
+ a.addEventListener('play',()=>{lsArmed=true;});
+ ['pause','ended'].forEach(e=>a.addEventListener(e,()=>{lsRelease();lsCheck();}));
+ a.addEventListener('timeupdate',lsCheck);
 }
+/* 80% heard = the day is done. Armed by Play, so a track left at its end cannot tick the next day. Also checked when the
+   screen comes back on, in case the phone held back events while it was locked. */
+function lsCheck(){const a=lsAudio;if(!lsArmed||!a||!a.duration||a.currentTime<a.duration*0.8)return;lsArmed=false;markDayActive();planTick('walk');persist();showToast('Done for today');}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)lsCheck();});
 function lsSave(){if(!lsURL)return;const a=document.createElement('a');a.href=lsURL;a.download='harmony-listening-'+todayStr()+'-'+lsMin+'min.wav';a.click();}
 function paintListen(msg){
  const el=document.getElementById('lsBody');if(!el)return;
@@ -3233,10 +3355,9 @@ function paintListen(msg){
   h+='<div class="t-row"><button class="tbtn tog" onclick="lsSave()">Save audio file</button><button class="tbtn tog" onclick="makeListen()">Make a new track</button></div>';
  }else h+='<button class="cta" onclick="makeListen()"'+(lsBusy?' disabled':'')+'>'+ico('play')+(lsBusy?'Making your track…':'Make today’s track')+'</button>'+(lsBusy?'<div class="bm-bar"><i id="lsProg"></i></div>':'');
  h+='<div class="et-msg" role="status">'+(msg||'')+'</div>';
- h+='<div class="t-hint">Earphones in. After about 80% of the track, today’s Ears step ticks itself. If the sound stops when the phone locks, tick “Keep the screen on”, or use Save audio file and play it from Files.</div></div>';
+ h+='<div class="t-hint">Earphones in. After about 80% of the track, today is marked done. If the sound stops when the phone locks, tick “Keep the screen on”, or use Save audio file and play it from Files (then tick the walk yourself on Today).</div></div>';
  el.innerHTML=h;lsWire();
 }
-function listenTodayHTML(){return '<section class="card"><div class="card-row"><div><div class="card-title">Walking or on the train?</div><div class="card-sub">Listen on the go: a 10-minute track, no tapping or looking. Counts as today’s Ears step.</div></div><button class="btn-outline" onclick="openListen()">Open</button></div></section>';}
 /* ===================== ANSWER LOG (v63) =====================
    One row per answer, so the weekly review can see WHICH notes get mixed up, not only session scores.
    S.__att.log = [{id, d (day), x (drill), l (level / lesson), m (L learn | S streak), k (key), q (played or
@@ -3283,7 +3404,10 @@ function weekStartOf(k){const d=pdate(k);d.setDate(d.getDate()-((d.getDay()+6)%7
 function dayComplete(rec){if(!rec||!rec.s)return false;return planSteps(rec.n===3?15:10).every(x=>rec.s.includes(x));}
 /* v60 (owner, 13 Dec 2026): an ears-only day COUNTS toward the weekly goal (ears are the spine of ear training).
    Full-plan days are still tracked, silently: they gate the offer to grow to 15 minutes and the ears-only nudge. */
-function dayCounts(rec){return dayComplete(rec)||!!(rec&&rec.s&&rec.s.includes('ears'));}
+function dayCounts(rec){return dayDone(rec)||!!(rec&&rec.s&&rec.s.includes('ears'));}
+/* v71 (owner, 30 Dec 2026): finishing the walking track ('walk') finishes the day by itself. dayComplete stays strict (ears + voice
+   at home): it gates the offer to grow to 15 minutes, and the ears-only nudge still counts days without the Voice lesson. */
+function dayDone(rec){return dayComplete(rec)||!!(rec&&rec.s&&rec.s.includes('walk'));}
 /* pure: how many of the most recent practice days in a row were ears only (days with no practice are skipped;
    looks back 21 days, from yesterday if today has nothing yet) */
 function earsOnlyRun(P,today){let n=0;for(let i=0;i<21;i++){const k=addDays(today,-i),r=P.done[k];if(!dayCounts(r))continue;if(dayComplete(r))break;if(r.s.includes('voice'))break;n++;}return n;}
@@ -3306,7 +3430,7 @@ function planOffer(P,today){
 }
 /* pure: headline + one encouraging line, never a scolding one */
 function planStatus(P,days,today){
- const w=weekInfo(P,weekStartOf(today),today),done=dayComplete(P.done[today]),g=P.goal;
+ const w=weekInfo(P,weekStartOf(today),today),done=dayDone(P.done[today]),g=P.goal;
  const prev=(days||[]).filter(d=>d<today).sort();const last=prev[prev.length-1];
  const gap=last?Math.round((pdate(today)-pdate(last))/86400000):null;
  const plural=n=>n+' day'+(n===1?'':'s');
@@ -3325,23 +3449,20 @@ function togglePlanStep(step){const P=plan(),t=todayStr(),r=P.done[t];if(r&&r.s.
 function setPlanMins(m){const P=plan(),t=todayStr();P.mins=m;P.snooze=weekStartOf(t);if(P.done[t])P.done[t].n=planSteps(m).length;persist();render();showToast(m===15?'15 minutes a day — Pick it out added':'Back to 10 minutes — the habit matters more than the minutes');}
 function snoozeOffer(){plan().snooze=weekStartOf(todayStr());persist();render();}
 function cycleGoal(){const P=plan();P.goal=P.goal>=5?3:P.goal+1;persist();render();}
-/* ear-level ladder: a level is passed by ANY two Learn sessions in a row at 8+ (sticky), both in one key or both with new keys
-   (v66; the two are never mixed). keys[] = passed with new keys, its own tick. focus = the level of the latest session if that was new-key. */
+/* The old ear ladder (Learn scores). Since v71 only the fallback level for the drill (dgPlanPref) and restore (levelPassed) use it. */
 function levelPassed(runs){for(let i=1;i<runs.length;i++)if(runs[i].n>=8&&runs[i-1].n>=8)return true;return false;}
-function earLadder(L){L=L||{runs:[]};const of=k=>L.runs.filter(r=>r.k===k),two=k=>of(k).slice(-2).map(r=>r.n);
- const keys=[0,1,2,3].map(l=>levelPassed(of(l+'k'))),passed=[0,1,2,3].map(l=>keys[l]||levelPassed(of(String(l))));let level=passed.indexOf(false);if(level<0)level=4;
- const last=L.runs[L.runs.length-1],nk=last&&/^[0-3]k$/.test(last.k);
- return {passed:passed,keys:keys,level:level,recent:level<4?two(String(level)):[],focus:nk?{l:+last.k[0],recent:two(last.k)}:null};}
-/* pure: the line under the ladder. After a new-key session it talks about new keys, else about the current rung. */
-function ladderMsg(E){
- const N=[0,1,2,3].map(l=>DG_LEVELS[l].name),lastTwo=r=>r.length?' Your last '+(r.length===1?'one: ':'two: ')+r.join(', ')+'.':'';
- const f=E.focus,next=E.keys.indexOf(false);
- if(f&&!E.keys[f.l])return N[f.l]+' with new keys: two Learn sessions in a row at 8/10 or better earn the tick.'+lastTwo(f.recent);
- if(next<0)return 'All four passed with new keys. Try Streak mode.';
- if(f){const up=E.keys.indexOf(false,f.l);return N[f.l]+' is passed with new keys. Next: '+N[up<0?next:up]+' with new keys.';}
- if(E.level>=4)return 'All four passed. Next, turn on “New key every round” at '+N[next]+'.';
- return N[E.level]+(E.level===0?' (do or sol)':'')+': two Learn sessions in a row at 8/10 or better move you up.'+lastTwo(E.recent);
+function earLadder(L){L=L||{runs:[]};const of=k=>L.runs.filter(r=>r.k===k),passed=[0,1,2,3].map(l=>levelPassed(of(l+'k'))||levelPassed(of(String(l)))),i=passed.indexOf(false);return {passed:passed,level:i<0?4:i};}
+/* The ladder (v71): five skills, not drill scores. 1–2 are the owner's own call ("this feels easy now", S.__skill); 3–4 come
+   from the weekly ear check; 5 from the mic (Jump to It with random roots). Step 1 → 2 also moves the walking track on. */
+const LADR=[{id:'follow',t:'Follow a note',s:'Hum one note and hold it while another joins. The walking track trains this.'},
+ {id:'find',t:'Find a note',s:'Hear two notes together, then hum the one asked for. The walking track trains this.'},
+ {id:'dosol',t:'Do or sol, in any key',l:0},{id:'mi',t:'Do, mi or sol, in any key',l:1},
+ {id:'third',t:'Hum the third above',s:'Hear do, sing mi. The mic scores it in the lesson Jump to It, with random roots.'}];
+function skillLadder(){
+ const K=S.__skill||{},R=ckRuns(),j=S['2.2'],p=[!!K.follow,!!K.find,ckPassed(R,0),ckPassed(R,1),!!(j&&(j.mastered||(j.stds&&j.stds[1])))];
+ const c=p.indexOf(false);return {passed:p,cur:c<0?5:c};
 }
+function setSkill(id,on){if(!S.__skill)S.__skill={};if(on)S.__skill[id]=todayStr();else delete S.__skill[id];persist();render();showToast(on?(id==='follow'?'Next: the track now plays both notes first':'Step passed'):'Moved back a step');}
 /* Today's Ears step (v65): the level, new-key and gap settings last used in the drill; before any are saved, the ladder's level
    in one key. Always a Learn session: a streak can end after one miss, too short for the day's step. */
 function dgPlanPref(){const E=S.__deg,p=E&&E.pref;return p&&DG_LEVELS[p.l]?{l:p.l,m:!!p.m,learn:true,gap:!!p.gap}:{l:Math.min(3,earLadder(E&&E.learn).level),m:false,learn:true,gap:!!(p&&p.gap)};}
@@ -3355,18 +3476,19 @@ function weekHTML(P,today){
  const w=weekInfo(P,weekStartOf(today),today);
  return '<section class="card"><div class="card-row"><div class="card-title">This week</div><button class="wk-goal" onclick="cycleGoal()" aria-label="Weekly goal: '+P.goal+' days. Tap to change.">Goal: '+P.goal+' days</button></div>'+
   '<div class="ak-dots" role="img" aria-label="'+w.complete+' of '+P.goal+' days done this week">'+w.days.map(d=>'<span class="ak-dot '+d.st+(d.today?' now':'')+'"></span>').join('')+'<span class="n">'+w.complete+' of '+P.goal+' this week'+(w.met?' ✓':'')+'</span></div>'+
-  '<p class="card-sub" style="margin-top:10px">A day counts when its plan is done. Missed days don’t reset anything — each Monday starts fresh.</p></section>';
+  '<p class="card-sub" style="margin-top:10px">A day counts when you finish the walking track, or the Ears step at home. Missed days don’t reset anything — each Monday starts fresh.</p></section>';
 }
 function offerHTML(P,today){
  const o=planOffer(P,today);if(!o)return '';
+ if(o==='up'&&!skillLadder().passed[1])return '';   // 15 minutes adds Pick it out: too hard before step 2
  if(o==='up')return '<section class="card offer"><div class="card-title">Two weeks at your goal</div><div class="card-sub">Ready for 15 minutes? It adds one Pick it out run — singing one note out of two.</div><div class="t-row" style="margin-top:12px"><button class="tbtn" onclick="setPlanMins(15)">Go to 15 minutes</button><button class="tbtn tog" onclick="snoozeOffer()">Not yet</button></div></section>';
  return '<section class="card offer"><div class="card-title">A busy couple of weeks?</div><div class="card-sub">Drop back to 10 minutes — showing up matters more than the minutes. You can grow again later.</div><div class="t-row" style="margin-top:12px"><button class="tbtn" onclick="setPlanMins(10)">Back to 10 minutes</button><button class="tbtn tog" onclick="snoozeOffer()">Keep 15</button></div></section>';
 }
 function ladderHTML(){
- const E=earLadder(S.__deg&&S.__deg.learn),N=['Start','Level 1','Level 2','Level 3'],pct=Math.round(Math.min(E.level,3)/3*100),nP=E.passed.filter(Boolean).length,nK=E.keys.filter(Boolean).length,sum=nP+' of 4 levels passed'+(nK||E.focus?' · '+nK+' with new keys':'');
- let h='<section class="card"><div class="card-title">Your ear</div><div class="card-sub">'+sum+'</div>';
- h+='<div class="lad" role="img" aria-label="Ear ladder: '+sum+'"><div class="lad-track"><i style="width:'+pct+'%"></i></div>'+N.map((n,i)=>'<div class="lad-s'+(E.passed[i]?' ok':(i===E.level?' cur':''))+'"><span class="lad-c">'+(E.passed[i]?ico('check'):(i+1))+'</span><small>'+n+'</small>'+(E.keys[i]?'<span class="lad-k">'+ico('check')+'new keys</span>':'')+'</div>').join('')+'</div>';
- return h+'<p class="card-sub" style="margin-top:10px">'+ladderMsg(E)+'</p></section>';
+ const L=skillLadder(),R=ckRuns(),n=L.passed.filter(Boolean).length;
+ const sub=(x,i)=>{if(x.l===undefined)return x.s;const r=R.filter(y=>y.l===x.l),last=r[r.length-1];return 'Weekly ear check: '+CK_PASS+' of '+CK_N+', two checks in a row.'+(last?' Last: '+last.n+'.':'');};
+ return '<section class="card"><div class="card-title">Your ear</div><div class="card-sub">'+n+' of 5 steps passed'+(L.cur<5?' · now: '+LADR[L.cur].t.toLowerCase():'')+'</div><ol class="lad">'+LADR.map((x,i)=>{const ok=L.passed[i],cur=i===L.cur,hand=x.id==='follow'||x.id==='find';
+  return '<li class="lad-s'+(ok?' ok':(cur?' cur':''))+'"><span class="lad-c" aria-hidden="true">'+(ok?ico('check'):(i+1))+'</span><div class="lad-t"><div class="lad-n">'+x.t+(ok?'<span class="sr-only"> (passed)</span>':'')+'</div>'+(ok?'':'<div class="lad-d">'+sub(x,i)+'</div>')+(cur&&hand?'<button class="tbtn tog" onclick="setSkill(\''+x.id+'\',true)">This feels easy now</button>':'')+'</div>'+(ok&&hand&&!(x.id==='follow'&&L.passed[1])?'<button class="lad-u" onclick="setSkill(\''+x.id+'\',false)" aria-label="Undo: '+x.t+'">Undo</button>':'')+'</li>';}).join('')+'</ol></section>';
 }
 function renderToday(){
  const id=nextLessonId(),P=plan(),M=meta(),t=todayStr(),r=P.done[t],has=x=>!!(r&&r.s.includes(x)),stp=planSteps(P.mins);
@@ -3376,13 +3498,15 @@ function renderToday(){
  if(!profile())h+='<section class="card"><div class="card-row"><div><div class="card-title">Find your range first</div><div class="card-sub">A one-minute range check centres the drone in your voice.</div></div><button class="btn-outline" onclick="go(\'setup\')">Start</button></div></section>';
  const l=id&&lessonById(id);
  h+='<section class="card plan">'+'<h2 class="plan-h">'+st.title+'</h2>'+(m0?'<div class="rt-s">Module '+m0.n+' · '+m0.t+'</div>':'')+'<p class="card-sub" style="margin-top:8px">'+st.msg+'</p><div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
+ h+=planRowHTML(10,'walk','Walk · Listen on the go','Walking or on the train · finishes the day','openListen()',has('walk'));
+ h+='<div class="pl-or">'+(has('walk')?'Extra, only if you like':'Or at home')+'</div>';
  h+=planRowHTML(3,'ears','Ears · Scale degrees',dgPlanSub(),'openDegFromPlan()',has('ears'));
  h+=l?planRowHTML(6,'voice','Voice · '+l.t,(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':''),'startSession(\''+id+'\')',has('voice'))
      :planRowHTML(5,'voice','Voice · Daily review','10 scored trials','openQuick()',has('voice'));
  if(stp.includes('harm'))h+=planRowHTML(3,'harm','Inside harmony · Pick it out','One run','openVoiceX()',has('harm'));
  h+='</section>';
  if(l){const m=moduleOf(id),cp=moduleCp(m);if(cp&&cp.id!==id&&canChallenge(cp.id)&&!isMastered(cp.id))h+='<button class="cta-sec purple" onclick="openLesson(\''+cp.id+'\')">Already solid on Module '+m.n+'? Test out</button>';}
- h+=listenTodayHTML()+benchTodayHTML()+offerHTML(P,t)+weekHTML(P,t)+ladderHTML();
+ h+=ckTodayHTML()+benchTodayHTML()+offerHTML(P,t)+weekHTML(P,t)+ladderHTML();
  return h;
 }
 /* Practice calendar: the last 12 weeks, Monday-first columns, one hue (practised) on a neutral
@@ -3493,7 +3617,7 @@ function renderProg(){
  MODULES.forEach(m=>m.lessons.forEach(l=>{if(l.cp)cps.push(l);}));
  let h=headHTML(M.days.length+' practice day'+(M.days.length===1?'':'s')+' so far','Progress');
  h+='<div class="kpis"><div class="kpi"><div class="kpi-v">'+curStreak()+'</div><div class="kpi-l">Day streak</div></div><div class="kpi"><div class="kpi-v">'+(M.best||0)+'</div><div class="kpi-l">Best streak</div></div><div class="kpi"><div class="kpi-v">'+doneL+'<span>/'+totL+'</span></div><div class="kpi-l">Lessons</div></div></div>';
- h+=calendarHTML(M);
+ h+=ckProgHTML()+calendarHTML(M);
  h+='<section class="card"><div class="card-eyebrow"><span>Modules</span><span>'+doneL+' of '+totL+' lessons</span></div>';
  MODULES.forEach(m=>{const p=moduleProgress(m),locked=statusOf(m.lessons[0].id)==='locked'&&p.done===0,state=p.done===p.tot?'done':(locked?'lock':'ring');
   h+='<button class="pm" onclick="go('+m.n+')">'+rmNode(state,String(m.n),p.done,p.tot)+'<span class="pm-t"><span class="pm-name">'+m.t+'</span><span class="meter" aria-hidden="true"><i style="width:'+Math.round(p.done/p.tot*100)+'%"></i></span></span><span class="pm-c">'+p.done+'/'+p.tot+'</span></button>';});
@@ -3584,6 +3708,7 @@ function mergeLessons(a,b){
   else if(k==='__ear'||k==='__deg'||k==='__chd'||k==='__vx')o[k]=mergeRuns(x,y,own);
   else if(k==='__tb')o[k]=Object.assign(mgFill(x,y),{log:mgById(mgO(x).log,y.log,120)});
   else if(k==='__att')o[k]=Object.assign(mgFill(x,y),{log:mgById(mgO(x).log,y.log,ATT_CAP)});
+  else if(k==='__chk')o[k]=Object.assign(mgFill(x,y),{runs:mgById(mgO(x).runs,y.runs,200)});
   else if(k==='__bench'){const tk=mgA(mgO(x).takes);o[k]=Object.assign(mgFill(x,y),{takes:mgById(tk,y.takes)});if(!tk.length&&y.key!=null)o[k].key=y.key;}
   else if(k.slice(0,2)==='__')o[k]=mgFill(x,y);
   else o[k]=mergeLesson(mgO(x),y);});
@@ -3627,6 +3752,8 @@ function ghGuard(remoteDays,phoneDays){return remoteDays>=3&&phoneDays<remoteDay
 /* pure (reads S): today's plan rows as the Today screen titles them; minutes as Today's timer uses them */
 function todoItems(P,day){
  const id=nextLessonId(),l=id&&lessonById(id),r=P.done[day],has=x=>!!(r&&r.s.includes(x));
+ /* v71: the walk is one item and finishes the day. The home steps show only once one of them has been started. */
+ if(has('walk')||!has('ears')&&!has('voice')&&!has('harm'))return [{t:'Walk · Listen on the go',sub:'Finishes the day. Or at home: Ears, then Voice',min:10,done:has('walk')}];
  const it=[{t:'Ears · Scale degrees',sub:dgPlanSub(),min:3,done:has('ears')}];
  it.push(l?{t:'Voice · '+l.t,sub:(l.cp?'Checkpoint':'Lesson '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':''),min:6,done:has('voice')}
           :{t:'Voice · Daily review',sub:'10 scored trials',min:5,done:has('voice')});
@@ -3635,7 +3762,7 @@ function todoItems(P,day){
 }
 /* pure: practice days (meta().days) this Monday–Sunday; aim = the plan's weekly goal in days */
 function todoWeek(days,goal,day){const ws=weekStartOf(day),we=addDays(ws,6),d=(days||[]).filter(k=>k>=ws&&k<=we).sort();return {n:d.length,aim:goal,days:d};}
-function todoData(now){now=now||new Date();const day=dstr(now),P=plan();return {todo:{at:now.toISOString(),day:day,items:todoItems(P,day),week:Object.assign(todoWeek(Object.keys(P.done||{}).filter(k=>dayCounts(P.done[k])),P.goal,day),{full:weekInfo(P,weekStartOf(day),day).full,earsOnly:earsOnlyRun(P,day)})}};}   // counted days (ears-only included), as Harmony's This week card counts them; full + earsOnly ride along for the Today hub
+function todoData(now){now=now||new Date();const day=dstr(now),P=plan();return {todo:{at:now.toISOString(),day:day,items:todoItems(P,day),week:Object.assign(todoWeek(Object.keys(P.done||{}).filter(k=>dayCounts(P.done[k])),P.goal,day),{full:weekInfo(P,weekStartOf(day),day).full,earsOnly:dayDone(P.done[day])?0:earsOnlyRun(P,day)})}};}   // counted days (ears-only included), as Harmony's This week card counts them; full + earsOnly ride along for the Today hub
 /* network */
 function ghCfg(){try{return JSON.parse(localStorage.getItem(GHK))||{};}catch(e){return {};}}
 function ghOn(){const g=ghCfg();return !!(g.owner&&g.repo&&g.token)&&!ghPublicRepo(g.repo);}

@@ -100,7 +100,8 @@ const EXPOSE = [
   'belowOf', 'belowLine', 'harmOf', 'rowRunOk', 'setPart',
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
-  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'ladderMsg', 'ladderHTML', 'lsOpts', 'lsMixHTML', 'dgMissPlan', 'dgMissHTML', 'dgPlayMiss', 'dgAgain', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'listenTodayHTML', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'dgLearnRows', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'ladderHTML', 'lsOpts', 'lsMixHTML', 'dgMissPlan', 'dgMissHTML', 'dgPlayMiss', 'dgAgain', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'skillLadder', 'setSkill', 'dayDone', 'ckPassed', 'ckLevel', 'ckDue', 'ckDeck', 'ckMark', 'ckMsg', 'ckWeak', 'ckResultHTML', 'ckTodayHTML', 'ckProgHTML', 'openCheck', 'startCK', 'ckAnswer', 'stopCK', 'closeDetail', 'findRound', 'finishLearnDG', 'lsCheck', 'CK_ZONES',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
   'curNotes', 'setSong', 'MODULES', 'SONGS', 'FLAT', 'TS'
@@ -108,7 +109,7 @@ const EXPOSE = [
 const wrapper = new Function(
   'with(this){\n' + js +
   '\n;return {' + EXPOSE.join(',') +
-  ',getDg:function(){return {key:dgKey,lights:dgLights.length,level:dgLevel,learn:dgLearn,state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
+  ',getCk:function(){return {active:ckActive,state:ckState,i:ckI,qs:ckQs,lv:ckLv};},setLs:function(a,armed){lsAudio=a;lsArmed=armed;},getArmed:function(){return lsArmed;},getDg:function(){return {key:dgKey,lights:dgLights.length,level:dgLevel,learn:dgLearn,state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
 );
 let A;
 try { A = wrapper.call(sandbox); }
@@ -983,10 +984,9 @@ console.log('\n▸ Scale degrees: do-or-sol start, learn mode, on-screen guide')
   const saved = A.getS();
   A.setS({ __deg: { best: { '1': 3 }, runs: [{ d: 'x', k: '1', n: 3 }] } });
   const E = A.degStore(); ok(E.learn && E.learn.runs.length === 0 && E.best['1'] === 3, 'older saved data gains a learn log, streak bests kept');
-  eq(A.dgLearnRows(), '', 'no learn sessions: no learn rows on Progress');
   A.etRecord(E.learn, '0', 6, 'a'); A.etRecord(E.learn, '0', 9, 'b');
   const card = A.earProgHTML();
-  ok(card.includes('Start') && card.includes('learn · last 9/10') && card.includes('>9/10<') && card.includes('2 sessions'), 'Progress card shows the Start level and learn sessions out of 10');
+  ok(card.includes('Start') && !card.includes('learn · last 9/10') && A.degStore().learn.runs.length === 2, 'v71: Learn sessions are saved but no longer shown as scores');
   const hist = A.etHistoryHTML(E.learn, '0', 9, 'Learn · Start', 10);
   ok(/height:60%/.test(hist) && /height:90%/.test(hist), 'learn chart is scaled out of 10, not to the best');
   A.setS(saved);
@@ -1051,11 +1051,11 @@ console.log('\n▸ Today: 10-minute plan, weekly goal, forgiving messages, ear l
   const L = { runs: [{ k: '0', n: 8 }, { k: '0', n: 10 }, { k: '1', n: 6 }, { k: '1', n: 8 }] };
   const E = A.earLadder(L);
   eq(E.passed.join(), 'true,false,false,false', 'Start passed in one key, Level 1 not yet');
-  eq(E.level, 1, 'current rung is Level 1'); eq(E.recent.join(), '6,8', '…with its last two scores');
+  eq(E.level, 1, 'current rung is Level 1'); 
   // the page
   const saved = A.getS(); A.setS({});
   let h = A.renderToday();
-  ok(h.includes('Your 10 minutes') && h.includes('Ears · Scale degrees') && h.includes('Voice · Land the Note') && !h.includes('Pick it out'), 'Today: 10-minute plan with ears + voice');
+  ok(h.includes('Your 10 minutes') && h.includes('Walk · Listen on the go') && h.includes('Or at home') && h.includes('Ears · Scale degrees') && h.includes('Voice · Land the Note') && !h.includes('Pick it out'), 'Today: the walk, or ears + voice at home');
   ok(h.includes('This week') && h.includes('Your ear') && !/day streak/.test(h), 'weekly goal and ear ladder shown; no streak badge');
   A.plan().mins = 15; h = A.renderToday(); ok(h.includes('Inside harmony · Pick it out'), '15 minutes shows the third step');
   A.plan().mins = 10; A.planTick('ears'); A.planTick('voice'); h = A.renderToday(); ok(h.includes('Done for today'), 'both steps ticked: done for today');
@@ -1089,6 +1089,7 @@ console.log('\n▸ Monthly check-in: same line, same key, every 4 weeks');
   const col = A.classifyHarmony(w, sing((x) => x.mel)); ok(col.pct === 0 && col.collapse === 10, 'singing the tune scores 0% with every note a slip');
   const saved = A.getS();
   A.setS({ __meta: { streak: 0, best: 0, last: '', quick: 0, days: ['2026-11-20', '2026-11-21', '2026-11-22'] } });
+  eq(A.benchTodayHTML(), '', 'v71: not offered on Today before the thirds step'); A.getS().__skill = { follow: 'x', find: 'x' }; A.getS().__chk = { runs: [0, 0, 1, 1].map((l) => ({ d: 'x', l, n: 16, z: {} })) };
   ok(A.benchTodayHTML().includes('Monthly check-in') && A.benchTodayHTML().includes('starting point'), 'Today offers the first check-in once there are 3 practice days');
   A.bench().takes.push({ id: 'x', d: A.todayStr(), pct: 40, collapse: 2, audio: false });
   eq(A.benchTodayHTML(), '', 'just done: Today shows nothing');
@@ -1233,7 +1234,7 @@ console.log('\n▸ Listen on the go: a track you can follow without looking');
   ok(fol.every((x) => x.ev.filter((e) => e.type === 'tone').every((e) => e.semi >= -9 && e.semi <= 5)) && echo.every((x) => x.ev.every((e) => e.semi >= -9 && e.semi <= 5)), 'every sung note stays inside the voice range');
   ok(!A.lsMixHTML(10).includes('Pick it out') && A.lsMixHTML(10).includes('Follow the note'), 'the Listen screen lists Follow the note, not Pick it out');
   ok(A.LS_SLOT.start >= 5.7 && A.LS_SLOT.deg >= 4.3 && A.LS_SLOT.echo >= 4.1 && A.LS_SLOT.follow >= 4.9 && A.LS_SLOT.outro >= 2.5, 'each spoken intro fits its slot (clip lengths measured)');
-  ok(A.listenTodayHTML().includes('openListen()'), 'Today offers it');
+  ok(A.renderToday().includes('openListen()'), 'Today offers it');
 }
 
 /* ================================================================ */
@@ -1332,7 +1333,7 @@ async function ghTests() {
   eq(JSON.stringify(T.week), JSON.stringify({ n: 4, aim: 4, days: ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'], full: 2, earsOnly: 2 }), 'week: counted days Mon–Sun (ears-only included, as Harmony’s This week card), full-plan days and the ears-only run ride along');
   eq(A.todoData(new Date(2026, 11, 14, 8)).todo.week.n, 0, 'a new Monday starts the week at 0');
   A.getS().__plan.mins = 10;
-  eq(A.todoData(new Date(2026, 11, 10, 9)).todo.items.length, 2, '10-minute plan: two items');
+  eq(A.todoData(new Date(2026, 11, 10, 9)).todo.items.length, 2, '10-minute plan at home: two items');
   const now = A.todoData(), html = A.renderToday();
   ok(now.todo.items.every((x) => html.includes(x.t)), 'every todo title appears on the real Today screen');
   // hash: ignores the backup timestamp, changes with the date
@@ -1459,7 +1460,7 @@ console.log('\n▸ Today: the Ears step opens with the settings last used');
 {
   const saved = A.getS(), day = A.todayStr();
   const passed0 = { best: { 0: 9 }, runs: [{ d: 'a', k: '0', n: 9 }, { d: 'b', k: '0', n: 9 }] };
-  const row = () => A.todoItems(A.plan(), day)[0].sub;
+  const row = () => { A.plan().done[day] = { s: ['voice'], n: 2 }; return A.todoItems(A.plan(), day)[0].sub; };   // a home step started: the home rows are sent
   A.setS({ __deg: { best: {}, runs: [], learn: passed0 } });
   eq(JSON.stringify(A.dgPlanPref()), JSON.stringify({ l: 1, m: false, learn: true, gap: false }), 'nothing saved yet: the ladder level, one key');
   A.setS({ __deg: { best: {}, runs: [], learn: passed0, pref: { l: 0, m: true, learn: false, gap: true } } });
@@ -1475,31 +1476,103 @@ console.log('\n▸ Today: the Ears step opens with the settings last used');
 }
 
 /* ================================================================ */
-/*  v66 — THE EAR LADDER COUNTS NEW-KEY SESSIONS                     */
+/*  v71 — FIVE-STEP LADDER, WEEKLY EAR CHECK, THE WALK FINISHES THE DAY */
 /* ================================================================ */
-console.log('\n▸ Ear ladder: new-key sessions count, with their own tick');
+console.log('\n▸ The ladder: five skills, not drill scores');
 {
-  const R = (s) => ({ best: {}, runs: s ? s.split(' ').map((x) => { const p = x.split(':'); return { d: 'x', k: p[0], n: +p[1] }; }) : [] });
-  const L = (s) => A.earLadder(R(s)), M = (s) => A.ladderMsg(L(s));
-  let E = L('0k:8 0k:9'); ok(E.passed[0] && E.keys[0] && E.level === 1, 'two new-key sessions at 8+ pass the level and earn its tick');
-  E = L('0:8 0:9'); ok(E.passed[0] && !E.keys[0], 'one-key sessions pass the level without the tick');
-  E = L('0:8 0k:9'); ok(!E.passed[0] && !E.keys[0], 'one of each is not two in a row');
-  E = L('0:8 0k:3 0:9'); ok(E.passed[0], 'a poor new-key session in between never costs a one-key pass');
-  E = L('0k:8 0k:9 0k:2 0:1'); ok(E.passed[0] && E.keys[0], 'once earned, both stay');
-  // the owner's own shape on 29 Dec: three levels passed in one key, new-key work under way
-  const own = '1:8 2:8 0:9 1:9 2:9 0:10 0k:10 1k:8 0k:6 0k:8';
-  E = L(own); ok(E.passed.join() === 'true,true,true,false' && E.keys.join() === 'false,false,false,false' && E.level === 3, 'nothing already passed is lost');
-  ok(/^Start with new keys/.test(M(own)) && M(own).includes('last two: 6, 8.'), 'after a new-key session the line is about new keys, with those scores');
-  ok(/^Start is passed with new keys. Next: Level 1 with new keys/.test(M(own + ' 0k:9')), 'one more 8+ and it points to the next level');
-  ok(/^Start is passed with new keys. Next: Level 2/.test(M('1k:8 1k:8 0k:8 0k:8')), 'the next level skips one that already has the tick');
-  ok(/^Level 3: two Learn/.test(M(own + ' 3:4')) && M(own + ' 3:4').includes('last one: 4.'), 'after a one-key session the line is about the current rung');
-  ok(/turn on “New key every round” at Start/.test(M('0:8 0:8 1:8 1:8 2:8 2:8 3:8 3:8')), 'all passed in one key: new keys next');
-  ok(/All four passed with new keys/.test(M('0k:8 0k:8 1k:8 1k:8 2k:8 2k:8 3k:8 3k:8')), 'all passed with new keys: Streak');
-  const saved = A.getS();
-  A.setS({ __deg: { best: {}, runs: [], learn: R(own + ' 0k:9') } }); let h = A.ladderHTML();
-  ok(h.includes('3 of 4 levels passed · 1 with new keys') && h.split('lad-k').length === 2, 'card: the count, and one tick on Start only');
-  A.setS({}); h = A.ladderHTML(); ok(h.includes('>0 of 4 levels passed<') && !h.includes('lad-k'), 'a beginner sees nothing about new keys');
+  const saved = A.getS(), chk = (l, ...n) => n.map((x) => ({ d: 'x', l, n: x, z: {} }));
+  // old Learn scores do not count any more, but still give a new phone its drill level
+  const R = (s) => ({ best: {}, runs: s.split(' ').map((x) => { const p = x.split(':'); return { d: 'x', k: p[0], n: +p[1] }; }) });
+  ok(A.earLadder(R('0k:8 0k:9')).passed[0] && !A.earLadder(R('0:8 0k:9')).passed[0], 'old ladder: one-key and new-key sessions are still not mixed');
+  A.setS({ __deg: { best: {}, runs: [], learn: R('0:10 0:10 1:9 1:9 2:9 2:9') } });
+  eq(JSON.stringify(A.skillLadder()), JSON.stringify({ passed: [false, false, false, false, false], cur: 0 }), 'old one-key passes do not flatter: step 1 of 5');
+  let h = A.ladderHTML(); ok(h.includes('0 of 5 steps passed') && h.includes('now: follow a note') && h.split('This feels easy now').length === 2 && !h.includes('>Undo<'), 'card: step 1 is current, with one button');
+  A.setSkill('follow', true); eq(A.skillLadder().cur, 1, '"This feels easy now" moves to step 2');
+  h = A.ladderHTML(); ok(h.includes("setSkill('find',true)") && h.includes("setSkill('follow',false)"), '…step 2 has the button now, step 1 an Undo');
+  A.setSkill('find', true); h = A.ladderHTML(); ok(A.skillLadder().cur === 2 && h.includes("setSkill('find',false)") && !h.includes("setSkill('follow',false)") && !h.includes('This feels easy now'), 'steps 3 on have no button; only the latest hand-ticked step can be undone');
+  A.setSkill('find', false); eq(A.skillLadder().cur, 1, 'Undo goes back');
+  A.setSkill('find', true); A.getS().__chk = { runs: chk(0, 16) }; eq(A.skillLadder().cur, 2, 'one check at 15+ is not enough'); ok(A.ladderHTML().includes('Last: 16.'), '…the row shows the last score');
+  A.getS().__chk = { runs: chk(0, 15, 15) }; eq(A.skillLadder().cur, 3, 'two in a row pass do or sol');
+  A.getS().__chk = { runs: chk(0, 15, 15, 3).concat(chk(1, 15, 14, 15)) }; eq(A.skillLadder().cur, 3, 'a pass stays; 15, 14, 15 is not two in a row');
+  A.getS().__chk = { runs: chk(0, 15, 15).concat(chk(1, 15, 18)) }; eq(A.skillLadder().cur, 4, 'then do, mi or sol');
+  A.getS()['2.2'] = { mastered: false, stds: { 0: true } }; eq(A.skillLadder().cur, 4, 'the steady-root standard alone does not pass the third');
+  A.getS()['2.2'].stds[1] = true; eq(A.skillLadder().cur, 5, 'random roots passes it'); ok(A.ladderHTML().includes('5 of 5 steps passed'), 'all five');
   A.setS(saved);
+}
+
+console.log('\n▸ Weekly ear check: the same balanced test, no answers until the end');
+{
+  let seed = 5; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  for (const l of [0, 1]) {
+    const ds = Array.from({ length: 60 }, () => A.ckDeck(l, rnd)), ch = A.DG_LEVELS[l].choices, per = 18 / (ch.length * 3);
+    ok(ds.every((q) => q.length === 18 && ch.every((d) => [0, 1, 2].every((z) => q.filter((x) => x.d === d && x.z === z).length === per))), 'level ' + l + ': 18 questions, every note ' + per + ' times in low, middle and high keys');
+    ok(ds.every((q) => q.every((x, i) => A.CK_ZONES[x.z].includes(x.k) && (!i || x.k !== q[i - 1].k))), '…each key in its zone, never the same key twice in a row');
+    ok(ds.every((q) => ch.every((d) => [0, 1, 2].every((z) => new Set(q.filter((x) => x.d === d && x.z === z).map((x) => x.k)).size === per))), '…and no question asked twice');
+  }
+  eq(A.CK_ZONES.map((z) => A.keyName(z[0]) + '–' + A.keyName(z[3])).join(), 'F–A♭,A–C,D♭–E', 'low, middle and high cover all 12 keys');
+  const due = (d, t) => A.ckDue([{ d }], t);
+  ok(A.ckDue([], '2026-12-30') && !due('2026-12-28', '2027-01-03') && due('2027-01-03', '2027-01-04'), 'one check a week, Monday to Sunday');
+  const r = (...n) => n.map((x) => ({ l: 0, n: x })), M = A.ckMsg;
+  ok(/starting point.*about 9\./.test(M(r(10))) && /about 6\./.test(M([{ l: 1, n: 8 }])), 'first check: a starting point, and what guessing would get');
+  ok(/About the same as last time \(10\)/.test(M(r(10, 13))) && /About the same/.test(M(r(10, 7))), 'a change of 3 is not called progress or a slip');
+  ok(/^Up 4 /.test(M(r(10, 14))) && /^Down 4 .*normal/.test(M(r(14, 10))), 'a change of 4 is');
+  ok(/Do that again/.test(M(r(10, 15))) && /step passed.*adds mi/.test(M(r(15, 15))), '15 once, then twice');
+  ok(/starting point/.test(M(r(15, 15).concat([{ l: 1, n: 7 }]))), 'the first check with mi is a new starting point, not a drop');
+  ok(![r(3), r(14, 2)].some((x) => /fail|bad|poor|worse/i.test(M(x))), 'no scolding words');
+  const z = (a, b) => ({ l: 0, d: 'x', n: 1, z: { do: a, sol: b } });
+  let w = A.ckWeak([z([3, 2, 2], [1, 2, 3]), z([3, 3, 3], [0, 2, 3])], 0); eq([w.nm, w.z, w.n, w.of].join(), 'sol,0,1,6', 'weakest spot is added up over the last checks');
+  eq(A.ckWeak([z([3, 3, 3], [3, 3, 3])], 0), null, 'nothing missed: no weakest spot');
+
+  // a whole run
+  const saved = A.getS(), st0 = sandbox.setTimeout, ct0 = sandbox.clearTimeout;
+  let q = [], id = 0; sandbox.setTimeout = (f, ms) => { q.push({ id: ++id, f, ms }); return id; }; sandbox.clearTimeout = (i) => { q = q.filter((x) => x.id !== i); };
+  const fire = (ms) => { const d = q.filter((x) => x.ms <= ms); q = q.filter((x) => x.ms > ms); d.forEach((x) => x.f()); };
+  A.setS({}); ok(A.ckTodayHTML().includes('starting point'), 'Today offers the first one');
+  A.openCheck(); q = []; A.startCK(); let c = A.getCk();
+  ok(c.active && q.some((x) => x.ms === 5150), 'the note comes 3 s after the chords, every time');
+  A.ckAnswer(c.qs[0].d); eq(A.getCk().i, 0, 'no answer before the note');
+  A.stopCK(); ok(q.length === 0 && !A.getS().__chk && !A.getS().__att, 'Stop saves nothing and leaves no sound waiting');
+  A.startCK(); A.closeDetail(); ok(!A.getCk().active && !q.some((x) => x.ms === 5150), 'closing the screen stops it too');
+  A.openCheck(); q = []; A.startCK(); c = A.getCk();
+  for (let i = 0; i < 18; i++) { const d = c.qs[i]; fire(5150); A.ckAnswer(d.d === 7 && d.z === 0 ? 0 : d.d); if (i < 17) { eq(A.getS().__att, undefined, 'question ' + (i + 1) + ': nothing recorded yet'); fire(900); } }
+  const S = A.getS(), run = S.__chk.runs[0];
+  ok(S.__chk.runs.length === 1 && run.n === 15 && run.l === 0 && run.d === A.todayStr() && JSON.stringify(run.z.sol) === '[0,3,3]' && JSON.stringify(run.z.do) === '[3,3,3]', 'result: 15 of 18, all three misses on sol in low keys');
+  ok(S.__att.log.length === 18 && S.__att.log.every((x) => x.x === 'chk' && x.l === '0' && ['do', 'sol'].includes(x.q)) && S.__att.log.filter((x) => !x.ok).every((x) => x.q === 'sol' && x.a === 'do'), 'all 18 answers go to the weekly log');
+  ok(S.__plan.done[A.todayStr()].s.join() === 'ears', 'it counts as the Ears step');
+  eq(A.ckTodayHTML(), '', 'done for the week: the card goes'); A.startCK(); ok(!A.getCk().active, '…and it cannot be started again');
+  const h2 = A.ckProgHTML(); ok(h2.includes('15 of 18') && h2.includes('sol in low keys') && h2.includes('0 of 3') && !h2.includes('openCheck'), 'Progress shows the score, the table and the weakest spot');
+  const m = A.mergeLessons({ __chk: { runs: [{ id: 'a', d: '2026-12-30', l: 0, n: 9 }] } }, { __chk: { runs: [{ id: 'a', d: '2026-12-30', l: 0, n: 9 }, { id: 'b', d: '2026-12-21', l: 0, n: 8 }] }, __skill: { follow: 'x' } });
+  ok(m.__chk.runs.map((x) => x.id).join() === 'b,a' && m.__skill.follow === 'x', 'restore joins checks by id, in date order, and keeps the hand-ticked steps');
+  // Learn has no score
+  A.setS({}); A.degStore(); A.finishLearnDG(); ok(A.getS().__deg.learn.runs.length === 1, 'Learn sessions are still saved');
+  sandbox.setTimeout = st0; sandbox.clearTimeout = ct0; A.setS(saved);
+}
+
+console.log('\n▸ The walking track finishes the day');
+{
+  const saved = A.getS(), t = A.todayStr(), W = { s: ['walk'], n: 2 }, now = new Date();
+  A.setS({});
+  let T = A.todoData(now).todo; ok(T.items.length === 1 && T.items[0].t === 'Walk · Listen on the go' && !T.items[0].done && T.items[0].sub.length <= 80, 'nothing done: the Today app gets one item, the walk (or at home)');
+  const a = { duration: 100, currentTime: 79 }; A.setLs(a, true); A.lsCheck(); ok(!A.getS().__plan.done[t], '79% heard: not yet');
+  a.currentTime = 80; A.setLs(a, false); A.lsCheck(); ok(!A.getS().__plan.done[t], 'a track left at its end from another day cannot tick today');
+  A.setLs(a, true); A.lsCheck(); ok(A.dayDone(A.getS().__plan.done[t]) && !A.getArmed(), '80% heard after pressing Play: the day is done');
+  let h = A.renderToday(); ok(h.includes('Done for today') && h.includes('1 of 4 this week') && h.includes('Extra, only if you like'), 'Harmony says so, and the home steps become extra');
+  T = A.todoData(now).todo; ok(T.items.length === 1 && T.items.every((x) => x.done) && T.week.n === 1 && h.includes(T.items[0].t), 'the Today app gets a finished day that counts for the week');
+  A.setS({}); A.planTick('voice'); T = A.todoData(now).todo; eq(T.items.map((x) => x.done).join(), 'false,true', 'started at home: Ears and Voice are sent instead');
+  A.planTick('ears'); ok(A.todoData(now).todo.items.every((x) => x.done), 'both done at home finishes the day too');
+  ok(!A.dayComplete(W) && !A.dayDone({ s: ['ears'], n: 2 }), 'a walk is not a full home plan, and the ears drill alone does not finish a day');
+  // ears-only watch: still counts walks, never on a finished day
+  const done = {}; [1, 2, 3].forEach((i) => { done[A.addDays(t, -i)] = W; });
+  A.setS({ __plan: { mins: 10, goal: 4, since: '2026-01-01', snooze: '', done } });
+  ok(A.earsOnlyRun(A.plan(), t) === 3 && /add the Voice lesson/.test(A.planStatus(A.plan(), [], t + '').msg + A.planStatus(A.plan(), [A.addDays(t, -1)], t).msg), 'after 3 walks in a row it still suggests a Voice lesson');
+  A.planTick('walk'); ok(A.todoData(now).todo.week.earsOnly === 0 && !/Voice/.test(A.planStatus(A.plan(), [A.addDays(t, -1)], t).msg), '…but says nothing once today is done');
+  // the track follows the ladder
+  A.setS({}); let o = A.lsOpts(); const k1 = o.key; ok(!o.find && A.listenPlan(10, o).some((x) => x.kind === 'follow') && !A.listenPlan(10, o).some((x) => x.kind === 'find'), 'step 1: Follow the note');
+  A.setSkill('follow', true); o = A.lsOpts(); const p = A.listenPlan(10, o), f = p.filter((x) => x.kind === 'find');
+  ok(o.find && o.key !== k1 && f.length >= 7 && !p.some((x) => x.kind === 'follow') && A.lsMixHTML(10).includes('Find the note'), 'step 2: Find the note, and an old track is dropped');
+  ok(f.every((x) => { const c = x.ev.filter((e) => e.type === 'clip'), ck = x.ev.filter((e) => e.role === 'check'), qs = x.ev.filter((e) => e.role === 'q'); return c.map((e) => e.id).join() === 'sol,do' && ck[0].semi - ck[1].semi === 7 && [0, 1].every((i) => ck[i].t - c[i].t >= 3.5 && qs[i * 2].t + qs[i * 2].d <= c[i].t && qs[i * 2 + 1].semi - qs[i * 2].semi === 7); }), 'find: both notes, the name, 3 s to hum, then that note alone');
+  ok([5, 10, 15].every((m) => { const s = A.listenPlan(m, o), tot = A.lsTotal(s); return tot >= m * 60 && tot <= m * 60 + 30 && s.every((x) => x.ev.every((e) => e.t >= 0 && e.t + (e.d || 0) <= x.dur + 1e-9)); }), 'find tracks keep their length and nothing spills over');
+  A.setLs(null, false); A.setS(saved);
 }
 
 /* ================================================================ */
