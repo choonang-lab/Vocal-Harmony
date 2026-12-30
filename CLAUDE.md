@@ -45,7 +45,7 @@ only as an offline validation harness (see Testing), never at runtime.
   innerHTML. Views: `today` (landing — next lesson + one-tap `startSession`), `path` (the module
   roadmap; a numeric view maps here with that module expanded), `setup`, `room` (Practice tab),
   `ref`, `prog`, `more`. **Today (v50) is a daily plan** (`renderToday`, `S.__plan`): steps tick via `planTick`
-  ('walk' | 'ears' | 'voice' | 'harm'). A new practice path that should count must call `planTick` too —
+  ('walk' | 'ears' | 'voice' | 'harm' | 'mins'). A new practice path that should count must call `planTick` too —
   `markDayActive()` only ticks 'voice' when a lesson is open (`curId`). Navigation is the bottom `#tabbar` (`renderNav`): Today,
   Path, Practice, Progress, More. **More (v61, `renderMore`)** holds the range check, Reference, GitHub backup, backup
   file, theme and (last) Reset: the same order and words as the owner's other apps (`~/app-kit/DESIGN.md`, Layout
@@ -75,6 +75,14 @@ only as an offline validation harness (see Testing), never at runtime.
 - **A finished walk finishes the day (v71):** `planTick('walk')` → `dayDone`. `dayComplete` stays strict (ears + voice at home).
 - **Today is the only plan (v72).** Practice is extras: add a drill to `practiceDrills()` with the ladder step it fits, never an order,
   a total time or another "daily" anything.
+- **Finishing a lesson (v73, owner approved 30 Dec 2026):** once every standard the app scores is ticked, the footer shows one "Finish
+  lesson" button (`gateStds`, `readyToFinish`). `advice:[i]` on a lesson marks a standard that only says "check it by listening back": shown,
+  never needed. Never list a skill the app can't score there; it stays a hand tick. Checkpoints keep their recording rule.
+- **Any 10 minutes finishes the day (v73):** `S.__use.secs[day]` reaching `plan().mins` gives the 'mins' tick (`dayDone`). `useClock` runs each
+  second and must keep going while the owner sings without tapping (voice in the mic counts as being there). The walking track is timed by
+  `lsHeard` only, so its time is never counted twice. The clock saves with `useKeep()`, not `persist()`, which would upload every few seconds.
+- **Visit log (v73):** `S.__use.visits`, read by Claude in the monthly review, no screen. **A new drill must set `usScr` when it opens and be
+  added to `useCounts`**, or its minutes don't count. `markDayActive(true)` = not a scored attempt, so no run is logged.
 - **Answer log (v63):** every answer calls `attLog(drill, row)` (S.__att.log, cap 1000). A new drill or answer
   path must log too, or the weekly review can't see it.
 - **Drill timer (v56):** every drill/lesson open starts the header countdown (`startDTimer`); a new

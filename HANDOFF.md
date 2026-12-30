@@ -24,7 +24,7 @@ Owner approved these three in the Guitar Trainer session on 30 Dec as an excepti
   with `usScr`: a new drill must set it and be added to `useCounts`. `markDayActive(true)` = not a scored attempt.
 - todo.json, same shape: subs carry "4 of 10 min so far"; a day finished by minutes is one done item, "Practice in the app". Merge line added.
 - Harness 795, mutation-tested (18 caught). NOT checked on the iPhone: the clock while singing, the screen staying awake, the track when locked.
-- CLAUDE.md not updated for v73 (another session asked for it; waiting for the owner's own OK).
+- CLAUDE.md has the three rules (owner's OK, 30 Dec).
 
 ## What changed this session (v71 → v72) — one plan, not three
 Owner was confused: Practice still showed a 12-minute routine, a 5-minute daily review and a 30–40 minute session beside Today's 10 minutes.
