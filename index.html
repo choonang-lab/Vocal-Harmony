@@ -382,6 +382,10 @@ div.ls{cursor:default;}
 .d-foot{position:sticky;bottom:0;z-index:5;margin:20px -18px 0;padding:12px 18px calc(env(safe-area-inset-bottom) + 14px);background:var(--surface);border-top:1px solid var(--border);}
 .d-foot .master-btn{margin-top:0;min-height:52px;border-radius:14px;}
 .d-foot .gate-hint{margin-top:8px;}
+.d-foot .gate-hint.fin{margin:0 0 8px;color:var(--text2);}
+.item-opt{font-size:0.78rem;color:var(--muted);margin-top:3px;}
+.us-line{margin-top:12px;}
+.us-line .bar{flex:none;width:100%;margin-bottom:7px;}
 .d-foot .unmark{margin-top:8px;}
 .master-btn.notready{color:var(--muted);}
 .check{border-radius:7px;}
@@ -692,7 +696,7 @@ window.__getTheme=function(){return p;};})();
 <div class="storage-banner" id="sb">Browser storage unavailable — progress won't save this session.</div>
 <main class="wrap" id="main"></main>
 <!-- build marker (bump with sw.js CACHE); shown at the bottom of Today and More -->
-<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v72</span></p></template>
+<template id="buildMark"><p class="build-mark">Harmony Path · build <span title="build">v73</span></p></template>
 <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
 <div class="scrim" id="scrim" onclick="closeDetail()"></div>
 <div class="detail" id="detail"><div class="d-close"><button class="icon-btn" onclick="closeDetail()" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span id="dCrumb">Lesson</span><span class="d-timer" id="dTimer" role="timer" aria-live="off" hidden></span></div><div class="d-body" id="dBody"></div></div>
@@ -703,7 +707,7 @@ const MODULES=[
 {n:1,t:'Hear & Hold a Note',g:'Harmony is mostly the skill of not being pulled onto someone else’s note. Before you sing different notes, you learn to hold your own note rock-steady while hearing something else. Everything later is built on this.',lessons:[
  {id:'1.1',t:'Land the Note',f:'Hit a played pitch instantly — no scooping up to it.',time:'~10 min',covers:'Pitch accuracy',tool:'tone',
   tasks:['Play a note in your comfortable range with the tone player. Sing it on “ooh” and hold for a slow count of 8.','Record yourself on your phone and listen back: did you start under the note and slide up? Most beginners scoop — aim to land dead-on instantly.','Repeat on five different roots, low and high.'],
-  stds:['You land on the played note instantly, without sliding up to it.','You can hold it for 8 counts without drifting.','You verified this by listening back to a recording — not just by feel.'],
+  stds:['You land on the played note instantly, without sliding up to it.','You can hold it for 8 counts without drifting.','You verified this by listening back to a recording — not just by feel.'],advice:[2],
   auto:{checks:[{kind:'hold8',requireClean:true,minLock:7,need:3,stds:[0,1]}]}},
  {id:'1.2',t:'Hold Against the Drone',f:'Sustain your note while the same note drones underneath.',time:'~10 min',covers:'Stability',tool:'tone',
   tasks:['Start the drone. Sing the same note and hold 8 counts. When you are perfectly in tune the two voices fuse — learn that fused sound.','If you hear a slow “wah-wah-wah” beating, you are slightly off. Nudge your pitch until the beating stops.','Three holds per session, recorded once.'],
@@ -1111,7 +1115,7 @@ function loopPitch(){
  pdAnalyser.getFloatTimeDomainData(pdBuf);
  const hz=autoCorrelate(pdBuf,ac().sampleRate,pdHold>0?0.2:0.32);
  if(hz>0){
-  pdSmooth=pdSmooth?pdSmooth*0.75+hz*0.25:hz;pdHold=20;
+  pdSmooth=pdSmooth?pdSmooth*0.75+hz*0.25:hz;pdHold=20;usVoice=Date.now();
   if(pdTargetHz>0){const cc=centsToTarget(pdSmooth);if(cc!==null){pdHist.push(cc);if(pdHist.length>14)pdHist.shift();}}
   /* attack capture (uses raw hz, not the bridged value) */
   if(pdArmed){pdArmed=false;pdCap=[];}              // note onset → start capturing the attack
@@ -1803,7 +1807,7 @@ function openBench(){
  stopDTimer();
  curId=null;stopDrone();stopPitch();clearTarget();resetBM();bmStopAudio();
  const B=bench(),due=benchDue(B.takes,todayStr());
- document.getElementById('dCrumb').textContent='Progress · Monthly check-in';
+ usScr='bench';document.getElementById('dCrumb').textContent='Progress · Monthly check-in';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Monthly Check-in</h1><div class="d-focus">Once a month, sing the same short harmony and keep the recording. It’s the honest test of whether the drills are carrying over into real singing — listen to month one next to today.</div>'+
   '<div class="d-section">'+tunerHTML('tuner_bm')+'</div><div id="bmBody"></div>';
  paintBM(due.first?'Your first take is your starting point — it’s meant to be rough.':'');
@@ -1899,7 +1903,7 @@ function resetET(){if(etTimer)clearTimeout(etTimer);etTimer=null;etActive=false;
 function openEarTest(){
  startDTimer(2,'et');
  curId=null;stopDrone();stopPitch();resetET();
- document.getElementById('dCrumb').textContent='Practice · Ear test';
+ usScr='ear';document.getElementById('dCrumb').textContent='Practice · Ear test';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Interval Ear Test</h1><div class="d-focus">How many intervals can you name in a row? The root jumps every round, and one miss ends the run. Nothing to sing — just listen.</div><div id="etBody"></div>';
  paintET();
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
@@ -2041,7 +2045,7 @@ function openDegTest(){
  startDTimer(3,'deg');
  curId=null;stopDrone();stopPitch();resetDG();dgLoadPref();
  const E=degStore(),fresh=!E.runs.length&&!E.learn.runs.length;
- document.getElementById('dCrumb').textContent='Practice · Scale degrees';
+ usScr='deg';document.getElementById('dCrumb').textContent='Practice · Scale degrees';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Scale-Degree Drill</h1><div class="d-focus">Chords set the key, then one note plays: is it do, mi, sol…? A right answer walks the note home to do; a miss shows you where do was.</div>'+dgGuideHTML(fresh)+'<div id="dgBody"></div>';
  paintDG();
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
@@ -2168,7 +2172,7 @@ function ckClear(){ckTs.forEach(clearTimeout);ckTs=[];}
 function resetCK(){ckClear();ckActive=false;ckState='idle';}
 function openCheck(){
  curId=null;stopDrone();stopPitch();stopDTimer();resetCK();ckLast=null;
- document.getElementById('dCrumb').textContent='Today · Ear check';
+ usScr='check';document.getElementById('dCrumb').textContent='Today · Ear check';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Weekly Ear Check</h1><div class="d-focus">Four chords set the key, 3 seconds to hum do, then one note. Name it. You’ll see your results at the end, not along the way.</div><div id="ckBody"></div>';
  paintCK();
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
@@ -2255,7 +2259,7 @@ function openChordTest(){
  startDTimer(3,'chd');
  curId=null;stopDrone();stopPitch();resetCD();cdLoadPref();
  const E=chdStore(),fresh=!E.runs.length&&!E.learn.runs.length;
- document.getElementById('dCrumb').textContent='Practice · Chord changes';
+ usScr='chord';document.getElementById('dCrumb').textContent='Practice · Chord changes';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Chord Changes</h1><div class="d-focus">Your harmony note has to fit the chord underneath, not just the tune. Hear home, then a chord — which one is it?</div>'+cdGuideHTML(fresh)+'<div id="cdBody"></div>';
  paintCD();
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
@@ -2411,7 +2415,7 @@ function resetVX(){vxClear();vxActive=false;vxState='idle';vxCap=[];}
 function openVoiceX(){
  startDTimer(3,'vx');
  curId=null;stopDrone();stopPitch();clearTarget();resetVX();
- document.getElementById('dCrumb').textContent='Practice · Pick it out';
+ usScr='pick';document.getElementById('dCrumb').textContent='Practice · Pick it out';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Pick It Out</h1><div class="d-focus">Two notes sound together. Sing the low one, then the high one. This is hearing your own line inside a harmony. One miss ends the run.</div><div class="d-section">'+tunerHTML('tuner_vx')+'</div><div id="vxBody"></div>';
  vxVoiceMsg='';paintVX();vxLoadVoice().then(()=>paintVX());
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
@@ -2785,6 +2789,12 @@ function driftCheck(l){return autoChecks(l).find(c=>c.kind==='driftReturn');}
 function holdPasses(s){return (s.attempts||[]).filter(a=>a.pass).length;}
 function holdScore(c,s){const att=s.attempts||[];if(c&&c.consecutive){let k=0;for(let i=att.length-1;i>=0;i--){if(att[i].pass)k++;else break;}return k;}return att.filter(a=>a.pass).length;}
 function checkMet(c,s){if(c.kind==='hold8')return holdScore(c,s)>=(c.need||3);if(c.kind==='driftReturn')return (s.drReps||0)>=(c.need||2);if(c.kind==='stepSeq'){const reps=(s.steps&&s.steps.reps)||[];const f=c.require;const n=reps.filter(r=>r.shape&&(f==='lock'?r.lock:f==='both'?(r.inTune&&r.lock):r.inTune)).length;return n>=(c.need||2);}if(c.kind==='jumpN'){const j=s.jump&&s.jump[String(c.interval)];return !!(j&&(j.bestPasses||0)>=(c.need||8));}if(c.kind==='intervalQuiz'){return !!(s.iq&&(s.iq.bestCorrect||0)>=(c.need||8));}if(c.kind==='earQuiz'){return !!(s.ear&&(s.ear.bestCorrect||0)>=(c.need||6));}if(c.kind==='rowRun')return rowScore(c,s)>=(c.need||1);if(c.kind==='duet')return !!(s.duet&&s.duet.melOk&&s.duet.harmOk);if(c.kind==='improv')return improvScore(c,s)>=(c.need||1);return false;}
+/* v73: standards that finish a lesson. `advice` on a lesson lists the ones that only say "check it by listening back": worth doing, never
+   needed. A skill the app cannot score must NOT be listed there: it stays a tick by hand. */
+function gateStds(l){return l.stds.map((_,i)=>i).filter(i=>!(l.advice||[]).includes(i));}
+function gateMet(l,s){return gateStds(l).every(i=>s&&s.stds&&s.stds[i]);}
+/* an ordinary lesson with scoring, everything needed is ticked, only the Finish button is left */
+function readyToFinish(l,s){return !!(l&&l.auto&&!l.cp&&s&&!s.mastered&&gateMet(l,s));}
 function evaluateAuto(l,s){autoChecks(l).forEach(c=>{if(checkMet(c,s))(c.stds||[]).forEach(i=>{s.stds[i]=true;});});}
 function inAutoLesson(){const det=document.getElementById('detail');return curId&&det&&det.classList.contains('open')&&lessonById(curId)&&lessonById(curId).auto;}
 /* Drone-relationship guards for hold lessons. Both require the drone actually ON.
@@ -2885,20 +2895,12 @@ function paintLessonLog(){
   if(!runs.length)h+='<div class="ll-empty">Turn on the tuner and press “New melody” — a fresh tune plays and you improvise a harmony '+dir+' it, scored for consonance. A different melody every time.</div>';
   else h+='<div class="ll-list">'+runs.slice(-5).reverse().map(r=>{const tag=(r.doubling/r.total>0.3)?'doubled tune':(r.wrongdir/r.total>0.3?'wrong side':(r.clash?r.clash+' clash'+(r.clash>1?'es':''):'clean'));return '<div class="ll-row"><span class="ll-note" style="min-width:72px">'+r.pct+'% good</span><span class="ll-b '+(r.clean?'ok':'warn')+'">'+tag+'</span><span class="ll-res '+(r.clean?'p':'f')+'">'+(r.clean?'✓':'·')+'</span></div>';}).join('')+'</div>';
  }
- const allTicked=l.stds.every((_,i)=>s.stds[i]);
+ const allTicked=gateMet(l,s);
  if(s.mastered)h+='<div class="ll-final ok">✓ Mastered by live test</div>';
- else if(allTicked)h+='<button class="master-btn ready" style="margin-top:14px" onclick="autoFinalize()">✓ Live test passed — Mark mastered</button>';
- else if(autoChecks(l).some(c=>checkMet(c,s)))h+='<div class="ll-final ok">✓ Part of the live test passed — finish the other test above to unlock mastery</div>';
+ else if(allTicked)h+='<div class="ll-final ok">✓ '+(autoChecks(l).every(c=>checkMet(c,s))?'The app has passed you':'Every standard is ticked')+'</div>';
+ else if(autoChecks(l).some(c=>checkMet(c,s)))h+='<div class="ll-final ok">✓ Part of the live test passed — the other test above is still to do</div>';
  box.innerHTML=h;
  paintFooter();
-}
-function autoFinalize(){
- const s=st(curId),l=lessonById(curId);if(!l)return;
- l.stds.forEach((_,i)=>s.stds[i]=true);
- if(l.cp)s.recorded=true;                       // the live test is the verification
- s.mastered=true;markDayActive();persist();
- showToast((l.cp?'Checkpoint':'Lesson '+lessonNo(curId))+' passed by live test — next unlocked');
- openLesson(curId);
 }
 /* ===================== STREAK / META ===================== */
 function meta(){if(!S.__meta)S.__meta={streak:0,best:0,last:'',quick:0};const M=S.__meta;if(!Array.isArray(M.days))M.days=backfillDays(M);return M;}
@@ -2918,7 +2920,8 @@ function backfillDays(M,all){
 function curStreak(){const M=meta();return (M.last===todayStr()||M.last===yestStr())?(M.streak||0):0;}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function yestStr(){const d=new Date(Date.now()-86400000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function markDayActive(){if(curId)planTick('voice');const M=meta();const t=todayStr();if(!M.days.includes(t)){M.days.push(t);if(M.days.length>400)M.days.shift();}if(M.last===t){persist();return;}M.streak=(M.last===yestStr())?(M.streak+1):1;M.last=t;if(M.streak>(M.best||0))M.best=M.streak;persist();}
+/* quiet: not a scored attempt (a hand tick, the clock), so the visit log does not count a run */
+function markDayActive(quiet){if(curId)planTick('voice');if(!quiet)useVisit().runs++;const M=meta();const t=todayStr();if(!M.days.includes(t)){M.days.push(t);if(M.days.length>400)M.days.shift();}if(M.last===t){persist();return;}M.streak=(M.last===yestStr())?(M.streak+1):1;M.last=t;if(M.streak>(M.best||0))M.best=M.streak;persist();}
 /* ===================== DAILY REVIEW =====================
    The 5-minute drill is a mixed, auto-scored review of the pitch skills you've learned,
    not always the same major third. A skill joins the pool once a lesson that teaches it is
@@ -2990,7 +2993,7 @@ function finishReview(){
 function openQuick(){
  startDTimer(5,'review');
  curId=null;stopDrone();stopPitch();clearTarget();
- document.getElementById('dCrumb').textContent='Mixed Review';
+ usScr='review';document.getElementById('dCrumb').textContent='Mixed Review';
  let h='<div class="d-title">Mixed Review</div><div class="d-focus">A quick mixed review of the pitch skills you’ve learned — weighted toward the ones that are shaky or haven’t come up lately. Ten trials, scored for you, and it logs your streak when you finish.</div>';
  h+='<div class="d-section"><div class="d-h">Today’s mix</div><div class="rv-mix" id="rvMix"></div></div>';
  h+='<div class="d-section">'+tunerHTML('tuner_quick')+
@@ -3137,7 +3140,7 @@ function openLesson(id){
  const challenge=statusOf(id)==='locked';
  if(challenge&&!canChallenge(id)){dtNext=null;return;}
  {const mins=dtNext!=null?dtNext:lessonMin(lessonById(id));dtNext=null;setTimeout(()=>startDTimer(mins,'lesson:'+id),0);}
- stopPitch();if(recOwner&&recOwner!==id){if(recURL)URL.revokeObjectURL(recURL);recURL=null;recOwner=null;}
+ usScr='lesson:'+id;stopPitch();if(recOwner&&recOwner!==id){if(recURL)URL.revokeObjectURL(recURL);recURL=null;recOwner=null;}
  curId=id;const l=lessonById(id);setSong(l.song||'row');const s=st(id);const mod=MODULES.find(m=>m.lessons.some(x=>x.id===id));
  /* Aim the tuner at the note THIS lesson wants: a 3rd above the drone for an
     off-drone hold, the root itself otherwise. Persisted so drone/tuner toggles keep it. */
@@ -3161,7 +3164,7 @@ function openLesson(id){
   h+=acc('How to practise',l.tasks.length+' steps',l.tasks.map((t,i)=>'<div class="item"><div class="check '+(s.tasks[i]?'on':'')+'" onclick="toggleTask('+i+',this)"></div><div class="item-text">'+t+'</div></div>').join(''),!s.mastered);
  }
  if(l.auto)h+=acc('Live log','auto-scored','<div class="lesson-log" id="lessonLog"></div>',true);
- h+=acc('Standards to pass','',l.stds.map((t,i)=>'<div class="item std"><div class="check std '+(s.stds[i]?'on':'')+'" onclick="toggleStd('+i+',this)"></div><div class="item-text">'+t+'</div></div>').join(''),!l.auto,'','stdMeta');
+ h+=acc('Standards to pass','',l.stds.map((t,i)=>'<div class="item std"><div class="check std '+(s.stds[i]?'on':'')+'" onclick="toggleStd('+i+',this)"></div><div class="item-text">'+t+((l.advice||[]).includes(i)?'<div class="item-opt">Worth doing, but not needed to finish.</div>':'')+'</div></div>').join(''),!l.auto,'','stdMeta');
  if(l.cp&&cpAuto)h+=acc('Optional: record a take','',recorderHTML()+'<div class="cp-note" style="margin-top:10px">Listening back to yourself is the fastest way to hear scooping and drift. Want specific feedback? Send the recording to Claude in chat.</div>',false,'cp');
  h+=acc(l.cp?'Review notes':'Practice notes','','<textarea class="notes" placeholder="'+(l.cp?'Paste Claude feedback or your own assessment...':'What locked in, your jump-drill score, what to chase next time...')+'" onchange="saveNotes(this.value)">'+((l.cp?s.review:s.notes)||'')+'</textarea>',false);
  h+='<div class="d-foot" id="dFoot"></div>';
@@ -3175,20 +3178,22 @@ function openLesson(id){
 function paintFooter(){
  const f=document.getElementById('dFoot');if(!f||!curId)return;
  const l=lessonById(curId),s=st(curId),mod=moduleOf(curId),cpAuto=cpAutoCovers(l);
- const n=l.stds.filter((_,i)=>s.stds[i]).length,tot=l.stds.length,recOk=l.cp?(s.recorded||cpAuto):true,ready=n===tot&&recOk;
+ const gate=gateStds(l),n=gate.filter(i=>s.stds[i]).length,tot=gate.length,fin=!!l.auto&&!l.cp,recOk=l.cp?(s.recorded||cpAuto):true,ready=n===tot&&recOk;
  document.querySelectorAll('#dBody .check.std').forEach((el,i)=>el.classList.toggle('on',!!s.stds[i]));
  const sm=document.getElementById('stdMeta');if(sm)sm.textContent=n+' of '+tot;
  let h;
  if(s.mastered)h='<button class="master-btn done">✓ '+(l.cp?'Checkpoint passed':'Mastered')+' — next unlocked</button><button class="unmark" onclick="unmark()">un-mark this</button>';
  else{
-  h='<button class="master-btn '+(ready?'ready':'notready')+'" '+(ready?'onclick="markMastered()"':'aria-disabled="true"')+'>'+(l.cp?(curChallenge?'Pass — skip Module '+mod.n:'Pass checkpoint'):'Mark mastered')+'</button>';
+  h='<button class="master-btn '+(ready?'ready':'notready')+'" '+(ready?'onclick="markMastered()"':'aria-disabled="true"')+'>'+(l.cp?(curChallenge?'Pass — skip Module '+mod.n:'Pass checkpoint'):(fin?'Finish lesson':'Mark mastered'))+'</button>';
+  if(ready&&fin)h='<div class="gate-hint fin">'+(autoChecks(l).every(c=>checkMet(c,s))?'The app has passed you.':'Every standard is ticked.')+(l.advice?' Listening back to a recording is still worth doing.':'')+'</div>'+h;
   if(!ready)h+='<div class="gate-hint">'+(l.cp&&!s.recorded&&!cpAuto?'Mark the recording done, and tick':'Tick')+' every standard to unlock — '+n+' of '+tot+' so far</div>';
+  if(!ready&&fin)h=h.replace(/<div class="gate-hint">.*$/,'<div class="gate-hint">The app ticks these off as you pass: '+n+' of '+tot+' so far</div>');
  }
  f.innerHTML=h;
 }
 function toggleTask(i,el){const s=st(curId);s.tasks[i]=!s.tasks[i];persist();if(el)el.classList.toggle('on',!!s.tasks[i]);else openLesson(curId);}
 function toggleStd(i,el){const s=st(curId);s.stds[i]=!s.stds[i];persist();if(el)paintFooter();else openLesson(curId);}
-function closeDetail(){stopDTimer();resetCK();if(dgActive)resetDG();lsStop();stopDrone();stopPitch();stopHold();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();document.getElementById('scrim').classList.remove('open');document.getElementById('detail').classList.remove('open');document.body.style.overflow='';render();}
+function closeDetail(){usScr='';stopDTimer();resetCK();if(dgActive)resetDG();lsStop();stopDrone();stopPitch();stopHold();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();document.getElementById('scrim').classList.remove('open');document.getElementById('detail').classList.remove('open');document.body.style.overflow='';render();}
 function toggleRec(){const s=st(curId);s.recorded=!s.recorded;persist();openLesson(curId);}
 function saveNotes(v){const s=st(curId);const l=lessonById(curId);if(l.cp)s.review=v;else s.notes=v;persist();}
 /* Checkpoints the app fully auto-scores (every standard is ticked by an auto check:
@@ -3211,7 +3216,7 @@ function nextLessonId(){
  for(let i=last+1;i<FLAT.length;i++)if(!isMastered(FLAT[i])&&statusOf(FLAT[i])!=='locked')return FLAT[i];
  return FLAT.find(id=>!isMastered(id)&&statusOf(id)!=='locked')||null;
 }
-function markMastered(){const s=st(curId);s.mastered=true;const l=lessonById(curId);if(l.cp)passCheckpoint(curId);markDayActive();persist();showToast(l.cp?('Checkpoint passed — Module '+moduleOf(curId).n+' complete'):'Mastered — next unlocked');openLesson(curId);}
+function markMastered(){const s=st(curId);s.mastered=true;const l=lessonById(curId);if(l.cp)passCheckpoint(curId);markDayActive(true);persist();showToast(l.cp?('Checkpoint passed — Module '+moduleOf(curId).n+' complete'):'Mastered — next unlocked');openLesson(curId);}
 function unmark(){const s=st(curId);s.mastered=false;persist();openLesson(curId);}
 /* ---- Today: the landing screen. One tap opens the next lesson with the live tuner (and
    the drone, for drone lessons) already running — replacing the 5–6 taps of setup that
@@ -3315,10 +3320,10 @@ function lsOpts(){const p=dgPlanPref(),lv=p.l,r=vxRange();return {choices:DG_LEV
 function lsMixHTML(min){const o=lsOpts(),seg=listenPlan(min,o,()=>0.5),by=k=>Math.round(seg.filter(x=>x.kind===k).reduce((a,x)=>a+x.dur,0)/60*10)/10;
  return '<ul class="dg-ol"><li>'+(o.find?'<b>Find the note</b> · hear two notes, hum the one asked for':'<b>Follow the note</b> · hum one note and hold it while the other joins')+' · about '+Math.round(by(o.find?'find':'follow'))+' min</li><li><b>Scale degrees</b> · '+DG_LEVELS[o.level].name+' ('+DG_LEVELS[o.level].sub.split(' — ')[0]+')'+(o.move?' · new key every round':'')+' · about '+Math.round(by('deg'))+' min</li><li><b>Echo the third</b> · hum it, then check · about '+Math.round(by('echo'))+' min</li></ul>';}
 function lsRelease(){try{if(lsWake){lsWake.release();lsWake=null;}}catch(e){}}
-function lsStop(){if(lsAudio){try{lsAudio.pause();}catch(e){}}lsRelease();}
+function lsStop(){lsHeard(true);if(lsAudio){try{lsAudio.pause();}catch(e){}}lsRelease();}
 function openListen(){
  curId=null;stopDrone();stopPitch();stopDTimer();lsStop();
- document.getElementById('dCrumb').textContent='Today · Listen on the go';
+ usScr='walk';document.getElementById('dCrumb').textContent='Today · Listen on the go';
  document.getElementById('dBody').innerHTML='<h1 class="d-title">Listen on the Go</h1><div class="d-focus">A track to follow with the phone in your pocket — walking, on the train. No tapping, no looking. '+(lsOpts().find?'E':'First you hum along, with nothing to guess. Then e')+'ach round asks, leaves a gap to answer in your head or hum quietly, and gives you the answer.</div><div id="lsBody"></div>';
  if(lsURL&&!lsBusy&&lsLv!==lsOpts().key)setListenMin(lsMin);else paintListen();   // drill level or new-key setting changed: drop the old track
  document.getElementById('scrim').classList.add('open');document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';document.getElementById('detail').scrollTop=0;
@@ -3333,17 +3338,25 @@ async function makeListen(){
  }catch(e){lsBusy=false;paintListen('Couldn’t make the track ('+(e&&e.message||'error')+'). Check you’re online the first time, then try again.');}
 }
 function lsWire(){
- const a=document.getElementById('lsAudio');if(!a)return;lsAudio=a;
+ const a=document.getElementById('lsAudio');if(!a)return;lsAudio=a;lsT0=0;
  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Listening practice · '+lsMin+' min',artist:'Harmony Path',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});}catch(e){}}
  a.addEventListener('play',()=>{const k=document.getElementById('lsWake');if(k&&k.checked&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{lsWake=w;}).catch(()=>{});});
- a.addEventListener('play',()=>{lsArmed=true;});
- ['pause','ended'].forEach(e=>a.addEventListener(e,()=>{lsRelease();lsCheck();}));
- a.addEventListener('timeupdate',lsCheck);
+ a.addEventListener('play',()=>{lsArmed=true;lsPos=a.currentTime;lsT0=Date.now();});
+ ['pause','ended'].forEach(e=>a.addEventListener(e,()=>{lsRelease();lsHeard(true);lsCheck();}));
+ a.addEventListener('timeupdate',()=>{lsHeard();lsCheck();});
 }
 /* 80% heard = the day is done. Armed by Play, so a track left at its end cannot tick the next day. Also checked when the
    screen comes back on, in case the phone held back events while it was locked. */
-function lsCheck(){const a=lsAudio;if(!lsArmed||!a||!a.duration||a.currentTime<a.duration*0.8)return;lsArmed=false;markDayActive();planTick('walk');persist();showToast('Done for today');}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)lsCheck();});
+function lsCheck(){const a=lsAudio;if(!lsArmed||!a||!a.duration||a.currentTime<a.duration*0.8)return;lsArmed=false;const was=dayDone(plan().done[todayStr()]);markDayActive();planTick('walk');persist();if(!was)showToast('Done for today');}
+/* heard time for the minutes: the track's own progress, never more than the clock allows, so a skip ahead earns nothing and a
+   phone that held back events while locked still gets its time on return. The screen clock leaves this screen alone. */
+let lsPos=0,lsT0=0;
+function lsHeard(stop){
+ const a=lsAudio,ms=Date.now();if(!a||!lsT0)return;
+ const got=Math.min(a.currentTime-lsPos,(ms-lsT0)/1000+0.5);lsPos=a.currentTime;lsT0=stop?0:ms;
+ if(got>0){usHeard=ms;useGive('walk',got,ms);}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){lsHeard();lsCheck();}});
 function lsSave(){if(!lsURL)return;const a=document.createElement('a');a.href=lsURL;a.download='harmony-listening-'+todayStr()+'-'+lsMin+'min.wav';a.click();}
 function paintListen(msg){
  const el=document.getElementById('lsBody');if(!el)return;
@@ -3371,6 +3384,75 @@ function attLog(x,o){
  const L=attStore().log,row={id:Date.now().toString(36)+(attN++%1296).toString(36).padStart(2,'0'),d:todayStr(),x:x};
  Object.keys(o||{}).forEach(k=>{if(o[k]!==undefined&&o[k]!=='')row[k]=o[k];});
  L.push(row);if(L.length>ATT_CAP)L.splice(0,L.length-ATT_CAP);persist();return row;
+}
+/* ===================== MINUTES + VISIT LOG (v73) =====================
+   S.__use = {secs:{day: seconds practised}, visits:[{at, d, lesson, step, runs, t:{screen: seconds}}]}
+   Rule on screen: any 10 minutes (plan().mins) finishes the day, added up across visits. At that point the day gets the 'mins' tick
+   (dayDone). Drills, lessons and heard walking-track time count; tabs do not. Six minutes in lessons ticks the Voice row.
+   A finished walk (80%) and ears + voice still finish a day, and ears alone still counts for the week.
+   A visit = one open, or a return after 5 minutes away. lesson and step = where the owner was then; runs = scored attempts and
+   finished drills. No screen shows it: Claude reads it from the backup in the monthly review. */
+const US_IDLE=180000,US_SOUND=600000,US_TAP=1200000,US_AWAY=300000,US_VOICE=360,US_CAP=1000;
+let usAt='',usScr='',usTap=0,usVoice=0,usHeard=0,usTick=0,usKept=0,usHid=0,usWake=null,usWakeBusy=false;
+const us1=x=>Math.round(x*10)/10;
+function useStore(){let U=S.__use;if(!U||typeof U!=='object'||Array.isArray(U))U=S.__use={secs:{},visits:[]};if(!U.secs||typeof U.secs!=='object')U.secs={};if(!Array.isArray(U.visits))U.visits=[];return U;}
+/* the phone only: no upload every few seconds. The backup goes out on a run, a tick, or when the app is left. */
+function useKeep(){if(OK)try{localStorage.setItem('harmony_lessons_v1',JSON.stringify(S));}catch(e){}}
+function useStart(){
+ const U=useStore(),v={at:new Date().toISOString(),d:todayStr(),lesson:nextLessonId()||'',step:skillLadder().cur+1,runs:0,t:{}};
+ U.visits.push(v);if(U.visits.length>US_CAP)U.visits.splice(0,U.visits.length-US_CAP);
+ Object.keys(U.secs).filter(k=>k<addDays(v.d,-400)).forEach(k=>delete U.secs[k]);
+ usAt=v.at;return v;
+}
+/* found by its time, not held: a restore or a reset replaces S. Past midnight it is a new day and a new visit. */
+function useVisit(){const L=useStore().visits,d=todayStr();for(let i=L.length-1;i>=0;i--)if(L[i]&&L[i].at===usAt&&L[i].d===d)return L[i];return useStart();}
+function usePlace(){return usScr||({today:'today',room:'practice',prog:'progress',more:'more',setup:'range',ref:'ref'}[view]||'path');}
+function useCounts(pl){return /^(lesson:|walk$|deg$|check$|ear$|chord$|pick$|review$|bench$)/.test(pl);}
+function useSecs(day){return mgN(useStore().secs[day]);}
+function useLessonSecs(day){let n=0;useStore().visits.forEach(v=>{if(v&&v.d===day&&v.t)Object.keys(v.t).forEach(k=>{if(k.slice(0,7)==='lesson:')n+=mgN(v.t[k]);});});return n;}
+/* add time at a screen; true when this is what finishes the day */
+function useAdd(pl,secs){
+ const U=useStore(),d=todayStr(),v=useVisit();if(!v.t)v.t={};v.t[pl]=us1(mgN(v.t[pl])+secs);
+ if(!useCounts(pl))return false;
+ U.secs[d]=us1(useSecs(d)+secs);
+ const has=x=>{const r=plan().done[d];return !!(r&&r.s.includes(x));},was=dayDone(plan().done[d]),tick=x=>{const c=curId;curId=null;markDayActive(true);curId=c;planTick(x);};
+ if(pl.slice(0,7)==='lesson:'&&!has('voice')&&useLessonSecs(d)>=US_VOICE)tick('voice');
+ if(U.secs[d]>=plan().mins*60&&!has('mins'))tick('mins');
+ return !was&&dayDone(plan().done[d]);
+}
+function useGive(pl,secs,ms){if(useAdd(pl,secs))showToast('Done for today');else if(ms-usKept>5000){usKept=ms;useKeep();}}
+/* nobody there? 3 minutes with no tap and no voice in the mic; 10 while the drone, the clicks or a recording runs; never past 20 without a tap */
+function useSounding(){return droneNodes.length>0||!!metroTimer||!!(mediaRec&&mediaRec.state==='recording');}
+function useIdle(ms){return ms-usTap>US_TAP||ms-Math.max(usTap,usVoice)>(useSounding()?US_SOUND:US_IDLE);}
+/* singing means no taps, so the phone must not lock itself mid-practice; it may once nobody is there */
+async function useAwake(want){
+ if(!want){if(usWake){const w=usWake;usWake=null;try{await w.release();}catch(e){}}return;}
+ if(usWake||usWakeBusy||!navigator.wakeLock)return;usWakeBusy=true;
+ try{const w=await navigator.wakeLock.request('screen');usWake=w;w.addEventListener('release',()=>{if(usWake===w)usWake=null;});}catch(e){}
+ usWakeBusy=false;
+}
+function useClock(){
+ const ms=Date.now(),gap=(ms-usTick)/1000;usTick=ms;if(document.hidden)return;
+ const pl=usePlace(),go=!useIdle(ms)&&pl!=='walk';   // the track counts its own time (lsHeard)
+ useAwake(go&&useCounts(pl));
+ if(go&&gap>0)useGive(pl,Math.min(gap,3),ms);        // a longer gap means the phone slept
+}
+function useLine(got,mins){return Math.min(mins,Math.floor(got/60))+' of '+mins+' min so far';}
+function useLineHTML(P,day){
+ const got=useSecs(day),n=Math.floor(got/60);
+ if(dayDone(P.done[day]))return n?'<p class="card-sub us-line">'+n+' min of practice today.</p>':'';
+ return '<div class="us-line"><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(got/P.mins/0.6))+'%"></i></div><div class="card-sub">'+(n?'<b>'+useLine(got,P.mins)+'</b>. It adds up by itself.':'Any '+P.mins+' minutes finishes the day. It adds up by itself.')+'</div></div>';
+}
+function useBoot(){
+ usTap=usTick=Date.now();useStart();useKeep();
+ ['pointerdown','keydown'].forEach(n=>document.addEventListener(n,()=>{usTap=Date.now();},true));
+ document.addEventListener('visibilitychange',()=>{
+  const ms=Date.now();if(document.hidden){usHid=ms;useKeep();return;}
+  const away=usHid&&ms-Math.max(usHid,usHeard)>US_AWAY;   // usHeard: the track was playing in the pocket, so not away
+  usTap=usTick=ms;usHid=0;if(away){useStart();useKeep();}
+  if(!usScr&&view==='today')render();
+ });
+ setInterval(useClock,1000);
 }
 /* ===================== DRILL TIMER (v56) =====================
    Opening a drill starts a countdown in the lesson header, like the guitar app: commit to the time,
@@ -3407,7 +3489,7 @@ function dayComplete(rec){if(!rec||!rec.s)return false;return planSteps(rec.n===
 function dayCounts(rec){return dayDone(rec)||!!(rec&&rec.s&&rec.s.includes('ears'));}
 /* v71 (owner, 30 Dec 2026): finishing the walking track ('walk') finishes the day by itself. dayComplete stays strict (ears + voice
    at home): it gates the offer to grow to 15 minutes, and the ears-only nudge still counts days without the Voice lesson. */
-function dayDone(rec){return dayComplete(rec)||!!(rec&&rec.s&&rec.s.includes('walk'));}
+function dayDone(rec){return dayComplete(rec)||!!(rec&&rec.s&&(rec.s.includes('walk')||rec.s.includes('mins')));}   // 'mins' (v73): the day's minutes were reached
 /* pure: how many of the most recent practice days in a row were ears only (days with no practice are skipped;
    looks back 21 days, from yesterday if today has nothing yet) */
 function earsOnlyRun(P,today){let n=0;for(let i=0;i<21;i++){const k=addDays(today,-i),r=P.done[k];if(!dayCounts(r))continue;if(dayComplete(r))break;if(r.s.includes('voice'))break;n++;}return n;}
@@ -3445,7 +3527,7 @@ function planStatus(P,days,today){
 }
 function planTick(step){const P=plan(),t=todayStr();const r=P.done[t]||(P.done[t]={s:[],n:planSteps(P.mins).length});if(!r.s.includes(step))r.s.push(step);
  const old=Object.keys(P.done).filter(k=>k<addDays(t,-120));old.forEach(k=>delete P.done[k]);persist();}
-function togglePlanStep(step){const P=plan(),t=todayStr(),r=P.done[t];if(r&&r.s.includes(step)){r.s=r.s.filter(x=>x!==step);persist();}else{planTick(step);const c=curId;curId=null;markDayActive();curId=c;}render();}   // a lingering curId must not tick voice
+function togglePlanStep(step){const P=plan(),t=todayStr(),r=P.done[t];if(r&&r.s.includes(step)){r.s=r.s.filter(x=>x!==step);persist();}else{planTick(step);const c=curId;curId=null;markDayActive(true);curId=c;}render();}   // a lingering curId must not tick voice
 function setPlanMins(m){const P=plan(),t=todayStr();P.mins=m;P.snooze=weekStartOf(t);if(P.done[t])P.done[t].n=planSteps(m).length;persist();render();showToast(m===15?'15 minutes a day — Pick it out added':'Back to 10 minutes — the habit matters more than the minutes');}
 function snoozeOffer(){plan().snooze=weekStartOf(todayStr());persist();render();}
 function cycleGoal(){const P=plan();P.goal=P.goal>=5?3:P.goal+1;persist();render();}
@@ -3476,7 +3558,7 @@ function weekHTML(P,today){
  const w=weekInfo(P,weekStartOf(today),today);
  return '<section class="card"><div class="card-row"><div class="card-title">This week</div><button class="wk-goal" onclick="cycleGoal()" aria-label="Weekly goal: '+P.goal+' days. Tap to change.">Goal: '+P.goal+' days</button></div>'+
   '<div class="ak-dots" role="img" aria-label="'+w.complete+' of '+P.goal+' days done this week">'+w.days.map(d=>'<span class="ak-dot '+d.st+(d.today?' now':'')+'"></span>').join('')+'<span class="n">'+w.complete+' of '+P.goal+' this week'+(w.met?' ✓':'')+'</span></div>'+
-  '<p class="card-sub" style="margin-top:10px">A day counts when you finish the walking track, or the Ears step at home. Missed days don’t reset anything — each Monday starts fresh.</p></section>';
+  '<p class="card-sub" style="margin-top:10px">A day counts at '+P.mins+' minutes, added up, or when you finish the walking track. On a busy day, the Ears step alone is enough. Missed days don’t reset anything — each Monday starts fresh.</p></section>';
 }
 function offerHTML(P,today){
  const o=planOffer(P,today);if(!o)return '';
@@ -3491,7 +3573,7 @@ function ladderHTML(){
   return '<li class="lad-s'+(ok?' ok':(cur?' cur':''))+'"><span class="lad-c" aria-hidden="true">'+(ok?ico('check'):(i+1))+'</span><div class="lad-t"><div class="lad-n">'+x.t+(ok?'<span class="sr-only"> (passed)</span>':'')+'</div>'+(ok?'':'<div class="lad-d">'+sub(x,i)+'</div>')+(cur&&hand?'<button class="tbtn tog" onclick="setSkill(\''+x.id+'\',true)">This feels easy now</button>':'')+'</div>'+(ok&&hand&&!(x.id==='follow'&&L.passed[1])?'<button class="lad-u" onclick="setSkill(\''+x.id+'\',false)" aria-label="Undo: '+x.t+'">Undo</button>':'')+'</li>';}).join('')+'</ol></section>';
 }
 /* the Voice row's small line, shared with todo.json */
-function voiceSub(id){const l=lessonById(id);return (l.cp?'Next on your Path · checkpoint':'Next lesson on your Path · '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':'');}
+function voiceSub(id){const l=lessonById(id);if(readyToFinish(l,S[id]))return 'You’ve passed. Open it and tap Finish lesson';return (l.cp?'Next on your Path · checkpoint':'Next lesson on your Path · '+lessonNo(id))+(jumpChecks(l).length?' · Think first helps':'');}
 function renderToday(){
  const id=nextLessonId(),P=plan(),M=meta(),t=todayStr(),r=P.done[t],has=x=>!!(r&&r.s.includes(x)),stp=planSteps(P.mins);
  const st=planStatus(P,M.days,t);
@@ -3499,9 +3581,9 @@ function renderToday(){
  let h=headHTML(dayLabel(new Date())+' · '+wk.complete+' of '+P.goal+' this week','Harmony Path');
  if(!profile())h+='<section class="card"><div class="card-row"><div><div class="card-title">Find your range first</div><div class="card-sub">A one-minute range check centres the drone in your voice.</div></div><button class="btn-outline" onclick="go(\'setup\')">Start</button></div></section>';
  const l=id&&lessonById(id);
- h+='<section class="card plan">'+'<h2 class="plan-h">'+st.title+'</h2>'+(m0?'<div class="rt-s">Module '+m0.n+' · '+m0.t+'</div>':'')+'<p class="card-sub" style="margin-top:8px">'+st.msg+'</p><div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
+ h+='<section class="card plan">'+'<h2 class="plan-h">'+st.title+'</h2>'+(m0?'<div class="rt-s">Module '+m0.n+' · '+m0.t+'</div>':'')+'<p class="card-sub" style="margin-top:8px">'+st.msg+'</p>'+useLineHTML(P,t)+'<div class="note-line">'+ico('phones')+'Warm up 1 min — hum, lip trills, sirens. Headphones in.</div>';
  h+=planRowHTML(10,'walk','Walk · Listen on the go','Walking or on the train · finishes the day','openListen()',has('walk'));
- h+='<div class="pl-or">'+(has('walk')?'Extra, only if you like':'Or at home')+'</div>';
+ h+='<div class="pl-or">'+(has('walk')||has('mins')?'Extra, only if you like':'Or at home')+'</div>';
  h+=planRowHTML(3,'ears','Ears · Scale degrees',dgPlanSub(),'openDegFromPlan()',has('ears'));
  h+=l?planRowHTML(6,'voice','Voice · '+l.t,voiceSub(id),'startSession(\''+id+'\')',has('voice'))
      :planRowHTML(5,'voice','Voice · Mixed review','10 scored trials','openQuick()',has('voice'));
@@ -3701,6 +3783,14 @@ function mergePlan(a,b,own){
  if(a.since&&b.since)o.since=a.since<b.since?a.since:b.since;
  return o;
 }
+/* minutes: the higher count for each day (the same day backed up earlier is lower); visits joined by their time, this phone's copy first */
+function mergeUse(a,b){
+ a=mgO(a);b=mgO(b);const o=mgFill(a,b),x=mgO(a.secs),y=mgO(b.secs);
+ o.secs=mgFill(x,{});Object.keys(y).forEach(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d)&&mgN(y[d])>mgN(x[d]))o.secs[d]=y[d];});
+ const own=mgA(a.visits),have=new Set(own.map(v=>v&&v.at));
+ o.visits=mgList(own,mgA(b.visits).filter(v=>v&&typeof v.at==='string'&&!have.has(v.at)),US_CAP,v=>(v&&v.at)||'');
+ return o;
+}
 function mergeLessons(a,b){
  a=mgO(a);b=mgO(b);const days=x=>{const M=mgO(x.__meta);return (Array.isArray(M.days)?M.days:backfillDays(M,x)).length;},own=days(a)>=days(b),o=Object.assign({},a);
  Object.keys(b).forEach(k=>{const x=a[k],y=b[k];if(k in Object.prototype||!y||typeof y!=='object'||Array.isArray(y))return;
@@ -3710,6 +3800,7 @@ function mergeLessons(a,b){
   else if(k==='__ear'||k==='__deg'||k==='__chd'||k==='__vx')o[k]=mergeRuns(x,y,own);
   else if(k==='__tb')o[k]=Object.assign(mgFill(x,y),{log:mgById(mgO(x).log,y.log,120)});
   else if(k==='__att')o[k]=Object.assign(mgFill(x,y),{log:mgById(mgO(x).log,y.log,ATT_CAP)});
+  else if(k==='__use')o[k]=mergeUse(x,y);
   else if(k==='__chk')o[k]=Object.assign(mgFill(x,y),{runs:mgById(mgO(x).runs,y.runs,200)});
   else if(k==='__bench'){const tk=mgA(mgO(x).takes);o[k]=Object.assign(mgFill(x,y),{takes:mgById(tk,y.takes)});if(!tk.length&&y.key!=null)o[k].key=y.key;}
   else if(k.slice(0,2)==='__')o[k]=mgFill(x,y);
@@ -3754,12 +3845,16 @@ function ghGuard(remoteDays,phoneDays){return remoteDays>=3&&phoneDays<remoteDay
 /* pure (reads S): today's plan rows as the Today screen titles them; minutes as Today's timer uses them */
 function todoItems(P,day){
  const id=nextLessonId(),l=id&&lessonById(id),r=P.done[day],has=x=>!!(r&&r.s.includes(x));
+ const got=useSecs(day),so=got>=60&&!dayDone(r)?useLine(got,P.mins):'';
+ /* v73: finished by minutes = one done item, whatever rows are still open */
+ if(has('mins')&&!has('walk')&&!dayComplete(r))return [{t:'Practice in the app',sub:P.mins+' minutes done',min:P.mins,done:true}];
  /* v71: the walk is one item and finishes the day. The home steps show only once one of them has been started. */
- if(has('walk')||!has('ears')&&!has('voice')&&!has('harm'))return [{t:'Walk · Listen on the go',sub:'Finishes the day. Or at home: Ears, then Voice',min:10,done:has('walk')}];
+ if(has('walk')||!has('ears')&&!has('voice')&&!has('harm'))return [{t:'Walk · Listen on the go',sub:so||'Finishes the day. So does any '+P.mins+' minutes in the app',min:10,done:has('walk')}];
  const it=[{t:'Ears · Scale degrees',sub:dgPlanSub(),min:3,done:has('ears')}];
  it.push(l?{t:'Voice · '+l.t,sub:voiceSub(id),min:6,done:has('voice')}
           :{t:'Voice · Mixed review',sub:'10 scored trials',min:5,done:has('voice')});
  if(planSteps(P.mins).includes('harm'))it.push({t:'Inside harmony · Pick it out',sub:'One run',min:3,done:has('harm')});
+ const nx=so&&it.find(x=>!x.done);if(nx)nx.sub=so+' · '+nx.sub;
  it.forEach(x=>{x.sub=x.sub.slice(0,80);});return it;
 }
 /* pure: practice days (meta().days) this Monday–Sunday; aim = the plan's weekly goal in days */
@@ -3861,6 +3956,7 @@ if(ghOn())setTimeout(()=>ghPush(false),4000);
 init();
 view='today';   /* always land on Today — it shows the range-check card itself when there is no profile yet */
 render();
+useBoot();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>

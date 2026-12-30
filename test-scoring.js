@@ -101,6 +101,7 @@ const EXPOSE = [
   'meta', 'markDayActive', 'curStreak', 'calendarHTML', 'reviewAccHTML', 'dstr', 'todayStr', 'yestStr',
   'leakVerdict', 'LEAK_DB', 'droneGain', 'setDroneVol',
   'lessonNo', 'micLesson', 'jumpChecks', 'ANCHORS', 'iqDeck', 'etPick', 'etRecord', 'etKey', 'ET_LEVELS', 'IQ_SHORT', 'IQ_NAMES', 'DG_LEVELS', 'DG_NUM', 'DEGN', 'dgPickKey', 'dgResolve', 'streakProgHTML', 'thinkOf', 'thinkSecs', 'setThink', 'afterCue', 'beginListen', 'feedJump', 'jumpDrillHTML', 'VX_LEVELS', 'vxPick', 'vxJudge', 'vxRange', 'rtSingId', 'rtThinkDefault', 'routineHTML', 'dgReady', 'degStore', 'dgNoteAt', 'DG_GAP', 'dgPlay', 'startDG', 'answerDG', 'stopDG', 'toggleDGGap', 'toggleDGMove', 'setDGLevel', 'dgLoadPref', 'openDegFromPlan', 'dgPlanPref', 'dgPlanSub', 'ladderHTML', 'lsOpts', 'lsMixHTML', 'dgMissPlan', 'dgMissHTML', 'dgPlayMiss', 'dgAgain', 'keyName', 'planSteps', 'plan', 'weekStartOf', 'dayComplete', 'weekInfo', 'dayCounts', 'earsOnlyRun', 'planOffer', 'planStatus', 'levelPassed', 'earLadder', 'addDays', 'pdate', 'planTick', 'benchKey', 'benchDue', 'benchCompare', 'benchWindows', 'bench', 'benchTodayHTML', 'benchProgHTML', 'classifyHarmony', 'BM_BPM', 'CD_CHORDS', 'CD_LEVELS', 'cdNotes', 'cdMelody', 'cdPickKey', 'chdStore', 'learnRowsFor', 'cdGuideHTML', 'vxRate', 'vxSampleSemi', 'vxSampleCheck', 'vxVoiceRows', 'vxVoiceHTML', 'vxStore', 'vxPref', 'vxKeyNow', 'attLog', 'attStore', 'ATT_CAP', 'dtFmt', 'lessonMin', 'listenPlan', 'lsTotal', 'LS_CLIPS', 'LS_SLOT', 'TB_ITEMS', 'tbScore', 'tbRates', 'tbFocus', 'tbSet', 'tbHTML', 'tbEntry', 'tbStore', 'tbProgHTML', 'earProgHTML', 'dgGuideHTML', 'etHistoryHTML',
+  'gateStds', 'gateMet', 'readyToFinish', 'openLesson', 'markMastered', 'paintLessonLog', 'useStore', 'useStart', 'useVisit', 'usePlace', 'useCounts', 'useSecs', 'useAdd', 'useIdle', 'useClock', 'useLineHTML', 'mergeUse', 'lsHeard', 'openDegTest', 'openListen', 'togglePlanStep', 'setPlanMins', 'weekInfo', 'planOffer', 'earsOnlyRun',
   'practiceDrills', 'reviewReady', 'renderRoom', 'renderPath', 'voiceSub', 'skillLadder', 'setSkill', 'dayDone', 'ckPassed', 'ckLevel', 'ckDue', 'ckDeck', 'ckMark', 'ckMsg', 'ckWeak', 'ckResultHTML', 'ckTodayHTML', 'ckProgHTML', 'openCheck', 'startCK', 'ckAnswer', 'stopCK', 'closeDetail', 'findRound', 'finishLearnDG', 'lsCheck', 'CK_ZONES',
   'ghPublicRepo', 'ghHash', 'ghHashInput', 'ghDaysOf', 'ghGuard', 'todoItems', 'todoWeek', 'todoData', 'backupData', 'applyBackup', 'mergeLessons', 'restoredMsg', 'renderMore', 'headHTML', 'levelPassed', 'dayComplete', 'ghPush', 'ghOn', 'GHK', 'GHH',
   'winMidOf', 'medOf', 'st', 'isMastered', 'statusOf', 'lessonById',
@@ -109,7 +110,7 @@ const EXPOSE = [
 const wrapper = new Function(
   'with(this){\n' + js +
   '\n;return {' + EXPOSE.join(',') +
-  ',getCk:function(){return {active:ckActive,state:ckState,i:ckI,qs:ckQs,lv:ckLv};},setLs:function(a,armed){lsAudio=a;lsArmed=armed;},getArmed:function(){return lsArmed;},getDg:function(){return {key:dgKey,lights:dgLights.length,level:dgLevel,learn:dgLearn,state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
+  ',setUs:function(o){if("tap" in o)usTap=o.tap;if("voice" in o)usVoice=o.voice;if("tick" in o)usTick=o.tick;if("scr" in o)usScr=o.scr;if("drone" in o)droneNodes=o.drone;if("cur" in o)curId=o.cur;if("play" in o){lsPos=o.play[0];lsT0=o.play[1];}},getUs:function(){return {scr:usScr,at:usAt};},getCk:function(){return {active:ckActive,state:ckState,i:ckI,qs:ckQs,lv:ckLv};},setLs:function(a,armed){lsAudio=a;lsArmed=armed;},getArmed:function(){return lsArmed;},getDg:function(){return {key:dgKey,lights:dgLights.length,level:dgLevel,learn:dgLearn,state:dgState,gap:dgGap,move:dgMove,deg:dgDeg};},getJd:function(){return {state:jdState,early:jdEarly,results:jdResults};},setJd:function(o){jdActive=o.active!==false;jdState=o.state||"idle";jdReview=!!o.review;jdTgt=o.tgt;jdRoot=o.root;jdIv=o.iv;jdCue=o.cue||"root";jdInKey=false;jdResults=[];jdTrial=1;jdTrials=10;jdEarly=0;jdCap=[];},getS:function(){return S;},setS:function(v){S=v;},getKey:function(){return SONGKEY;},getTgt:function(){return pdTargetHz;}};}'
 );
 let A;
 try { A = wrapper.call(sandbox); }
@@ -1653,6 +1654,112 @@ console.log('\n▸ Scale degrees: a miss plays do–mi–sol, then the note agai
   ok(q.some((x) => x.ms === 350) && Math.max(...q.map((x) => x.ms)) === 350 + 2800 + 700, 'the next round waits until it has finished');
   A.stopDG(); eq(q.length, 0, 'Stop leaves nothing waiting');
   sandbox.setTimeout = st0; sandbox.clearTimeout = ct0; A.setS(saved);
+}
+
+/* ================================================================ */
+/*  v73: finish a lesson, minutes finish the day, the visit log       */
+/* ================================================================ */
+console.log('\n▸ Finish lesson: the mic passes you, listening back is advice');
+{
+  const saved = A.getS(), les = (o) => Object.assign({ mastered: false, tasks: {}, stds: {}, notes: '', recorded: false, review: '', attempts: [] }, o);
+  A.MODULES.forEach((m) => m.lessons.forEach((l) => {
+    const auto = new Set(); A.autoChecks(l).forEach((c) => (c.stds || []).forEach((i) => auto.add(i)));
+    if (l.cp || !l.auto) { ok(!l.advice && A.gateStds(l).length === l.stds.length, l.id + ': every standard is still needed'); return; }
+    ok(A.gateStds(l).every((i) => auto.has(i)), l.id + ': the app can tick everything the Finish button needs');
+    l.stds.forEach((s, i) => { if (!auto.has(i)) ok((l.advice || []).includes(i) && /listening back/.test(s), l.id + ' std ' + i + ': only a listening-back standard may be advice'); });
+    (l.advice || []).forEach((i) => ok(!auto.has(i), l.id + ': advice is never something the app scores'));
+  }));
+  const L = A.lessonById('1.1'), g0 = sandbox.document.getElementById, els = {};
+  sandbox.document.getElementById = (i) => els[i] || (els[i] = stubEl());
+  const pass4 = [1, 2, 3, 4].map((x) => ({ t: x, note: 'F3', scoop: 'ok', locked: 8, pass: true, nc: true }));
+  A.setS({ '1.1': les({ stds: { 0: true, 1: true }, attempts: pass4 }) });   // the owner's record on 30 Dec, in shape
+  ok(A.readyToFinish(L, A.getS()['1.1']), '1.1 with the scored standards met is ready to finish');
+  A.openLesson('1.1'); let f = els.dFoot.innerHTML;
+  ok(/class="master-btn ready" onclick="markMastered\(\)">Finish lesson</.test(f) && /The app has passed you\. Listening back to a recording is still worth doing\./.test(f), 'on open: passed, and one Finish button, without another hold');
+  ok(!/<button/.test(els.lessonLog.innerHTML) && /The app has passed you/.test(els.lessonLog.innerHTML), 'the live log says so too, without a second button');
+  ok(/not needed to finish/.test(els.dBody.innerHTML) && els.stdMeta.textContent === '2 of 2', 'the listening-back line is marked optional and not counted');
+  eq(A.voiceSub('1.1'), 'You’ve passed. Open it and tap Finish lesson', 'Today says it is only waiting for the tap');
+  A.markMastered(); ok(A.isMastered('1.1') && A.nextLessonId() === '1.2' && !A.getS()['1.1'].stds[2], 'Finish opens the next lesson and does not claim you listened back');
+  A.setS({ '1.1': les({ stds: { 0: true, 2: true } }) }); A.openLesson('1.1');
+  ok(!A.readyToFinish(L, A.getS()['1.1']) && /notready/.test(els.dFoot.innerHTML) && /1 of 2 so far/.test(els.dFoot.innerHTML), 'one scored standard missing: not ready, even with listening back ticked');
+  A.setS({ '1.1': les({ stds: { 0: true, 1: true } }) }); A.openLesson('1.1');
+  ok(/Every standard is ticked\./.test(els.dFoot.innerHTML) && !/app has passed/.test(els.dFoot.innerHTML), 'ticked by hand with no passing holds: never says the app passed you');
+  const S5 = {}; A.FLAT.forEach((id) => { S5[id] = les({ mastered: true }); }); const F = A.FLAT[A.FLAT.length - 1], C = A.lessonById(F);
+  S5[F] = les({ stds: Object.fromEntries(C.stds.map((_, i) => [i, true])) }); A.setS(S5); A.openLesson(F);
+  ok(!A.readyToFinish(C, S5[F]) && /notready/.test(els.dFoot.innerHTML) && !/<button/.test(els.lessonLog.innerHTML), 'the final checkpoint still waits for its recording');
+  sandbox.document.getElementById = g0; A.closeDetail(); A.setUs({ cur: null }); A.setS(saved);
+}
+console.log('\n▸ Minutes: any 10 finish the day, added up');
+{
+  const saved = A.getS(), t = A.todayStr(), rec = () => A.plan().done[t] || { s: [] }, now0 = Date.now;
+  A.setS({}); A.setUs({ cur: null, scr: '' });
+  A.useAdd('today', 900); A.useAdd('practice', 900); A.useAdd('path', 900);
+  ok(A.useSecs(t) === 0 && !rec().s.length, 'time on the tabs is not practice');
+  ok(/Any 10 minutes finishes the day/.test(A.renderToday()), 'Today states the rule before you start');
+  A.useAdd('ear', 200); A.useStart(); ok(!A.useAdd('chord', 399), 'under ten minutes: not done');
+  ok(A.useSecs(t) === 599 && !A.dayDone(rec()), 'minutes add up across visits');
+  let h = A.renderToday(); ok(/9 of 10 min so far/.test(h) && /width:100%|width:99%/.test(h), 'Today shows the minutes so far');
+  eq(A.todoData().todo.items.map((x) => x.sub).join(), '9 of 10 min so far', 'todo.json carries them');
+  ok(A.useAdd('pick', 1) === true && rec().s.join() === 'mins' && A.dayDone(rec()), 'the tenth minute finishes the day');
+  ok(A.useAdd('pick', 5) === false, 'and says so once');
+  h = A.renderToday(); ok(/Done for today/.test(h) && /10 min of practice today/.test(h) && /Extra, only if you like/.test(h) && !/so far/.test(h), 'Today: done');
+  ok(A.weekInfo(A.plan(), A.weekStartOf(t), t).complete === 1 && A.meta().days.includes(t), 'it counts for the week and the calendar');
+  const T = A.todoData().todo; ok(T.items.length === 1 && T.items[0].done === true && T.items[0].min === 10 && T.week.n === 1, 'todo.json: one done item, the week counted');
+  // voice only
+  A.setS({}); A.setUs({ cur: '1.1' }); A.useAdd('lesson:1.1', 359); ok(!rec().s.length, 'under six lesson minutes: Voice not ticked');
+  A.useAdd('lesson:1.1', 1); eq(rec().s.join(), 'voice', 'six minutes in lessons ticks Voice');
+  A.useAdd('lesson:1.2', 240); ok(A.dayDone(rec()) && A.dayCounts(rec()), 'ten minutes of singing alone finishes the day');
+  eq(A.earsOnlyRun(A.plan(), t), 0, 'and is not an ears-only day');
+  A.setS({}); A.useAdd('deg', 200); A.useAdd('lesson:1.1', 200); ok(!rec().s.length, 'drill minutes do not count toward the six for Voice');
+  // a drill opened with an old lesson id still set must not tick Voice
+  A.setS({}); A.setUs({ cur: '1.1' }); A.useAdd('deg', 600); eq(rec().s.join(), 'mins', 'drill minutes never tick Voice'); A.setUs({ cur: null });
+  // what counted before still counts, the same way
+  ok(A.dayDone({ s: ['walk'], n: 2 }) && A.dayDone({ s: ['ears', 'voice'], n: 2 }) && A.dayCounts({ s: ['ears'], n: 2 }) && !A.dayDone({ s: ['ears'], n: 2 }) && !A.dayCounts({ s: ['voice'], n: 2 }), 'old days read exactly as before');
+  ok(!A.dayComplete({ s: ['mins'], n: 2 }), 'the offer to grow to 15 still needs ears + voice days');
+  A.setS({}); A.plan().mins = 15; A.useAdd('deg', 899); ok(!A.dayDone(rec()) && /14 of 15 min so far/.test(A.renderToday()), 'on 15 minutes the target is 15'); A.useAdd('deg', 1); ok(A.dayDone(rec()), '…and 15 finishes it');
+  A.setS({}); A.planTick('ears'); A.useAdd('deg', 180); eq(A.todoItems(A.plan(), t).map((x) => /so far/.test(x.sub)).join(), 'false,true', 'home rows: the minutes sit on the next open row');
+  ok(A.todoItems(A.plan(), t).every((x) => x.sub.length <= 80), 'subs stay within 80 characters');
+  // idle
+  const M = 60000, n = 100 * M; A.setUs({ drone: [], voice: 0, tap: n });
+  ok(!A.useIdle(n + 3 * M) && A.useIdle(n + 3 * M + 1), 'no tap, no voice: pauses after 3 minutes');
+  A.setUs({ voice: n + 12 * M }); ok(!A.useIdle(n + 14 * M), 'singing without a tap keeps it running');
+  A.setUs({ voice: n + 20 * M }); ok(!A.useIdle(n + 20 * M) && A.useIdle(n + 20 * M + 1), 'never past 20 minutes without a tap, voice or not');
+  A.setUs({ voice: 0, drone: [1] }); ok(!A.useIdle(n + 9 * M) && A.useIdle(n + 10 * M + 1), 'the drone keeps it running for 10 minutes'); A.setUs({ drone: [] });
+  // the clock itself
+  let c = n; Date.now = () => c; A.setS({}); A.setUs({ scr: 'deg', tap: c, tick: c });
+  for (let i = 0; i < 60; i++) { c += 1000; A.useClock(); } eq(A.useSecs(t), 60, 'one minute on a drill = one minute');
+  c += 100000; A.useClock(); eq(A.useSecs(t), 63, 'a long gap (phone asleep) adds 3 seconds at most');
+  sandbox.document.hidden = true; c += 1000; A.useClock(); eq(A.useSecs(t), 63, 'nothing while the app is off screen'); sandbox.document.hidden = false;
+  c += 200000; A.setUs({ tick: c }); c += 1000; A.useClock(); eq(A.useSecs(t), 63, 'nothing once nobody is there');
+  // walking track: heard time once, never the screen clock as well
+  const a = { currentTime: 0, duration: 600, pause() {} }; A.setS({}); A.setLs(a, true); A.setUs({ scr: 'walk', tap: c, tick: c, play: [0, c] });
+  for (let i = 0; i < 100; i++) { c += 1000; a.currentTime += 1; A.useClock(); A.lsHeard(); } eq(A.useSecs(t), 100, 'the track on screen counts once, not twice');
+  c += 200000; a.currentTime += 200; A.lsHeard(); eq(A.useSecs(t), 300, 'time heard with the phone locked arrives on return');
+  c += 1000; a.currentTime += 250; A.lsHeard(); eq(A.useSecs(t), 301.5, 'skipping ahead earns nothing');
+  A.lsHeard(true); c += 50000; a.currentTime += 50; A.lsHeard(); eq(A.useSecs(t), 301.5, 'paused: nothing');
+  A.setLs(null, false); A.setUs({ scr: '', play: [0, 0] }); Date.now = now0; A.setS(saved);
+}
+console.log('\n▸ Visit log: where the time goes, for the monthly review');
+{
+  const saved = A.getS(), t = A.todayStr(); A.setS({}); A.useStart(); let v = A.useVisit();
+  ok(v.at === A.getUs().at && v.d === t && v.lesson === '1.1' && v.step === 1 && v.runs === 0 && A.useStore().visits.length === 1, 'an open logs the time, day, lesson and ladder step');
+  A.useAdd('today', 5); A.useAdd('lesson:1.1', 7.25); A.useAdd('lesson:1.1', 1); eq(JSON.stringify(v.t), '{"today":5,"lesson:1.1":8.3}', 'seconds per screen');
+  A.markDayActive(); A.markDayActive(true); A.togglePlanStep('ears'); eq(v.runs, 1, 'scored attempts count as runs; hand ticks do not');
+  v.d = '2026-01-01'; A.useAdd('deg', 1); ok(A.useStore().visits.length === 2 && A.useVisit().d === t, 'past midnight: a new entry');
+  for (let i = 0; i < 1010; i++) A.useStart(); eq(A.useStore().visits.length, 1000, 'capped at 1,000 visits');
+  A.openDegTest(); eq(A.usePlace(), 'deg', 'a drill names itself'); A.openCheck(); eq(A.usePlace(), 'check', 'the ear check too');
+  A.closeDetail(); ok(!A.useCounts(A.usePlace()), 'closing it stops the practice clock');
+  A.setS({}); A.openLesson('1.1'); eq(A.usePlace(), 'lesson:1.1', 'and a lesson'); A.closeDetail(); A.setUs({ cur: null });
+  ['Bench', 'EarTest', 'DegTest', 'Check', 'ChordTest', 'VoiceX', 'Quick', 'Listen'].forEach((f) => { const i = js.indexOf('function open' + f + '()'), b = js.slice(i, i + 900), m = b.match(/usScr='(\w+)'/); ok(m && A.useCounts(m[1]), 'open' + f + ' names a screen that counts'); });
+  // merge
+  const x = { secs: { '2026-12-30': 300, '2026-12-29': 50 }, visits: [{ at: 'b', d: '2026-12-30', t: { deg: 9 } }] }, y = { secs: { '2026-12-30': 200, '2026-12-28': 700, bad: 9 }, visits: [{ at: 'a', d: '2026-12-28', t: {} }, { at: 'b', d: '2026-12-30', t: { deg: 4 } }, null, 7] };
+  const m = A.mergeLessons({ __use: x }, { __use: y }).__use;
+  eq(JSON.stringify(m.secs), '{"2026-12-30":300,"2026-12-29":50,"2026-12-28":700}', 'restore: the higher minutes for each day, never the sum');
+  ok(m.visits.map((q) => q.at).join() === 'a,b' && m.visits[1].t.deg === 9, 'restore: visits joined in time order, this phone’s copy kept');
+  eq(JSON.stringify(A.mergeUse(m, y)), JSON.stringify(m), 'the same copy again adds nothing');
+  ok(A.mergeLessons({}, { __use: y }).__use.visits.length === 2 && A.mergeLessons({ __use: x }, { __use: 'x' }).__use === x, 'a wiped phone gets it back; a damaged one changes nothing');
+  const td = JSON.stringify(A.todoData()); ok(!/visits|secs/.test(td), 'the log never goes into todo.json');
+  A.setS(saved);
 }
 
 /* ================================================================ */
